@@ -13,6 +13,7 @@ export function MobileMenu() {
         </RouteAction>
       ))}
     </nav>
+    <RouteAction to="portfolio:automation-case-studies" className="mobile-projects-link">Automation Projects</RouteAction>
     <RouteAction to="contact" className="pill pill-dark mobile-contact">Let’s talk</RouteAction>
   </div>;
 }

@@ -1,7 +1,6 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
 import { RouteAction } from "../components/RouteAction";
 import { Artwork } from "../components/Artwork";
-import { useState } from "react";
 import { SiteNavigation } from "./navigation";
 import { ContactForm } from "../components/ContactForm";
 const sitePages = {
@@ -219,16 +218,12 @@ function ContentPage({
   pageKey
 }) {
   const page = sitePages[pageKey];
-  const [ready, setReady] = useState(false);
   return <div className="w-full min-w-0 bg-[var(--omni-paper)]">
- <div className="bg-[var(--nura-ink)] text-[var(--nura-white)] px-[60px] max-[1100px]:px-10 max-[700px]:px-[22px]"><div className="max-w-[1320px] mx-auto"><SiteNavigation />
+ <div className="content-page-hero bg-[var(--nura-ink)] text-[var(--nura-white)] px-[60px] max-[1100px]:px-10 max-[700px]:px-[22px]"><div className="max-w-[1320px] mx-auto"><SiteNavigation />
  <div className="pt-[56px] pb-[64px] max-[700px]:py-10"><span className="block text-sm">{page.name}</span>
  <h1 tabIndex={-1} className="max-w-[980px] whitespace-pre-line mt-5 text-[72px] font-light leading-[1.05] tracking-[-3.6px] max-[1000px]:text-[58px] max-[700px]:text-[40px] max-[700px]:tracking-[-1.8px] max-[700px]:whitespace-normal max-[350px]:text-[36px]">{page.title}</h1>
  <p className="max-w-[600px] mt-5 text-[18px] leading-[1.6] text-[var(--omni-light-copy)] max-[700px]:text-base">{page.intro}</p></div>
  </div></div>
- {pageKey === "contact-page" ? <div id="inquiry" data-node-label="Contact Form Section" className="px-[60px] py-[72px] max-[1100px]:px-10 max-[700px]:px-[22px] max-[700px]:py-10 [background-color:var(--omni-paper)] [color:var(--nura-ink)] [font-family:var(--omni-interface-font)]"><div data-node-label="Contact Layout" className="max-w-[1320px] mx-auto grid grid-cols-[0.7fr_1fr] gap-[88px] max-[900px]:grid-cols-1 max-[900px]:gap-8"><div data-node-label="Contact Brief" className="min-w-0 max-[900px]:hidden"><span data-node-label="Contact Brief Heading" className="block text-[32px] leading-[1.12] tracking-[-1.3px]">Start with the problem you want to solve.</span><span data-node-label="Contact Brief Description" className="block mt-5 text-base leading-[1.6] [color:var(--omni-muted)]">Tell us your goal, the tools your team uses, and your preferred timeline.</span><div data-node-label="Project Details Guide" className="flex flex-col gap-4 mt-8">{[["The goal", "What should improve for your customers or team?"], ["The scope", "Which services and systems are involved?"], ["The timing", "When would you like to begin?"]].map(([name, desc]) => <div key={name} data-node-label="Project Guide Item" className="border-t [border-color:var(--omni-line)] pt-4"><span data-node-label="Project Guide Heading" className="block text-base font-medium">{name}</span><span data-node-label="Project Guide Description" className="block text-base mt-2 leading-[1.6] [color:var(--omni-muted)]">{desc}</span></div>)}</div></div><ContactForm screen="home" embedded inquiryReady={ready} submitInquiry={event => {
-          event.preventDefault();
-          setReady(true);
-        }} /></div></div> : <PageBody pageKey={pageKey} />}</div>;
+ {pageKey === "contact-page" ? <div id="inquiry" data-node-label="Contact Form Section" className="px-[60px] py-[72px] max-[1100px]:px-10 max-[700px]:px-[22px] max-[700px]:py-10 [background-color:var(--omni-paper)] [color:var(--nura-ink)] [font-family:var(--omni-interface-font)]"><div data-node-label="Contact Layout" className="max-w-[1320px] mx-auto grid grid-cols-[0.7fr_1fr] gap-[88px] max-[900px]:grid-cols-1 max-[900px]:gap-8"><div data-node-label="Contact Brief" className="min-w-0 max-[900px]:hidden"><span data-node-label="Contact Brief Heading" className="block text-[32px] leading-[1.12] tracking-[-1.3px]">Start with the problem you want to solve.</span><span data-node-label="Contact Brief Description" className="block mt-5 text-base leading-[1.6] [color:var(--omni-muted)]">Tell us your goal, the tools your team uses, and your preferred timeline.</span><div data-node-label="Project Details Guide" className="flex flex-col gap-4 mt-8">{[["The goal", "What should improve for your customers or team?"], ["The scope", "Which services and systems are involved?"], ["The timing", "When would you like to begin?"]].map(([name, desc]) => <div key={name} data-node-label="Project Guide Item" className="border-t [border-color:var(--omni-line)] pt-4"><span data-node-label="Project Guide Heading" className="block text-base font-medium">{name}</span><span data-node-label="Project Guide Description" className="block text-base mt-2 leading-[1.6] [color:var(--omni-muted)]">{desc}</span></div>)}</div></div><ContactForm embedded /></div></div> : <PageBody pageKey={pageKey} />}</div>;
 }
 export { sitePages, PageBody, ContentPage };

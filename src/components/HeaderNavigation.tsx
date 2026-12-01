@@ -55,7 +55,10 @@ export function HeaderNavigation() {
     const booking = isContact ? siteConfig.calUrl : undefined;
     const open = active === to;
     const panelId = `${id}-${to}-panel`;
-    const close = () => setActive(current => current === to ? null : current);
+    const close = () => {
+      if (focusOnOpen.current === to) focusOnOpen.current = null;
+      setActive(current => current === to ? null : current);
+    };
     const triggerProps = {
       id: `${id}-${to}-trigger`,
       className: isContact ? 'header-dropdown-trigger header-contact' : 'header-dropdown-trigger header-nav-link',
@@ -96,9 +99,14 @@ export function HeaderNavigation() {
           if (!event.currentTarget.contains(event.relatedTarget)) close();
         }}>
         {disclosure ? (
-          <button {...triggerProps} type="button" onClick={() => {
+          <button {...triggerProps} type="button" onClick={event => {
             clearTimeout(closeTimer.current);
-            setActive(current => current === to ? null : to);
+            if (event.detail > 0 && window.matchMedia('(hover: hover)').matches) {
+              if (open) document.getElementById(panelId)?.querySelector('a')?.focus();
+              else setActive(to);
+              return;
+            }
+            setActive(open ? null : to);
           }}><span className="header-nav-label">{label}</span></button>
         ) : (
           <RouteAction {...triggerProps} to={to} onClick={close}><span className="header-nav-label">{label}</span></RouteAction>

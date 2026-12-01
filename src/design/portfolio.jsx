@@ -3,6 +3,7 @@ import { VideoPreview } from "../components/VideoPreview";
 import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
+import { SelectedProjects } from "./selected-projects";
 import { portfolioCollections } from "../site/portfolio-collections";
 
 const [creativeCollection, ...caseStudyCollections] = portfolioCollections;
@@ -227,7 +228,9 @@ function PortfolioPage() {
   </div>
 </div>
 </section>
-{caseStudyCollections.map(collection => <PortfolioCaseStudies key={collection.id} collection={collection} />)}
+{caseStudyCollections.map(collection => collection.service === "agents"
+  ? <SelectedProjects key={collection.id} id={collection.id} />
+  : <PortfolioCaseStudies key={collection.id} collection={collection} />)}
 <div data-node-label="Portfolio Workflow Link" className="block w-full pt-3 pb-[72px] [background-color:var(--nura-white)] [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] px-[60px] max-[1100px]:px-10 max-[700px]:px-[22px] max-[1100px]:pb-12" data-artboard-style="ref-139">
   <div data-node-label="Portfolio Workflow Content" className="flex justify-between items-center pt-10 pb-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 gap-8 max-[1100px]:flex-col max-[1100px]:items-start max-[1100px]:gap-6 max-[1100px]:pt-8" data-artboard-style="ref-140">
     <span data-node-label="Portfolio Workflow Heading" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[44px] font-light not-italic leading-[1.1] tracking-[-1.8px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[1100px]:text-[36px] max-[700px]:text-[32px] max-[700px]:tracking-[-1.3px]" data-artboard-style="ref-141">From idea to delivery.</span>

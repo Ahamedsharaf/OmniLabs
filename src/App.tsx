@@ -30,13 +30,15 @@ function prefetchPage(url: string) {
 }
 
 export function App({ initialPath, initialView }: { initialPath: string; initialView: PageView | null }) {
-  const [{ location, View, navigation }, setPage] = useState({
-    location: initialPath, View: initialView, navigation: 0,
+  const [{ location, View, navigation, restoreY }, setPage] = useState({
+    location: initialPath, View: initialView, navigation: 0, restoreY: undefined as number | undefined,
   });
   const [overlay,setOverlay]=useState<Overlay|null>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const trigger=useRef<HTMLElement|null>(null);
-  const first=useRef(true);
+  const currentLocation = useRef(initialPath);
+  const scrollPositions = useRef(new Map<string, number>());
+  const lastNavigation = useRef(-1);
   const requestNumber=useRef(0);
   const pathname=location.split('#')[0];
   const route=routeForPath(pathname);
@@ -46,6 +48,7 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
   const navigate = useCallback((url: string, push = true) => {
     const request = ++requestNumber.current;
     const next = routeForPath(url.split('#')[0]);
+    scrollPositions.current.set(currentLocation.current, window.scrollY);
 
     const commit = (view: PageView | null) => {
       if (request !== requestNumber.current) return;
@@ -54,7 +57,9 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
       if (push && url !== window.location.pathname + window.location.search + window.location.hash) {
         window.history.pushState(null, '', url);
       }
-      setPage(previous => ({ location: url, View: view, navigation: previous.navigation + 1 }));
+      const restoreY = push ? undefined : scrollPositions.current.get(url);
+      currentLocation.current = url;
+      setPage(previous => ({ location: url, View: view, navigation: previous.navigation + 1, restoreY }));
     };
 
     if (!next) {
@@ -75,7 +80,13 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
 
   useEffect(()=>{
     const pop=()=>navigate(window.location.pathname+window.location.hash,false);
-    window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    window.addEventListener('popstate',pop);
+    return () => {
+      window.removeEventListener('popstate',pop);
+      window.history.scrollRestoration = previous;
+    };
   },[navigate]);
   useEffect(()=>{
     if(!route)return;
@@ -84,16 +95,23 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
     values.forEach(([selector,value])=>document.querySelector(selector)?.setAttribute('content',value));
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',new URL(route.path,siteConfig.siteUrl).href);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',new URL(route.path,siteConfig.siteUrl).href);
+    if (lastNavigation.current === navigation) return;
+    lastNavigation.current = navigation;
+    if (restoreY !== undefined) {
+      window.scrollTo({ top: restoreY, behavior: 'instant' });
+      return;
+    }
     const element=fragmentTarget(location);
     if(element) {
-      const jumpImmediately = first.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      element.scrollIntoView({ behavior:jumpImmediately ? 'instant' : 'smooth', block:'start' });
-      element.querySelector<HTMLElement>('h2,h3,input')?.focus({preventScroll:true});
-    } else if(!first.current) {
+      element.scrollIntoView({ behavior:'instant', block:'start' });
+      const focusTarget = element.matches('a, button, input, [tabindex]')
+        ? element
+        : element.querySelector<HTMLElement>('h2[tabindex],h3[tabindex],input,a');
+      focusTarget?.focus({preventScroll:true});
+    } else if(navigation > 0) {
       window.scrollTo({top:0,behavior:'instant'});document.querySelector<HTMLElement>('main h1')?.focus({preventScroll:true});
     }
-    first.current=false;
-  },[location,route,navigation]);
+  },[location,route,navigation,restoreY]);
   useEffect(()=>{
     const element=dialog.current;
     if (overlay && element) {

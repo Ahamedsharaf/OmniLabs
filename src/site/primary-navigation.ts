@@ -41,8 +41,8 @@ export const primaryNavigation: readonly NavigationSection[] = [
     to: 'blog',
     links: [
       ['AI and automation', 'blog:ai-automation', 'Practical notes on AI agents and business automation.'],
-      ['Marketing and creative', 'blog:marketing-creative', 'Ideas for campaigns, content, and creative work.'],
-      ['Business software', 'blog:business-software', 'Perspectives on useful software for growing teams.'],
+      ['Marketing and creative', 'creative', 'Explore campaigns, content, and creative production.'],
+      ['Business software', 'software', 'Explore websites, applications, and business systems.'],
     ],
   },
 ];
