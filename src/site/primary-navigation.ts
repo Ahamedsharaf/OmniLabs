@@ -22,7 +22,7 @@ export const primaryNavigation: readonly NavigationSection[] = [
   {
     label: 'Projects',
     to: 'portfolio',
-    links: portfolioCollections.map(({ title, id, format }) => [title, 'portfolio:' + id, format]),
+    links: portfolioCollections.map(({ title, id, format }) => [title, id, format]),
   },
   {
     label: 'Industries',

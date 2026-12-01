@@ -6,7 +6,7 @@ import { SiteNavigation } from "./navigation";
 import { SelectedProjects } from "./selected-projects";
 import { portfolioCollections } from "../site/portfolio-collections";
 
-const [creativeCollection, ...caseStudyCollections] = portfolioCollections;
+const [creativeCollection, automationCollection] = portfolioCollections;
 const portfolioVideoData = [
   {
     id: "commercial",
@@ -55,8 +55,8 @@ function PortfolioVideoCard({ item }) {
           className="absolute inset-0 size-full"
           image={item.image}
           sizes={portrait
-            ? "(max-width: 1060px) calc(50vw - 30px), 315px"
-            : "(max-width: 540px) calc(100vw - 44px), (max-width: 1060px) calc(50vw - 30px), 315px"}
+            ? "(max-width: 760px) calc(50vw - 26px), 340px"
+            : "(max-width: 480px) calc(100vw - 44px), (max-width: 760px) calc(50vw - 26px), 340px"}
         />
       </VideoPreview>
       <figcaption>{item.title}</figcaption>
@@ -65,82 +65,64 @@ function PortfolioVideoCard({ item }) {
 }
 
 function PortfolioCategoryItem({ item }) {
-  return <RouteAction to={"portfolio:" + item.id}>{item.title}</RouteAction>;
+  return <RouteAction to={creativeCollection.id + ":" + item.id}>{item.title}</RouteAction>;
 }
 
 function CreativePortfolio() {
-  return (
-    <section id={creativeCollection.id} className="creative-portfolio portfolio-shell" aria-labelledby="creative-portfolio-heading">
-      <header className="creative-portfolio-header">
-        <div>
-          <h2 id="creative-portfolio-heading" tabIndex={-1} className="portfolio-collection-title">{creativeCollection.title}</h2>
-          <p>Explore concept posters for commercials, social ads, and motion design.</p>
+  return <>
+    <nav className="portfolio-text-nav" aria-label="Creative categories">
+      {portfolioVideoData.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
+    </nav>
+    {portfolioVideoData.map(({ id, title, ratio, items }) => (
+      <section id={id} key={id} className="creative-category" aria-labelledby={id + "-heading"}>
+        <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>
+        <div className="creative-project-grid" data-portrait={ratio === "9:16"}>
+          {items.map(item => <PortfolioVideoCard key={item.title} item={{ ...item, ratio }} />)}
         </div>
-        <nav className="creative-category-nav" aria-label="Creative categories">
-          {portfolioVideoData.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
-        </nav>
-      </header>
-      {portfolioVideoData.map(({ id, title, description, ratio, items }) => (
-        <section id={id} key={id} className="creative-category" aria-labelledby={id + "-heading"}>
-          <header className="creative-category-heading">
-            <h3 id={id + "-heading"} tabIndex={-1}>{title}</h3>
-            <p>{description}</p>
-          </header>
-          <div className="creative-project-grid" data-portrait={ratio === "9:16"}>
-            {items.map(item => <PortfolioVideoCard key={item.title} item={{ ...item, ratio }} />)}
-          </div>
-        </section>
-      ))}
-    </section>
+      </section>
+    ))}
+  </>;
+}
+
+const collectionDescriptions = {
+  "creative-videos": "Concept posters for commercials, creator-style ads, and motion design.",
+  "automation-case-studies": "See how Orsen Labs approaches intake, handoffs, and connected workflows.",
+  "software-case-studies": "Software case studies will appear here when published.",
+};
+
+function PortfolioPage({ pageKey }) {
+  const collection = portfolioCollections.find(({ id }) => id === pageKey);
+
+  return (
+    <div className="portfolio-page">
+      <SiteNavigation darkScroll />
+      <div className="portfolio-shell">
+        {collection && <RouteAction className="portfolio-back" to="portfolio">All projects</RouteAction>}
+        <h1 tabIndex={-1}>{collection?.title ?? "Projects"}</h1>
+        {collection ? (
+          <>
+            <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>
+            {collection === creativeCollection && <CreativePortfolio />}
+            {collection === automationCollection && <SelectedProjects showHeading={false} />}
+            {collection.service === "software" && (
+              <RouteAction className="portfolio-text-link" to={collection.service}>Explore business software</RouteAction>
+            )}
+            <nav className="portfolio-text-nav portfolio-more" aria-label="Other project collections">
+              {portfolioCollections.filter(item => item.id !== collection.id).map(({ id, title }) => (
+                <RouteAction key={id} to={id}>{title}</RouteAction>
+              ))}
+            </nav>
+          </>
+        ) : (
+          <nav className="portfolio-index" aria-label="Project collections">
+            {portfolioCollections.map(({ id, title }) => (
+              <RouteAction key={id} id={id} to={id}>{title}</RouteAction>
+            ))}
+          </nav>
+        )}
+      </div>
+    </div>
   );
 }
 
-function PortfolioCaseStudies({ collection }) {
-  const { id, title, format, service } = collection;
-  return <section id={id} aria-labelledby={id + "-heading"} className="portfolio-case-studies px-[60px] py-[72px] max-[1100px]:px-10 max-[1100px]:py-12 max-[700px]:px-[22px]">
-    <div className="portfolio-case-study-intro max-w-[1320px] mx-auto">
-      <div>
-        <span className="portfolio-collection-format">{format}</span>
-        <h2 id={id + "-heading"} tabIndex={-1} className="portfolio-collection-title">{title}</h2>
-      </div>
-      <div className="portfolio-case-study-status">
-        <p>Case studies will appear here when published.</p>
-        <RouteAction to={service} className="text-link" aria-label={"Explore " + title}>
-          Explore the service <span aria-hidden="true">↗</span>
-        </RouteAction>
-      </div>
-    </div>
-  </section>;
-}
-
-function PortfolioPage() {
-  return <div data-node-label="Portfolio Desktop" className="portfolio-page">
-    <SiteNavigation light />
-    <header className="portfolio-shell portfolio-page-header">
-      <div className="portfolio-lead">
-        <h1 tabIndex={-1}>Projects</h1>
-        <p>Explore creative concepts and selected work in AI automation and business software.</p>
-      </div>
-      <nav className="portfolio-collections" aria-label="Portfolio collections">
-        {portfolioCollections.map(({ id, title }) => (
-          <RouteAction key={id} to={"portfolio:" + id} className="portfolio-collection-link">{title}</RouteAction>
-        ))}
-      </nav>
-    </header>
-    <CreativePortfolio />
-{caseStudyCollections.map(collection => collection.service === "agents"
-  ? <SelectedProjects key={collection.id} id={collection.id} />
-  : <PortfolioCaseStudies key={collection.id} collection={collection} />)}
-<div data-node-label="Portfolio Workflow Link" className="block w-full pt-3 pb-[72px] [background-color:var(--nura-white)] [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] px-[60px] max-[1100px]:px-10 max-[700px]:px-[22px] max-[1100px]:pb-12" data-artboard-style="ref-139">
-  <div data-node-label="Portfolio Workflow Content" className="flex justify-between items-center pt-10 pb-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 gap-8 max-[1100px]:flex-col max-[1100px]:items-start max-[1100px]:gap-6 max-[1100px]:pt-8" data-artboard-style="ref-140">
-    <span data-node-label="Portfolio Workflow Heading" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[44px] font-light not-italic leading-[1.1] tracking-[-1.8px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[1100px]:text-[36px] max-[700px]:text-[32px] max-[700px]:tracking-[-1.3px]" data-artboard-style="ref-141">From idea to delivery.</span>
-    <RouteAction data-node-label="Portfolio Workflow Action" className="inline-flex min-h-12 items-center [border-top-color:var(--nura-ink)] border-b [border-bottom-color:var(--nura-ink)] [border-left-color:var(--nura-ink)] [border-right-color:var(--nura-ink)] gap-3 cursor-pointer hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4" to="workflow" data-artboard-style="ref-142">
-      <span data-node-label="Workflow Action Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-base font-normal not-italic leading-normal tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-143">Explore our workflow</span>
-      <div data-node-label="SVG" className="size-[19px] block aspect-[1]" data-wonder-svg-host="true">
-        <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><line x1="7" y1="17" x2="17" y2="7" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line><polyline points="7 7 17 7 17 17" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></polyline></svg>
-      </div>
-    </RouteAction>
-  </div>
-</div></div>;
-}
 export { portfolioVideoData, PortfolioVideoCard, PortfolioCategoryItem, PortfolioPage };

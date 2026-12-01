@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { automationProjects } from './automation-projects.mjs';
+import { portfolioCollections } from './portfolio-collections';
 
 export type PageView = ComponentType<{ pageKey: string }>;
 
@@ -9,6 +10,7 @@ const standalonePages: Partial<Record<string, [file: string, component: string]>
   agents: ['services', 'Agents'],
   software: ['services', 'Software'],
   portfolio: ['portfolio', 'PortfolioPage'],
+  ...Object.fromEntries(portfolioCollections.map(({ id }) => [id, ['portfolio', 'PortfolioPage']])),
   blog: ['blog', 'BlogPage'],
   ...Object.fromEntries(automationProjects.map(({ id }) => [id, ['blog', 'ProjectStoryPage']])),
   workflow: ['workflow', 'WorkflowPage'],

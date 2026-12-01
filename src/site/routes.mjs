@@ -10,7 +10,10 @@ export const routes = [
   ...automationProjects.map(({ id, slug, partner, summary }) => ({
     id, path: '/blog/' + slug, title: 'Orsen Labs × ' + partner + ' | Automation Projects', description: summary,
   })),
-  { id:'portfolio', path:'/portfolio', title:'Portfolio — Orsen Labs', description:'Browse Orsen Labs’ creative video concepts and case study sections for AI agents, automation, and business software.' },
+  { id:'portfolio', path:'/portfolio', title:'Projects — Orsen Labs', description:'Explore creative, automation, and business software projects by Orsen Labs.' },
+  { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'Concept posters for commercials, creator ads, and motion design.' },
+  { id:'automation-case-studies', path:'/portfolio/automation', title:'AI Agents & Automation Projects — Orsen Labs', description:'Explore Orsen Labs’ automation projects for IndiCard, imaadPharma, Y5 Hut, and SmartX.' },
+  { id:'software-case-studies', path:'/portfolio/software', title:'Business Software Projects — Orsen Labs', description:'Explore applications and business software from Orsen Labs.' },
   { id:'workflow', path:'/workflow', title:'Our Workflow — Orsen Labs', description:'From first idea to working business: discover, design, build, review, launch and improve.' },
   { id:'industries', path:'/industries', title:'Industries — Orsen Labs', description:'Practical applications for retail, hospitality, real estate, professional services, growing businesses and enterprise teams.' },
   { id:'retail', path:'/industries/retail-ecommerce', title:'Retail & E-commerce — Orsen Labs', description:'Connect product content, customer support and retail operations.' },
