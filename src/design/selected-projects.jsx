@@ -28,7 +28,7 @@ export function ProjectArtwork({ project }) {
   );
 }
 
-export function SelectedProjects({ id = "projects", title = "Selected projects" }) {
+export function SelectedProjects({ id = "projects", title = "Automation case studies" }) {
   return (
     <section id={id} className="home-card-section" aria-labelledby={id + "-heading"}>
       <div className="home-card-container">
