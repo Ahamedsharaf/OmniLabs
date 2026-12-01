@@ -279,26 +279,55 @@ main:focus,h1:focus,h2:focus { outline:none; }
 
 .project-story {
   min-height: 75vh;
-  padding: clamp(106px, 12vw, 172px) clamp(22px, 4.17vw, 60px) clamp(64px, 8vw, 112px);
-  background: var(--nura-white);
-  color: var(--nura-ink);
+  padding: clamp(125px, 13vw, 180px) clamp(22px, 4.17vw, 60px) clamp(80px, 9vw, 130px);
+  background: #080909;
+  color: #f7f7f5;
 }
-.project-story-inner { max-width: 1000px; margin-inline: auto; }
-.project-story-back { display: inline-block; text-decoration: underline; text-underline-offset: .26em; }
-.project-story-heading { margin-block: clamp(36px, 5vw, 68px) clamp(24px, 4vw, 48px); }
+.project-story-inner { max-width: 1320px; margin-inline: auto; }
+.project-story-back { display: inline-block; color: #d4d6d2; text-decoration: underline; text-underline-offset: .26em; }
+.project-story-back:hover { color: #fff; }
+.project-story-heading { display: flex; flex-direction: column; align-items: center; max-width: 900px; margin: 0 auto clamp(42px, 5vw, 72px); text-align: center; }
+.project-story-partner { display: block; width: auto; max-width: 150px; height: 38px; object-fit: contain; margin-bottom: 28px; }
 .project-story-heading h1 {
-  margin-block: 12px 18px;
+  margin: 0 0 20px;
   font-family: "ABC Favorit", Inter, sans-serif;
-  font-size: clamp(38px, 7vw, 86px);
+  font-size: clamp(38px, 4.5vw, 66px);
   font-weight: 300;
-  letter-spacing: -.065em;
-  line-height: 1.03;
-  overflow-wrap: anywhere;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
-.project-story-heading p { max-width: 640px; color: var(--omni-muted); line-height: 1.6; }
-.project-story-heading p:last-child { font-size: clamp(17px, 2vw, 21px); }
-.project-story .project-artwork { aspect-ratio: 2 / 1; }
-.project-story-body { display: grid; gap: 32px; max-width: 640px; margin-top: clamp(32px, 5vw, 64px); }
-.project-story-body h2 { margin-bottom: 8px; font-size: clamp(24px, 3vw, 33px); font-weight: 450; letter-spacing: -.038em; }
-.project-story-body p { color: var(--omni-muted); font-size: 17px; line-height: 1.65; }
-@media (max-width: 620px) { .project-story .project-artwork { aspect-ratio: 3 / 2; } }
+.project-story-heading p { max-width: 680px; margin: 0; color: #b8bcb8; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
+.project-story-hero { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; margin: 0; background: #1c2423; }
+.project-story-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-story-body { display: grid; gap: clamp(44px, 5vw, 70px); max-width: 720px; margin: clamp(68px, 8vw, 116px) auto 0; }
+.project-story-body h2 { margin: 0 0 16px; font-size: clamp(22px, 2vw, 28px); font-weight: 400; letter-spacing: -.035em; }
+.project-story-body p { margin: 0; color: #e2e3e0; font-size: 17px; line-height: 1.7; }
+.project-story-body .project-story-intro { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.65; }
+.project-story-facts { padding-top: 8px; }
+.project-story-facts h2 { padding-bottom: 23px; border-bottom: 1px solid #303331; }
+.project-story-facts dl { display: grid; gap: 22px; margin: 24px 0 0; }
+.project-story-facts dt { margin-bottom: 5px; color: #aeb3ae; font-size: 13px; line-height: 1.4; }
+.project-story-facts dd { margin: 0; font-size: 16px; line-height: 1.5; }
+.project-story-related { margin-top: clamp(90px, 11vw, 160px); padding-top: clamp(34px, 4vw, 54px); border-top: 1px solid #303331; }
+.project-story-related-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 30px; }
+.project-story-related-heading h2 { margin: 0; font-family: "ABC Favorit", Inter, sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 300; letter-spacing: -.045em; line-height: 1.12; }
+.project-story-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project-story-related-card { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: 12px; color: #fff; }
+.project-story-related-card .project-artwork { aspect-ratio: 4 / 5; border: 0; border-radius: 12px; transition: transform .35s ease; }
+.project-story-related-card .project-artwork::after { background: linear-gradient(180deg, rgba(5,10,13,.15) 20%, rgba(5,10,13,.3) 55%, rgba(5,10,13,.82) 100%); }
+.project-story-related-card:hover .project-artwork { transform: scale(1.025); }
+.project-story-related-copy { position: absolute; inset: auto 0 0; padding: clamp(18px, 2.1vw, 30px); pointer-events: none; }
+.project-story-related-copy span { display: block; margin-bottom: 8px; color: #dedfda; font-size: 13px; }
+.project-story-related-copy h3 { max-width: 320px; margin: 0; font-size: clamp(19px, 1.8vw, 25px); font-weight: 400; letter-spacing: -.035em; line-height: 1.15; }
+@media (max-width: 700px) {
+  .project-story { padding-top: 118px; }
+  .project-story-partner { height: 32px; margin-bottom: 22px; }
+  .project-story-heading { margin-bottom: 38px; }
+  .project-story-hero { aspect-ratio: 4 / 3; border-radius: 9px; }
+  .project-story-body { margin-top: 56px; gap: 42px; }
+  .project-story-related-heading { align-items: start; flex-direction: column; }
+  .project-story-related-grid { grid-template-columns: 1fr; gap: 14px; }
+  .project-story-related-card .project-artwork { aspect-ratio: 3 / 2; }
+}
+@media (prefers-reduced-motion: reduce) { .project-story-related-card .project-artwork { transition: none; } }

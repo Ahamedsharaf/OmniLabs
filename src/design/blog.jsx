@@ -26,28 +26,50 @@ function BlogPage() {
 
 function ProjectStoryPage({ pageKey }) {
   const project = automationProjects.find(({ id }) => id === pageKey);
+  const related = automationProjects.filter(({ id }) => id !== pageKey);
   return (
     <article className="project-story">
-      <SiteNavigation light />
+      <SiteNavigation />
       <div className="project-story-inner">
-        <RouteAction to="blog:ai-automation" className="project-story-back">← Back to project stories</RouteAction>
         <header className="project-story-heading">
-          <p>Automation project</p>
-          <h1 tabIndex={-1}>Orsen Labs × {project.partner}</h1>
-          <p>{project.summary}</p>
+          <img className="project-story-partner" src={`/images/partner-logos/${project.theme}-wordmark.png`} alt={project.partner} width="520" height="160" />
+          <h1 tabIndex={-1}>{project.headline}</h1>
+          <p>An automation project for {project.partner}, by Orsen Labs.</p>
         </header>
-        <ProjectArtwork project={project} />
+        <figure className="project-story-hero">
+          <img src={`/images/project-partners/${project.theme}.webp`} alt="" fetchPriority="high" />
+        </figure>
         <div className="project-story-body">
+          <p className="project-story-intro">{project.summary}</p>
           <section>
-            <h2>{project.headline}</h2>
+            <h2>Building it</h2>
             <p>{project.focus}</p>
           </section>
           <section>
             <h2>Where the team steps in</h2>
             <p>{project.oversight}</p>
           </section>
-          <RouteAction to="agents" className="project-story-back">Explore AI Agents &amp; Automation →</RouteAction>
+          <section className="project-story-facts" aria-labelledby="project-details-heading">
+            <h2 id="project-details-heading">About the project</h2>
+            <dl>
+              <div><dt>Client</dt><dd>{project.partner}</dd></div>
+              <div><dt>Service</dt><dd>AI Agents &amp; Automation</dd></div>
+              <div><dt>Focus</dt><dd>{project.headline}</dd></div>
+            </dl>
+          </section>
         </div>
+        <section className="project-story-related" aria-labelledby="related-projects-heading">
+          <div className="project-story-related-heading">
+            <h2 id="related-projects-heading">More automation projects</h2>
+            <RouteAction to="blog:ai-automation" className="project-story-back">View all projects</RouteAction>
+          </div>
+          <div className="project-story-related-grid">
+            {related.map(item => <RouteAction key={item.id} to={item.id} className="project-story-related-card" aria-label={`Read the ${item.partner} automation project`}>
+              <ProjectArtwork project={item} />
+              <div className="project-story-related-copy"><span>{item.partner}</span><h3>{item.headline}</h3></div>
+            </RouteAction>)}
+          </div>
+        </section>
       </div>
     </article>
   );
