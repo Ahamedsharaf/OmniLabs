@@ -1,25 +1,59 @@
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
-import { ProjectArtwork, SelectedProjects } from "./selected-projects";
+import { ProjectArtwork } from "./selected-projects";
 import { automationProjects } from "../site/automation-projects.mjs";
 import { bluenetProject } from "../site/software-projects.mjs";
 
 function BlogPage() {
-  return <><section className="journal-lead" aria-labelledby="journal-heading">
-    <SiteNavigation light />
-    <div className="journal-inner">
-      <p className="journal-label">Orsen Labs Journal</p>
-      <h1 id="journal-heading" tabIndex={-1}>Ideas for work that moves forward.</h1>
-      <p className="journal-intro">Perspectives on AI marketing, helpful agents, and business software.</p>
-      <nav className="journal-topics" aria-label="Journal topics">
-        <RouteAction to="blog:ai-automation" className="journal-topic"><strong>AI and automation</strong><span>Read the project stories</span></RouteAction>
-        <RouteAction id="marketing-creative" to="creative" className="journal-topic"><strong>Marketing and creative</strong><span>Explore the service</span></RouteAction>
-        <RouteAction id="business-software" to="software" className="journal-topic"><strong>Business software</strong><span>Explore the service</span></RouteAction>
-      </nav>
-    </div>
-  </section>
-  <SelectedProjects id="ai-automation" title="Automation Projects" />
-  </>;
+  return (
+    <article className="journal-lead">
+      <SiteNavigation light />
+      <div className="journal-inner">
+        <header className="journal-header">
+          <div>
+            <p className="journal-label">Orsen Labs Journal</p>
+            <h1 tabIndex={-1}>Making room for work that matters.</h1>
+          </div>
+          <p className="journal-intro">An example of how a team can rethink everyday work with connected tools and thoughtful automation.</p>
+        </header>
+        <p className="journal-example">Example case study</p>
+        <section id="ai-automation" className="journal-section">
+          <h2>When the small tasks add up</h2>
+          <div>
+            <p>A growing business can receive the same questions through its website, email, and social channels. Each message needs attention, but finding the right answer and passing it to the right person takes time.</p>
+            <p>Imagine a customer support team handling enquiries across several systems. Information lives in different places, handovers happen manually, and the team spends much of the day repeating the same steps. As the volume grows, it becomes harder to respond consistently and make time for more complex requests.</p>
+          </div>
+        </section>
+        <section className="journal-section">
+          <h2>Starting with the workflow</h2>
+          <div>
+            <p>The first step is to understand what happens from the moment a question arrives. Together with the team, we map common requests, the information needed to answer them, and the moments when a person should take over.</p>
+            <p>That map becomes the foundation for a focused first release. An assistant can help identify the enquiry, retrieve approved information, and prepare a response. When a request needs judgment or falls outside its scope, it can pass the conversation to the team with the relevant context.</p>
+          </div>
+        </section>
+        <section className="journal-section">
+          <h2>Building it together</h2>
+          <div>
+            <p>A useful system has to fit the way people already work. We would connect the assistant to the team's existing channels and knowledge sources, then test common scenarios alongside the people who use them every day.</p>
+            <p>Reviews help the team refine responses, correct gaps in the source material, and decide which actions need approval. The process continues in small steps so that each improvement can be understood and assessed before the next one is introduced.</p>
+          </div>
+        </section>
+        <section className="journal-section">
+          <h2>What a better day can look like</h2>
+          <div>
+            <p>With routine enquiries handled through a clearer workflow, the team has more space to focus on conversations that need personal attention. Customers receive a more consistent experience, and staff can see when and why a request was passed to them.</p>
+            <p>This is an illustrative example. A real project would include the organisation's own goals, implementation details, and verified outcomes.</p>
+            <RouteAction to="automation-case-studies" className="pill pill-dark">Explore automation projects</RouteAction>
+          </div>
+        </section>
+        <nav className="journal-more" aria-label="Explore related work">
+          <RouteAction to="creative">AI Creative &amp; Marketing</RouteAction>
+          <RouteAction to="agents">AI Agents &amp; Automation</RouteAction>
+          <RouteAction to="software">Applications &amp; Business Software</RouteAction>
+        </nav>
+      </div>
+    </article>
+  );
 }
 
 function ProjectStoryPage({ pageKey }) {
@@ -89,7 +123,7 @@ function ProjectStoryPage({ pageKey }) {
         <section className="project-story-related" aria-labelledby="related-projects-heading">
           <div className="project-story-related-heading">
             <h2 id="related-projects-heading">More automation projects</h2>
-            <RouteAction to="blog:ai-automation" className="project-story-back">View all projects</RouteAction>
+            <RouteAction to="automation-case-studies" className="project-story-back">View all projects</RouteAction>
           </div>
           <div className="project-story-related-grid">
             {related.map(item => <RouteAction key={item.id} to={item.id} className="project-story-related-card" aria-label={`Read the ${item.partner} automation project`}>
