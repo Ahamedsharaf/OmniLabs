@@ -100,12 +100,9 @@ function Homepage() {
                 <span className="solution-preview-icon solution-preview-icon--film" />
                 <strong>Campaign studio</strong>
               </div>
-              <div className="solution-preview-still">
-                <img src="/images/creative-portrait-480.webp" alt="" width="480" height="576" loading="lazy" decoding="async" />
-                <span>Brand film</span>
-              </div>
+              <img className="solution-preview-still" src="/images/campaign-studio-fragrance.webp" alt="" width="720" height="360" loading="lazy" decoding="async" />
               <div className="solution-preview-edit">
-                <span>Creative review</span>
+                <span>Product campaign</span>
                 <span className="solution-preview-status">Ready</span>
               </div>
             </div>

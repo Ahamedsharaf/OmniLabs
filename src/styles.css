@@ -576,23 +576,13 @@ main:focus,h1:focus,h2:focus { outline:none; }
   box-shadow: 0 .65em currentColor;
 }
 .solution-preview-still {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.95;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.8;
+  object-fit: cover;
   border-radius: .56em;
-  background: #314436;
-}
-.solution-preview-still img { width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
-.solution-preview-still span {
-  position: absolute;
-  bottom: .55em;
-  left: .55em;
-  padding: .28em .65em;
-  border-radius: .4em;
-  background: #182624ea;
-  color: #fff;
-  font-size: .82em;
-  font-weight: 500;
+  background: #e7dbef;
 }
 .solution-preview-edit, .solution-preview-row { display: flex; justify-content: space-between; align-items: center; gap: .4em; }
 .solution-preview-edit { font-size: .88em; color: #56625f; }
