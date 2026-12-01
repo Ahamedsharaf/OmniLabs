@@ -223,21 +223,23 @@ function Homepage() {
     <div className="home-delivery-panel">
       <div className="home-delivery-intro">
         <h2 id="home-delivery-heading" tabIndex={-1}>From first brief to launch</h2>
-        <p>Work with one team from the first decisions through review and handover.</p>
-        <RouteAction to="workflow" className="pill pill-dark">See how we work</RouteAction>
+        <div className="home-delivery-summary">
+          <p>One team takes your campaign, automation, or software from scope to handover.</p>
+          <RouteAction to="workflow" className="pill pill-dark">See how we work</RouteAction>
+        </div>
       </div>
       <ol className="home-delivery-steps">
         <li>
           <h3>Define the outcome</h3>
-          <p>Agree on what needs to change, who it serves, and how to judge success.</p>
+          <p>Set the goal, agree on the scope, and decide what success looks like.</p>
         </li>
         <li>
           <h3>Build and review together</h3>
-          <p>Review campaign drafts, test workflows, or try software prototypes with your team.</p>
+          <p>Review drafts or try a working prototype with your team before launch.</p>
         </li>
         <li>
           <h3>Launch with a handover</h3>
-          <p>Approve the release and receive the files, access, or documentation your team needs.</p>
+          <p>Approve the release and get the files, access, and guidance you need to take over.</p>
         </li>
       </ol>
     </div>
