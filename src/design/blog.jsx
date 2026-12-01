@@ -14,43 +14,27 @@ function BlogPage() {
             <p className="journal-label">Orsen Labs Journal</p>
             <h1 tabIndex={-1}>Making room for work that matters.</h1>
           </div>
-          <p className="journal-intro">An example of how a team can rethink everyday work with connected tools and thoughtful automation.</p>
+          <p className="journal-intro">A simple approach to more thoughtful customer support.</p>
         </header>
-        <p className="journal-example">Example case study</p>
-        <section id="ai-automation" className="journal-section">
-          <h2>When the small tasks add up</h2>
-          <div>
-            <p>A growing business can receive the same questions through its website, email, and social channels. Each message needs attention, but finding the right answer and passing it to the right person takes time.</p>
-            <p>Imagine a customer support team handling enquiries across several systems. Information lives in different places, handovers happen manually, and the team spends much of the day repeating the same steps. As the volume grows, it becomes harder to respond consistently and make time for more complex requests.</p>
-          </div>
-        </section>
-        <section className="journal-section">
-          <h2>Starting with the workflow</h2>
-          <div>
-            <p>The first step is to understand what happens from the moment a question arrives. Together with the team, we map common requests, the information needed to answer them, and the moments when a person should take over.</p>
-            <p>That map becomes the foundation for a focused first release. An assistant can help identify the enquiry, retrieve approved information, and prepare a response. When a request needs judgment or falls outside its scope, it can pass the conversation to the team with the relevant context.</p>
-          </div>
-        </section>
-        <section className="journal-section">
-          <h2>Building it together</h2>
-          <div>
-            <p>A useful system has to fit the way people already work. We would connect the assistant to the team's existing channels and knowledge sources, then test common scenarios alongside the people who use them every day.</p>
-            <p>Reviews help the team refine responses, correct gaps in the source material, and decide which actions need approval. The process continues in small steps so that each improvement can be understood and assessed before the next one is introduced.</p>
-          </div>
-        </section>
-        <section className="journal-section">
-          <h2>What a better day can look like</h2>
-          <div>
-            <p>With routine enquiries handled through a clearer workflow, the team has more space to focus on conversations that need personal attention. Customers receive a more consistent experience, and staff can see when and why a request was passed to them.</p>
-            <p>This is an illustrative example. A real project would include the organisation's own goals, implementation details, and verified outcomes.</p>
+
+        <div className="journal-story">
+          <p className="journal-example">Example case study</p>
+          <section id="ai-automation" className="journal-section">
+            <h2>The challenge</h2>
+            <p>Customer enquiries arrive across different channels. Finding answers and passing requests between teams can take time.</p>
+          </section>
+          <section className="journal-section">
+            <h2>The approach</h2>
+            <p>Connect an AI assistant to approved information so it can answer common questions and pass complex requests to the team.</p>
+          </section>
+          <section className="journal-section">
+            <h2>The opportunity</h2>
+            <p>A clearer workflow gives people more time to focus on conversations that need their attention.</p>
+          </section>
+          <div className="journal-action">
             <RouteAction to="automation-case-studies" className="pill pill-dark">Explore automation projects</RouteAction>
           </div>
-        </section>
-        <nav className="journal-more" aria-label="Explore related work">
-          <RouteAction to="creative">AI Creative &amp; Marketing</RouteAction>
-          <RouteAction to="agents">AI Agents &amp; Automation</RouteAction>
-          <RouteAction to="software">Applications &amp; Business Software</RouteAction>
-        </nav>
+        </div>
       </div>
     </article>
   );
