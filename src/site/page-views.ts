@@ -7,6 +7,7 @@ export type PageView = ComponentType<{ pageKey: string }>;
 
 const standalonePages: Partial<Record<string, [file: string, component: string]>> = {
   home: ['home', 'Homepage'],
+  'contact-page': ['contact', 'ContactPage'],
   creative: ['services', 'Creative'],
   agents: ['services', 'Agents'],
   software: ['services', 'Software'],
@@ -20,7 +21,7 @@ const standalonePages: Partial<Record<string, [file: string, component: string]>
 };
 
 const modules = import.meta.glob<Record<string, PageView>>(
-  '/src/design/{home,services,content,portfolio,workflow,work-with-us,blog}.jsx',
+  '/src/design/{home,services,content,contact,portfolio,workflow,work-with-us,blog}.jsx',
 );
 const loaded = new Map<string, PageView>();
 const pending = new Map<string, Promise<PageView>>();

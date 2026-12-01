@@ -1,6 +1,5 @@
 import { useId, useRef, useState, useEffect, type FormEvent } from 'react';
 import { siteConfig } from '../site/config';
-import { BookingLink } from './BookingLink';
 import { RouteAction } from './RouteAction';
 type Inquiry={name:string;email:string;company:string;service:string;details:string};
 type Props={screen?:string;embedded?:boolean};
@@ -45,15 +44,15 @@ export function ContactForm({screen='home',embedded=false}:Props) {
       </div>
       {embedded && <label htmlFor={`${id}-company`}>Company<input id={`${id}-company`} name="company" placeholder="Company name" autoComplete="organization" maxLength={200}/></label>}
       <label htmlFor={`${id}-service`}>{embedded?'Service':'I’m interested in'}<select id={`${id}-service`} name="service" defaultValue={Object.hasOwn(services,screen)?screen:''}><option value="">{embedded?'Choose a service':'Choose a solution'}</option>{Object.entries(services).map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
-      <label htmlFor={`${id}-details`}>Project details<textarea id={`${id}-details`} name="details" placeholder="What would you like to build or improve?" rows={4} required maxLength={8000}/></label>
+      <label className="inquiry-details" htmlFor={`${id}-details`}>Project details<textarea id={`${id}-details`} name="details" placeholder="What would you like to build or improve?" rows={4} required maxLength={8000}/></label>
     </div>
-    <div className="inquiry-actions"><button type="submit" className="pill pill-dark" disabled={status==='sending'}>Review inquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button><BookingLink className="booking-link"/>{siteConfig.contactEmail&&<a className="booking-link" href={`mailto:${siteConfig.contactEmail}`}>Email us</a>}</div>
-    {!siteConfig.contactEndpoint && <p className="delivery-note">Online inquiry delivery is not connected yet. You can review your details or book a call.</p>}
+    <div className="inquiry-actions"><button type="submit" className="pill pill-dark" disabled={status==='sending'}>Review inquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>{siteConfig.contactEmail&&<a className="booking-link" href={`mailto:${siteConfig.contactEmail}`}>Email us</a>}</div>
+    {!siteConfig.contactEndpoint && <p className="delivery-note">Online inquiry delivery is not connected yet. You can review your details here.</p>}
     {review && <section className="inquiry-review" ref={reviewRef} tabIndex={-1} aria-label="Inquiry review"><h3>Review your inquiry</h3><dl>{[['Name',review.name],['Work email',review.email],['Company',review.company],['Service',services[review.service]||'To discuss'],['Project',review.details]].filter(([,v])=>v).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <button type="button" className="text-link" disabled={status==='sending'} onClick={()=>{setReview(null);setStatus('idle');form.current?.querySelector<HTMLInputElement>('input')?.focus();}}>Edit details</button>
       {siteConfig.contactEndpoint && status!=='sent' && <button type="button" className="pill pill-dark" disabled={status==='sending'} onClick={send}>{status==='sending'?'Sending…':'Send inquiry'}</button>}
       {status==='sent' && <p role="status">Your inquiry was accepted by the connected service.</p>}
-      {status==='error' && <p role="alert">Your inquiry could not be sent. Please try again or book a call.</p>}
+      {status==='error' && <p role="alert">Your inquiry could not be sent. Please try again.</p>}
       {!siteConfig.contactEndpoint && <p role="status">Nothing has been sent. Your details remain in this page.</p>}
     </section>}
   </form>;

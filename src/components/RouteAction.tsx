@@ -2,10 +2,11 @@ import type { HTMLAttributes, ReactNode, MouseEvent } from 'react';
 import { routeHref } from '../site/routes.mjs';
 import { useSite, type Overlay } from '../site/runtime';
 type Props = HTMLAttributes<HTMLElement> & { to:string; children?:ReactNode; 'data-node-label'?:string };
-const overlays = new Set(['menu','contact']);
+const overlays = new Set(['menu']);
 
 export function RouteAction({to,children,onClick,onPointerEnter,...props}:Props) {
   const site = useSite();
+  if (to === 'contact') to = 'contact-page';
   if(to==='dismiss' || overlays.has(to)) return <button {...props} type="button" onPointerEnter={onPointerEnter} onClick={event=>{
     onClick?.(event); if(event.defaultPrevented)return;
     if(to==='dismiss')site.close(); else site.open({kind:to} as Overlay,event.currentTarget);

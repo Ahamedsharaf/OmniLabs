@@ -327,6 +327,24 @@
   ],
   "business-workspace-4k": [
     {
+      "src": "/images/business-workspace-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 64690
+    },
+    {
+      "src": "/images/business-workspace-2560.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 90846
+    },
+    {
+      "src": "/images/business-workspace-3072.webp",
+      "width": 3072,
+      "height": 1728,
+      "bytes": 112810
+    },
+    {
       "src": "/images/business-workspace-3840.webp",
       "width": 3840,
       "height": 2160,

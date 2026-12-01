@@ -47,7 +47,7 @@
 .header-menu-toggle { display:none; }
 @media(max-width:1100px) {
   :root { --masthead-height: 72px; }
-  .header-primary,.header-dropdown-disclosure[data-nav-menu="contact-page"] { display:none; }
+  .header-primary,.header-contact { display:none; }
   .header-menu-toggle { display:inline-flex; }
 }
 @media(max-width:639px) { :root { --masthead-height: 64px; } }

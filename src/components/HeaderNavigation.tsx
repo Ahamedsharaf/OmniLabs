@@ -1,14 +1,11 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { RouteAction } from './RouteAction';
-import { siteConfig } from '../site/config';
 import { primaryNavigation, type NavigationSection } from '../site/primary-navigation';
 
 const contact: NavigationSection = {
   label: 'Let’s talk',
   to: 'contact-page',
-  links: [
-    ['Share a project brief', 'contact-page:inquiry', 'Tell us about your project, goals, and timing.'],
-  ],
+  links: [],
 };
 
 export function HeaderNavigation() {
@@ -52,14 +49,14 @@ export function HeaderNavigation() {
 
   function renderSection({ label, to, links, disclosure }: NavigationSection) {
     if (!links.length) {
-      return <RouteAction key={to} to={to} className="header-dropdown-trigger header-nav-link"
-        data-node-label="Header Navigation Link" onClick={() => setActive(null)}>
+      const isContact = to === contact.to;
+      return <RouteAction key={to} to={to} className={isContact ? 'header-dropdown-trigger header-contact' : 'header-dropdown-trigger header-nav-link'}
+        data-node-label={isContact ? 'Masthead Contact Button' : 'Header Navigation Link'} onClick={() => setActive(null)}>
         <span className="header-nav-label">{label}</span>
       </RouteAction>;
     }
 
     const isContact = to === contact.to;
-    const booking = isContact ? siteConfig.calUrl : undefined;
     const open = active === to;
     const panelId = `${id}-${to}-panel`;
     const close = () => {
@@ -129,15 +126,7 @@ export function HeaderNavigation() {
                       <span className="header-dropdown-description">{description}</span>
                     </RouteAction>
                   ))}
-                  {booking && <a href={booking} target="_blank" rel="noopener noreferrer" className="header-dropdown-link"
-                    onClick={() => {
-                      document.getElementById(triggerProps.id)?.focus({ preventScroll: true });
-                      close();
-                    }}>
-                    <span className="header-dropdown-name">Book a call</span>
-                    <span className="header-dropdown-description">Choose a time for a 30-minute call on Cal.com.</span>
-                    <span className="sr-only"> Opens in a new tab.</span>
-                  </a>}
+
                 </div>
               </div>
             </div>
