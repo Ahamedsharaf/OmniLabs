@@ -5,15 +5,6 @@ import { SiteNavigation } from "./navigation";
 import { homeHero } from "../site/home-hero.mjs";
 import { SelectedProjects } from "./selected-projects";
 
-const industryExamples = [
-  { to: "retail", title: "Retail & e-commerce", summary: "Connect product content, order enquiries, and store operations." },
-  { to: "hospitality", title: "Hospitality & travel", summary: "Answer guest questions and connect booking requests to your team." },
-  { to: "realestate", title: "Real estate", summary: "Capture property enquiries and route follow-ups to the right agent." },
-  { to: "professional", title: "Professional services", summary: "Bring client intake, internal knowledge, and delivery into one workflow." },
-  { to: "growing", title: "Growing businesses", summary: "Automate the repetitive tasks that slow down a small team." },
-  { to: "enterprise", title: "Enterprise teams", summary: "Build around existing systems, with a clear path for human review." },
-];
-
 function Homepage() {
   return <div className="homepage" style={{ "--omni-paper": "#ffffff" }}>
   <section data-node-label="Cinematic Hero" aria-labelledby="home-heading" className="home-hero">
@@ -60,7 +51,7 @@ function Homepage() {
       </div>
       <div data-node-label="Business Challenge Cards" className="grid grid-cols-[minmax(0px,_1fr)_minmax(0px,_1fr)_minmax(0px,_1fr)] gap-3.5 max-[639px]:grid-cols-1" data-artboard-style="ref-102">
         <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="creative" aria-label="Launch campaigns faster — AI Creative & Marketing" data-artboard-style="ref-19">
-          <Artwork data-node-label="Creative Film Still" role="img" aria-label="Cinematic still of a man using a desk phone" className="absolute inset-0 size-full bg-cover bg-no-repeat [background-position:50%_50%]" image="creative-film-still" positionId="art-2" sizes="(max-width: 639px) max(335px, calc(100vw - 44px)), (max-width: 1100px) 350px, 440px"></Artwork>
+          <Artwork data-node-label="Creative Film Still" role="img" aria-label="Cinematic still of a man at his desk, seen through office windows" className="absolute inset-0 size-full" image="campaign-window-still" positionId="art-2" sizes="(max-width: 639px) calc(100vw - 44px), (max-width: 1390px) 30vw, 431px" />
           <div data-node-label="Challenge Photograph Contrast" className="inset-0 block absolute [background-image:linear-gradient(180deg,_var(--omni-cinema-scrim)_0%,_var(--omni-cinema-soft)_27%,_var(--omni-clear-shade)_52%,_var(--omni-clear-shade)_65%,_var(--omni-cinema-scrim)_100%)]"></div>
           <div data-node-label="Challenge Concept Header" className="flex relative min-w-0 justify-between items-start z-[10] gap-[7px]" data-artboard-style="ref-20">
             <span data-node-label="Challenge Concept Title" className="max-w-[273px] [color:var(--nura-white)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[35px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-1.925px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[1000px]:text-[25px] max-[639px]:text-[30px] max-[900px]:tracking-[-0.9px]" data-artboard-style="ref-21">Launch campaigns faster</span>
@@ -242,22 +233,6 @@ function Homepage() {
           <p>Approve the release and get the files, access, and guidance you need to take over.</p>
         </li>
       </ol>
-    </div>
-  </section>
-  <section id="industries" className="home-industries" aria-labelledby="home-industries-heading">
-    <div className="home-industries-inner">
-      <h2 id="home-industries-heading" tabIndex={-1}>Industries</h2>
-      <div className="home-industry-grid">
-        {industryExamples.map(({ to, title, summary }) => (
-          <RouteAction key={to} to={to} className="home-industry-link">
-            <div>
-              <h3>{title}</h3>
-              <p>{summary}</p>
-            </div>
-            <span className="home-industry-arrow" aria-hidden="true">→</span>
-          </RouteAction>
-        ))}
-      </div>
     </div>
   </section>
   </div>;

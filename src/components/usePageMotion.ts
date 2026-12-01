@@ -5,7 +5,6 @@ const revealTargets = [
   '.home-challenges [data-node-label="Challenge Gallery Heading"]',
   '.solutions-overview h2',
   ".home-delivery h2",
-  ".home-industries h2",
   '[data-node-label="Work Together Section"]',
   '[data-node-label$="Video Gallery"]',
   '[data-node-label="Visual Workflow Card"]',

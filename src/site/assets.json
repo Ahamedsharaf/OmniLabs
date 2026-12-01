@@ -398,5 +398,25 @@
       "height": 941,
       "bytes": 89450
     }
+  ],
+  "campaign-window-still": [
+    {
+      "src": "/images/campaign-window-still-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 18362
+    },
+    {
+      "src": "/images/campaign-window-still-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 49330
+    },
+    {
+      "src": "/images/campaign-window-still-1440.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 87518
+    }
   ]
 }
