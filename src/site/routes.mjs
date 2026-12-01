@@ -1,3 +1,5 @@
+import { automationProjects } from './automation-projects.mjs';
+
 export const routes = [
   { id:'home', path:'/', title:'Orsen Labs | AI Systems for Enterprise', description:'Orsen Labs helps businesses grow and operate better through creative marketing, intelligent AI agents and custom business software.' },
   { id:'solutions', path:'/solutions', title:'Solutions — Orsen Labs', description:'Creative marketing, AI agents and custom software, built around your business.' },
@@ -5,6 +7,9 @@ export const routes = [
   { id:'agents', path:'/solutions/agents-automation', title:'AI Agents & Automation — Orsen Labs', description:'Customer assistants, connected workflows, knowledge retrieval and automation with human oversight.' },
   { id:'software', path:'/solutions/business-software', title:'Applications & Business Software — Orsen Labs', description:'Websites, mobile apps and custom business software tailored to your operations.' },
   { id:'blog', path:'/blog', title:'Blog — Orsen Labs', description:'Ideas and perspectives on AI marketing, automation, and business software.' },
+  ...automationProjects.map(({ id, slug, partner, summary }) => ({
+    id, path: '/blog/' + slug, title: 'Orsen Labs × ' + partner + ' | Automation Projects', description: summary,
+  })),
   { id:'portfolio', path:'/portfolio', title:'Portfolio — Orsen Labs', description:'Browse Orsen Labs’ creative video concepts and case study sections for AI agents, automation, and business software.' },
   { id:'workflow', path:'/workflow', title:'Our Workflow — Orsen Labs', description:'From first idea to working business: discover, design, build, review, launch and improve.' },
   { id:'industries', path:'/industries', title:'Industries — Orsen Labs', description:'Practical applications for retail, hospitality, real estate, professional services, growing businesses and enterprise teams.' },
