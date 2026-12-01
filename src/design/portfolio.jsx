@@ -1,6 +1,5 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
 import { VideoPreview } from "../components/VideoPreview";
-import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { SelectedProjects } from "./selected-projects";
@@ -51,16 +50,8 @@ function PortfolioVideoCard({ item }) {
   const portrait = item.ratio === "9:16";
   return (
     <figure className="creative-project">
-      <VideoPreview data-portrait={portrait} className="creative-project-poster" item={item}>
-        <Artwork
-          className="absolute inset-0 size-full"
-          image={item.image}
-          sizes={portrait
-            ? "(max-width: 760px) calc(50vw - 26px), 340px"
-            : "(max-width: 480px) calc(100vw - 44px), (max-width: 760px) calc(50vw - 26px), 340px"}
-        />
-      </VideoPreview>
-      <figcaption>{item.title}</figcaption>
+      <VideoPreview data-portrait={portrait} className="creative-project-poster" item={item} />
+      <figcaption>{item.title} <span>· Demo</span></figcaption>
     </figure>
   );
 }
@@ -86,7 +77,6 @@ function CreativePortfolio() {
 }
 
 const collectionDescriptions = {
-  "creative-videos": "Concept posters for commercials, creator-style ads, and motion design.",
   "automation-case-studies": "See how Orsen Labs approaches intake, handoffs, and connected workflows.",
   "software-case-studies": "Case studies on the websites and business tools we build.",
 };
@@ -100,7 +90,7 @@ function PortfolioPage({ pageKey }) {
       <div className="portfolio-shell">
         <h1 tabIndex={-1}>{collection.title}</h1>
           <>
-            <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>
+            {collectionDescriptions[collection.id] && <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>}
             {collection === creativeCollection && <CreativePortfolio />}
             {collection === automationCollection && <SelectedProjects showHeading={false} />}
             {collection.service === "software" && (

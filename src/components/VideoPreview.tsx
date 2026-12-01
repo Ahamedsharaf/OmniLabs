@@ -1,6 +1,46 @@
-import type { HTMLAttributes, ReactNode } from 'react';
-import { useSite, type MediaItem } from '../site/runtime';
-export function VideoPreview({item,children,...props}:HTMLAttributes<HTMLButtonElement>&{item:MediaItem;children:ReactNode}) {
-  const site=useSite();
-  return <button {...props} role={undefined} type="button" aria-label={`View ${item.title} concept poster`} onClick={e=>site.open({kind:'media',item},e.currentTarget)}>{children}</button>;
+import { useRef, useState, type HTMLAttributes } from 'react';
+import assets from '../site/assets.json';
+import type { MediaItem } from '../site/runtime';
+
+export function VideoPreview({ item, ...props }: HTMLAttributes<HTMLDivElement> & { item: MediaItem }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const format = item.ratio === '9:16' ? 'portrait' : 'landscape';
+  const poster = assets[item.image].at(-1)?.src;
+
+  function play() {
+    setFailed(false);
+    void videoRef.current?.play().catch(() => setFailed(true));
+  }
+
+  return (
+    <div {...props}>
+      <video
+        ref={videoRef}
+        src={`/videos/demo-${item.image}-${format}.mp4`}
+        poster={poster}
+        controls
+        playsInline
+        preload="none"
+        aria-label={`${item.title} demo video`}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)}
+        onClick={event => {
+          const video = event.currentTarget;
+          const bounds = video.getBoundingClientRect();
+          if (event.clientY > bounds.bottom - 48) return;
+          if (video.paused) play();
+          else video.pause();
+        }}
+      />
+      {!playing && !failed && (
+        <button type="button" className="creative-project-play" aria-label={`Play ${item.title} demo video`} onClick={play}>
+          <span aria-hidden="true">▶</span>
+        </button>
+      )}
+      {failed && <p className="creative-project-error" role="status">Video unavailable. Please try again.</p>}
+    </div>
+  );
 }
