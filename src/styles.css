@@ -300,6 +300,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .project-story-heading p { max-width: 680px; margin: 0; color: #b8bcb8; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
 .project-story-hero { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; margin: 0; background: #1c2423; }
 .project-story-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-story-hero[data-project-theme="y5"] img { object-position: 50% 18%; }
 .project-story-body { display: grid; gap: clamp(44px, 5vw, 70px); max-width: 720px; margin: clamp(68px, 8vw, 116px) auto 0; }
 .project-story-body h2 { margin: 0 0 16px; font-size: clamp(22px, 2vw, 28px); font-weight: 400; letter-spacing: -.035em; }
 .project-story-body p { margin: 0; color: #e2e3e0; font-size: 17px; line-height: 1.7; }

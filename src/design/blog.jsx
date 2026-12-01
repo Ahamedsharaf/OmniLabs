@@ -36,7 +36,7 @@ function ProjectStoryPage({ pageKey }) {
           <h1 tabIndex={-1}>{project.headline}</h1>
           <p>An automation project for {project.partner}, by Orsen Labs.</p>
         </header>
-        <figure className="project-story-hero">
+        <figure className="project-story-hero" data-project-theme={project.theme}>
           <img src={`/images/project-partners/${project.theme}.webp`} alt="" fetchPriority="high" />
         </figure>
         <div className="project-story-body">
