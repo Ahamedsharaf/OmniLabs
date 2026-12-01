@@ -5,7 +5,7 @@ function PartnerWordmark({ theme }) {
   return (
     <img
       className={`partner-wordmark partner-wordmark--${theme}`}
-      src={`/images/partner-logos/${theme}-wordmark.svg`}
+      src={`/images/partner-logos/${theme}-wordmark.png`}
       width="520"
       height="160"
       alt=""
