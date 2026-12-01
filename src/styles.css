@@ -243,10 +243,8 @@ main:focus,h1:focus,h2:focus { outline:none; }
 }
 .project-brand-master {
   display: block;
-  width: 100%;
+  width: clamp(36px, 9cqi, 50px);
   height: auto;
-  max-width: 190px;
-  max-height: 34px;
   object-fit: contain;
 }
 .project-lockup-divider {
@@ -270,14 +268,12 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .home-editorial-card:focus-visible { outline: 3px solid #264b3d; outline-offset: 6px; border-radius: 12px; }
 @media (max-width: 620px) {
   .project-lockup { width: min(72%, 270px); gap: clamp(6px, 2cqi, 10px); }
-  .project-brand-master { max-width: 180px; max-height: 31px; }
   .project-lockup-divider { font-size: clamp(23px, 5.4cqi, 28px); }
   .partner-wordmark { height: 32px; max-width: 185px; }
   .project-artwork { border-radius: 10px; }
 }
 @media (max-width: 360px) {
   .project-lockup { width: min(78%, 240px); gap: 6px; }
-  .project-brand-master { max-height: 28px; }
   .partner-wordmark { height: 28px; }
 }
 

@@ -20,7 +20,7 @@ export function ProjectArtwork({ project }) {
     <div className="project-artwork" data-project-theme={project.theme} aria-hidden="true">
       <img className="project-backdrop" src={`/images/project-partners/${project.theme}.webp`} alt="" loading="lazy" decoding="async" />
       <div className="project-lockup">
-        <img className="project-brand-master" src="/images/orsen-logo-white-640-v1.webp" alt="" width="640" height="111" loading="lazy" decoding="async" />
+        <img className="project-brand-master" src="/orsen-favicon-white.png" alt="" width="64" height="64" loading="lazy" decoding="async" />
         <span className="project-lockup-divider">×</span>
         <PartnerWordmark theme={project.theme} />
       </div>
