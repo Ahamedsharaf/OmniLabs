@@ -761,12 +761,13 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .home-delivery, .home-industries { padding-inline: var(--home-gutter); }
 .home-delivery-panel, .home-industries-inner { max-width: 1320px; margin-inline: auto; }
 .home-delivery-panel {
-  --delivery-line: #c5d5ca;
+  --delivery-line: #d9d9d9;
+  --delivery-copy: #585858;
   padding: clamp(26px, 5vw, 68px);
-  border: 1px solid #dce6e0;
+  border: 1px solid #e7e7e7;
   border-radius: 16px;
-  background: linear-gradient(125deg, #f2f7f3, #e6f0ea);
-  color: #1c3029;
+  background: #fff;
+  color: #171717;
 }
 .home-delivery-intro {
   display: grid;
@@ -780,7 +781,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   margin: 0 0 18px;
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.5;
-  color: #41544c;
+  color: var(--delivery-copy);
 }
 .home-delivery-steps {
   display: grid;
@@ -802,7 +803,8 @@ main:focus,h1:focus,h2:focus { outline:none; }
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #456854;
+  background: #262626;
+  box-shadow: 0 0 0 4px #fff;
 }
 .home-delivery-steps h3, .home-industry-link h3 {
   margin: 0 0 7px;
@@ -814,7 +816,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .home-delivery-steps p, .home-industry-link p {
   max-width: 48ch;
   margin: 0;
-  color: #485952;
+  color: var(--delivery-copy, #485952);
   font-size: clamp(15px, 1.16vw, 17px);
   line-height: 1.55;
 }
