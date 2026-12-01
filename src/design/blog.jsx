@@ -2,6 +2,7 @@ import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { ProjectArtwork, SelectedProjects } from "./selected-projects";
 import { automationProjects } from "../site/automation-projects.mjs";
+import { bluenetProject } from "../site/software-projects.mjs";
 
 function BlogPage() {
   return <><section className="journal-lead" aria-labelledby="journal-heading">
@@ -102,4 +103,47 @@ function ProjectStoryPage({ pageKey }) {
   );
 }
 
-export { BlogPage, ProjectStoryPage };
+function SoftwareStoryPage() {
+  return (
+    <article className="project-story project-story--software">
+      <SiteNavigation darkScroll />
+      <div className="project-story-inner">
+        <header className="project-story-heading">
+          <p className="software-story-name">{bluenetProject.name}</p>
+          <h1 tabIndex={-1}>{bluenetProject.headline}</h1>
+          <p>{bluenetProject.summary}</p>
+        </header>
+        <div className="project-story-layout">
+          <div className="project-story-body">
+            <section>
+              <h2>The challenge</h2>
+              <p>Seafood buyers need to see what local sellers have available. Sellers need a way to list their catch and manage orders. Bluenet brings both tasks into one web app.</p>
+            </section>
+            <section>
+              <h2>Building it</h2>
+              <p>The public market lets buyers browse catches by seller and choose weight and preparation options when ordering. A separate portal lets sellers update listings, add photos, and manage orders.</p>
+              <p>The price comparison page uses dated reports from the Central Bank of Sri Lanka. Each comparison shows its source and date so readers can put market changes in context.</p>
+            </section>
+            <section>
+              <h2>What the app delivers</h2>
+              <p>Buyers can browse and order in one place. Sellers can track listings and orders from their own workspace, while administrators can verify sellers and moderate listings.</p>
+            </section>
+          </div>
+          <aside className="project-story-facts" aria-labelledby="software-project-details">
+            <h2 id="software-project-details">About the project</h2>
+            <dl>
+              <div><dt>Product</dt><dd>Seafood marketplace</dd></div>
+              <div><dt>Industry</dt><dd>Fisheries</dd></div>
+              <div><dt>Platform</dt><dd>Web application</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <div className="software-story-return">
+          <RouteAction to="software-case-studies" className="project-story-back">All software case studies</RouteAction>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export { BlogPage, ProjectStoryPage, SoftwareStoryPage };

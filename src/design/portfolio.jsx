@@ -5,6 +5,7 @@ import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { SelectedProjects } from "./selected-projects";
 import { portfolioCollections } from "../site/portfolio-collections";
+import { bluenetProject } from "../site/software-projects.mjs";
 
 const [creativeCollection, automationCollection] = portfolioCollections;
 const portfolioVideoData = [
@@ -87,7 +88,7 @@ function CreativePortfolio() {
 const collectionDescriptions = {
   "creative-videos": "Concept posters for commercials, creator-style ads, and motion design.",
   "automation-case-studies": "See how Orsen Labs approaches intake, handoffs, and connected workflows.",
-  "software-case-studies": "Software case studies will appear here when published.",
+  "software-case-studies": "Case studies on the websites and business tools we build.",
 };
 
 function PortfolioPage({ pageKey }) {
@@ -95,7 +96,7 @@ function PortfolioPage({ pageKey }) {
 
   return (
     <div className="portfolio-page">
-      <SiteNavigation darkScroll />
+      <SiteNavigation light />
       <div className="portfolio-shell">
         {collection && <RouteAction className="portfolio-back" to="portfolio">All projects</RouteAction>}
         <h1 tabIndex={-1}>{collection?.title ?? "Projects"}</h1>
@@ -105,7 +106,11 @@ function PortfolioPage({ pageKey }) {
             {collection === creativeCollection && <CreativePortfolio />}
             {collection === automationCollection && <SelectedProjects showHeading={false} />}
             {collection.service === "software" && (
-              <RouteAction className="portfolio-text-link" to={collection.service}>Explore business software</RouteAction>
+              <RouteAction className="portfolio-case-link" to={bluenetProject.id}>
+                <h2>{bluenetProject.name}</h2>
+                <p>{bluenetProject.summary}</p>
+                <span>Read the case study</span>
+              </RouteAction>
             )}
             <nav className="portfolio-text-nav portfolio-more" aria-label="Other project collections">
               {portfolioCollections.filter(item => item.id !== collection.id).map(({ id, title }) => (

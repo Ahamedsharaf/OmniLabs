@@ -1,4 +1,5 @@
 import { automationProjects } from './automation-projects.mjs';
+import { bluenetProject } from './software-projects.mjs';
 
 export const routes = [
   { id:'home', path:'/', title:'Orsen Labs | AI Systems for Enterprise', description:'Orsen Labs helps businesses grow and operate better through creative marketing, intelligent AI agents and custom business software.' },
@@ -14,6 +15,7 @@ export const routes = [
   { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'Concept posters for commercials, creator ads, and motion design.' },
   { id:'automation-case-studies', path:'/portfolio/automation', title:'AI Agents & Automation Projects — Orsen Labs', description:'Explore Orsen Labs’ automation projects for IndiCard, imaadPharma, Y5 Hut, and SmartX.' },
   { id:'software-case-studies', path:'/portfolio/software', title:'Business Software Projects — Orsen Labs', description:'Explore applications and business software from Orsen Labs.' },
+  { id: bluenetProject.id, path: bluenetProject.path, title: 'Bluenet Case Study — Orsen Labs', description: bluenetProject.summary },
   { id:'workflow', path:'/workflow', title:'Our Workflow — Orsen Labs', description:'From first idea to working business: discover, design, build, review, launch and improve.' },
   { id:'industries', path:'/industries', title:'Industries — Orsen Labs', description:'Practical applications for retail, hospitality, real estate, professional services, growing businesses and enterprise teams.' },
   { id:'retail', path:'/industries/retail-ecommerce', title:'Retail & E-commerce — Orsen Labs', description:'Connect product content, customer support and retail operations.' },

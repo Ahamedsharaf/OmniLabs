@@ -218,7 +218,7 @@ function Homepage() {
       </div>
     </div>
   </section>
-  <SelectedProjects showHeading={false} />
+  <SelectedProjects />
   <section className="home-delivery" aria-labelledby="home-delivery-heading">
     <div className="home-delivery-panel">
       <div className="home-delivery-intro">

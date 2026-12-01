@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { automationProjects } from './automation-projects.mjs';
 import { portfolioCollections } from './portfolio-collections';
+import { bluenetProject } from './software-projects.mjs';
 
 export type PageView = ComponentType<{ pageKey: string }>;
 
@@ -12,6 +13,7 @@ const standalonePages: Partial<Record<string, [file: string, component: string]>
   portfolio: ['portfolio', 'PortfolioPage'],
   ...Object.fromEntries(portfolioCollections.map(({ id }) => [id, ['portfolio', 'PortfolioPage']])),
   blog: ['blog', 'BlogPage'],
+  [bluenetProject.id]: ['blog', 'SoftwareStoryPage'],
   ...Object.fromEntries(automationProjects.map(({ id }) => [id, ['blog', 'ProjectStoryPage']])),
   workflow: ['workflow', 'WorkflowPage'],
   'work-with-us': ['work-with-us', 'WorkWithUsPage'],
