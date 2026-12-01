@@ -1,10 +1,11 @@
 .portfolio-page {
-  --portfolio-link: var(--omni-spruce);
-  --portfolio-rule: var(--omni-line);
+  --portfolio-link: #bad8c9;
+  --portfolio-muted: #bfc3bf;
+  --portfolio-rule: #303331;
   min-height: min(66svh, 650px);
   padding: calc(var(--masthead-height) + clamp(36px, 6vw, 80px)) clamp(22px, 4.17vw, 60px) clamp(68px, 8vw, 112px);
-  background: #fff;
-  color: var(--nura-ink);
+  background: #080909;
+  color: #f7f7f5;
   font-family: var(--omni-interface-font);
 }
 .portfolio-shell { max-width: 700px; margin-inline: auto; }
@@ -18,7 +19,7 @@
 .portfolio-shell h1 { font-size: clamp(34px, 4vw, 56px); font-weight: 300; text-wrap: balance; }
 .portfolio-intro {
   margin: 14px 0 18px;
-  color: var(--omni-muted);
+  color: var(--portfolio-muted);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -40,11 +41,18 @@
 .portfolio-case-link {
   display: block;
   margin-top: 26px;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--portfolio-rule);
+}
+.portfolio-case-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 18px;
 }
 .portfolio-case-link h2 { font-size: 26px; }
-.portfolio-case-link p { margin: 8px 0 12px; color: var(--omni-muted); line-height: 1.5; }
+.portfolio-case-link p { margin: 8px 0 12px; color: var(--portfolio-muted); line-height: 1.5; }
 .portfolio-case-link span { color: var(--portfolio-link); text-decoration: underline; text-underline-offset: .2em; }
 .portfolio-case-link:is(:hover, :focus-visible) h2 { color: var(--portfolio-link); }
 .portfolio-more { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--portfolio-rule); }
@@ -67,7 +75,7 @@
   outline-color: var(--portfolio-link);
   outline-offset: 4px;
 }
-.creative-project figcaption { margin-top: 6px; font-size: 14px; color: var(--omni-muted); }
+.creative-project figcaption { margin-top: 6px; font-size: 14px; color: var(--portfolio-muted); }
 .portfolio-page .home-card-section { padding: 12px 0 0; background: transparent; }
 .portfolio-page .home-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .portfolio-page .project-artwork { border-radius: 6px; }

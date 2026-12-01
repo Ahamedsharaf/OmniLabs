@@ -96,7 +96,7 @@ function PortfolioPage({ pageKey }) {
 
   return (
     <div className="portfolio-page">
-      <SiteNavigation light />
+      <SiteNavigation darkScroll />
       <div className="portfolio-shell">
         {collection && <RouteAction className="portfolio-back" to="portfolio">All projects</RouteAction>}
         <h1 tabIndex={-1}>{collection?.title ?? "Projects"}</h1>
@@ -107,6 +107,7 @@ function PortfolioPage({ pageKey }) {
             {collection === automationCollection && <SelectedProjects showHeading={false} />}
             {collection.service === "software" && (
               <RouteAction className="portfolio-case-link" to={bluenetProject.id}>
+                <img className="portfolio-case-image" {...bluenetProject.image} alt="" decoding="async" />
                 <h2>{bluenetProject.name}</h2>
                 <p>{bluenetProject.summary}</p>
                 <span>Read the case study</span>

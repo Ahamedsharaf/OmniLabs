@@ -113,6 +113,9 @@ function SoftwareStoryPage() {
           <h1 tabIndex={-1}>{bluenetProject.headline}</h1>
           <p>{bluenetProject.summary}</p>
         </header>
+        <figure className="project-story-hero">
+          <img {...bluenetProject.image} fetchPriority="high" decoding="async" />
+        </figure>
         <div className="project-story-layout">
           <div className="project-story-body">
             <section>
