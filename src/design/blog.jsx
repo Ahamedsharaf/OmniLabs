@@ -29,7 +29,7 @@ function ProjectStoryPage({ pageKey }) {
   const related = automationProjects.filter(({ id }) => id !== pageKey);
   return (
     <article className="project-story">
-      <SiteNavigation />
+      <SiteNavigation darkScroll />
       <div className="project-story-inner">
         <header className="project-story-heading">
           <img className="project-story-partner" src={`/images/partner-logos/${project.theme}-wordmark.png`} alt={project.partner} width="520" height="160" />
