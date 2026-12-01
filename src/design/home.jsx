@@ -2,7 +2,6 @@
 import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
-import { WorkTogetherBand } from "./visuals";
 import { homeHero } from "../site/home-hero.mjs";
 import { SelectedProjects } from "./selected-projects";
 
@@ -259,7 +258,6 @@ function Homepage() {
       </div>
     </div>
   </div>
-  <WorkTogetherBand />
 
 
 
