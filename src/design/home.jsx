@@ -214,16 +214,17 @@ function Homepage() {
       </div>
     </div>
   </div>
-  <section className="automation-spotlight" aria-labelledby="automation-spotlight-heading">
+  <section className="automation-spotlight" aria-labelledby="projects-heading">
+    <div className="home-card-container automation-spotlight-heading"><h2 id="projects-heading" tabIndex={-1}>Automation Projects</h2></div>
     <div className="automation-spotlight-frame">
       <img src="/images/automation-calls-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
       <div className="automation-spotlight-content">
-        <h2 id="automation-spotlight-heading">Automate the busywork.<br />Make room for more.</h2>
+        <h3>Automate the busywork.<br />Make room for more.</h3>
         <RouteAction to="agents" className="automation-spotlight-link">Explore automation</RouteAction>
       </div>
     </div>
   </section>
-  <SelectedProjects />
+  <SelectedProjects showHeading={false} />
   <section className="automation-spotlight" aria-labelledby="creative-spotlight-heading">
     <div className="automation-spotlight-frame">
       <img src="/images/creative-marketing-studio.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />

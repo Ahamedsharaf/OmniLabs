@@ -26,11 +26,11 @@ export function ProjectArtwork({ project }) {
   );
 }
 
-export function SelectedProjects({ id = "projects", title = "Automation Projects" }) {
+export function SelectedProjects({ id = "projects", title = "Automation Projects", showHeading = true }) {
   return (
     <section id={id} className="home-card-section" aria-labelledby={id + "-heading"}>
       <div className="home-card-container">
-        <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>
+        {showHeading && <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>}
         <div className="home-card-grid">
           {automationProjects.map(project => (
             <RouteAction key={project.id} to={project.id} className="home-editorial-card" aria-label={"Read the Orsen Labs and " + project.partner + " project story"}>
