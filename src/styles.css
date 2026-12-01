@@ -206,6 +206,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   isolation: isolate;
   container-type: inline-size;
   aspect-ratio: 3 / 2;
+  border: 1px solid rgba(255,255,255,.16);
   border-radius: 12px;
   background: var(--project-fallback);
   color: #fff;
@@ -218,23 +219,41 @@ main:focus,h1:focus,h2:focus { outline:none; }
 }
 .project-artwork::before {
   z-index: -2;
-  background: var(--project-image) center / cover no-repeat;
+  background: var(--project-gradient);
 }
 .project-artwork::after {
   z-index: -1;
-  background: var(--project-overlay);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.11), transparent 44%),
+    linear-gradient(0deg, rgba(5,12,21,.24), transparent 62%);
 }
-.project-artwork[data-project-theme="y5"],
+.project-artwork[data-project-theme="y5"] {
+  --project-fallback: #143c52;
+  --project-gradient:
+    radial-gradient(100% 120% at 86% 0%, rgba(192,214,227,.72) 0%, transparent 58%),
+    radial-gradient(72% 110% at 4% 100%, rgba(105,139,82,.84) 0%, transparent 66%),
+    linear-gradient(132deg, #1452a4 0%, #286cbd 38%, #214c66 69%, #16362f 100%);
+}
+.project-artwork[data-project-theme="smartx"] {
+  --project-fallback: #102a60;
+  --project-gradient:
+    radial-gradient(74% 115% at 10% 12%, rgba(70,146,255,.88) 0%, transparent 66%),
+    radial-gradient(82% 100% at 96% 92%, rgba(45,181,219,.58) 0%, transparent 63%),
+    linear-gradient(136deg, #0b1d43 0%, #173e9e 51%, #07192c 100%);
+}
 .project-artwork[data-project-theme="indicard"] {
-  --project-fallback: #294953;
-  --project-image: url("/images/project-soft-light.webp");
-  --project-overlay: linear-gradient(132deg, rgba(21, 57, 67, .40), rgba(19, 42, 52, .34) 54%, rgba(9, 27, 37, .57));
+  --project-fallback: #27264d;
+  --project-gradient:
+    radial-gradient(86% 120% at 94% 4%, rgba(176,175,255,.72) 0%, transparent 59%),
+    radial-gradient(80% 112% at 4% 100%, rgba(119,104,220,.72) 0%, transparent 65%),
+    linear-gradient(133deg, #242643 0%, #4d4f99 52%, #19243d 100%);
 }
-.project-artwork[data-project-theme="smartx"],
 .project-artwork[data-project-theme="imaad"] {
-  --project-fallback: #1e4035;
-  --project-image: url("/images/project-motion-landscape.webp");
-  --project-overlay: linear-gradient(132deg, rgba(15, 48, 47, .32), rgba(12, 37, 34, .40) 56%, rgba(8, 26, 25, .57));
+  --project-fallback: #17443a;
+  --project-gradient:
+    radial-gradient(88% 118% at 92% 0%, rgba(172,205,155,.68) 0%, transparent 61%),
+    radial-gradient(78% 110% at 4% 100%, rgba(39,119,84,.78) 0%, transparent 65%),
+    linear-gradient(132deg, #13382f 0%, #286751 52%, #102c2d 100%);
 }
 .project-lockup {
   display: grid;
@@ -264,7 +283,6 @@ main:focus,h1:focus,h2:focus { outline:none; }
   height: 48px;
   max-width: 174px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
 }
 .home-editorial-card:focus-visible { outline: 3px solid #264b3d; outline-offset: 6px; border-radius: 12px; }
 @media (max-width: 620px) {

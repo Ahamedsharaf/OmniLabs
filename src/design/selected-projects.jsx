@@ -4,10 +4,10 @@ import { automationProjects } from "../site/automation-projects.mjs";
 function PartnerWordmark({ theme }) {
   return (
     <img
-      className="partner-wordmark"
-      src={`/images/partner-logos/${theme}-wordmark.png`}
-      width="2172"
-      height="724"
+      className={`partner-wordmark partner-wordmark--${theme}`}
+      src={`/images/partner-logos/${theme}-wordmark.svg`}
+      width="520"
+      height="160"
       alt=""
       loading="lazy"
       decoding="async"
