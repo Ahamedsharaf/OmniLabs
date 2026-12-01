@@ -65,8 +65,8 @@ main:focus,h1:focus,h2:focus { outline:none; }
   min-width:0;
   flex-direction:column;
   gap:3px;
-  font-family:"ABC Favorit",Inter,sans-serif;
-  font-size:clamp(32px, 3.4vw, 52px);
+  font-family:Inter,Arial,sans-serif;
+  font-size:clamp(32px, 3.65vw, 56px);
   font-weight:300;
   line-height:1.05;
   letter-spacing:-.052em;
@@ -389,6 +389,34 @@ main:focus,h1:focus,h2:focus { outline:none; }
 @media (max-width: 900px) { .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .premium-footer [data-node-label="Footer Navigation Area"] { padding: 64px 22px; } .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } .premium-footer [data-node-label="Footer Signature Crop"] { height: clamp(32px, 8.2vw, 56px); } }
 
+/* Homepage spacing and typography */
+.homepage {
+  --home-gutter: clamp(22px, 4.17vw, 60px);
+  --home-heading-size: clamp(34px, 4vw, 58px);
+}
+.home-intro {
+  padding: clamp(28px, 4vw, 52px) var(--home-gutter) 0;
+  color: var(--nura-ink);
+}
+.home-intro [data-node-label="Orsen Labs Brand Statement"] {
+  font-size: clamp(18px, 2vw, 25px);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.home-challenges {
+  padding: clamp(36px, 4.8vw, 68px) var(--home-gutter) clamp(34px, 4.3vw, 62px);
+}
+.homepage :is([data-node-label="Business Challenges Headline"], .solutions-overview h2, [data-node-label="Industry Display Type"]) {
+  font-family: Inter, Arial, sans-serif;
+  font-size: var(--home-heading-size);
+  font-weight: 300;
+  line-height: 1.07;
+  letter-spacing: -.052em;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-challenges .artwork-image { transition: transform .45s var(--entrance-ease); }
+  .home-challenges a:hover .artwork-image { transform: scale(1.025); }
+}
 /* Image-led challenge cards */
 [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] {
   min-height: 0;
@@ -422,7 +450,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 
 /* Solutions overview */
 .solutions-overview {
-  padding: clamp(40px, 4.8vw, 72px) clamp(22px, 4.17vw, 60px) clamp(60px, 7vw, 100px);
+  padding: clamp(18px, 2.2vw, 34px) var(--home-gutter) clamp(60px, 7vw, 100px);
   background: #fff;
   color: var(--nura-ink);
 }
@@ -575,14 +603,89 @@ main:focus,h1:focus,h2:focus { outline:none; }
   background: currentColor;
   box-shadow: 0 .65em currentColor;
 }
-.solution-preview-still {
-  display: block;
+.solution-campaign-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .45em;
+}
+.solution-campaign-title strong { font-size: 1.05em; font-weight: 600; }
+.solution-campaign-title > span {
+  flex-shrink: 0;
+  padding: .25em .5em;
+  border-radius: .4em;
+  background: var(--preview-accent-soft);
+  color: #5c437d;
+  font-size: .8em;
+  font-weight: 600;
+}
+.solution-campaign-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8cqi;
+}
+.solution-campaign-stages > div {
+  display: grid;
+  gap: .55em;
+  color: #493e56;
+  font-size: .84em;
+  line-height: 1.2;
+}
+.solution-campaign-frame {
+  display: grid;
+  position: relative;
+  place-items: center;
+  aspect-ratio: 1.08;
+  border-radius: .64em;
+  background: #f3eef9;
+  color: #6a548d;
+}
+.solution-campaign-frame--brief i {
+  position: relative;
+  width: 37%;
+  height: 52%;
+  border: 1px solid #745f96;
+  border-radius: .24em;
+  background: #fbf8ff;
+}
+.solution-campaign-frame--brief i::before {
+  position: absolute;
+  top: 25%;
+  inset-inline: 19%;
+  height: 1px;
+  box-shadow: 0 .32em currentColor, 0 .64em currentColor;
+  background: currentColor;
+  content: "";
+}
+.solution-campaign-frame--storyboard {
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  gap: .25em;
+  padding: 27%;
+}
+.solution-campaign-frame--storyboard i {
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.8;
-  object-fit: cover;
-  border-radius: .56em;
-  background: #e7dbef;
+  height: 100%;
+  border-radius: .22em;
+  background: #aa94c9;
+}
+.solution-campaign-frame--storyboard i:nth-child(2),
+.solution-campaign-frame--storyboard i:nth-child(3) { background: #d7c9e9; }
+.solution-campaign-frame--edit { background: #dfd1f0; color: #61487f; }
+.solution-campaign-frame--edit i {
+  position: relative;
+  width: 60%;
+  height: 26%;
+  border-block: 1px solid #aa94c5;
+  background: linear-gradient(90deg, #967bb6 38%, #f5eefb 39% 43%, #baa4d4 44% 67%, #f5eefb 68% 72%, #967bb6 73%);
+}
+.solution-campaign-frame--edit i::after {
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: 41%;
+  width: 1px;
+  background: currentColor;
+  content: "";
 }
 .solution-preview-edit, .solution-preview-row { display: flex; justify-content: space-between; align-items: center; gap: .4em; }
 .solution-preview-edit { font-size: .88em; color: #56625f; }

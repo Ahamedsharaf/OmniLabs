@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 
 const revealTargets = [
   ':scope > [data-node-label]:not([data-node-label="Cinematic Hero"])',
+  '.home-challenges [data-node-label="Challenge Gallery Heading"]',
+  '.solutions-overview h2',
+  '[data-node-label="Industry Display Type"]',
   '[data-node-label="Work Together Section"]',
   '[data-node-label$="Video Gallery"]',
   '[data-node-label="Visual Workflow Card"]',
@@ -11,7 +14,7 @@ const revealTargets = [
 export function usePageMotion(page: string) {
   useEffect(() => {
     const main = document.querySelector('main');
-    if (!main || !('IntersectionObserver' in window)) return;
+    if (!main || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const elements = [...main.querySelectorAll<HTMLElement>(revealTargets)];
     const observer = new IntersectionObserver(entries => {

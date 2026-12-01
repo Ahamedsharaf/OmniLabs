@@ -22,7 +22,7 @@ function Homepage() {
           <span className="hero-line" data-node-label="Hero Second Line"><span>and software that grow your business.</span></span>
         </h1>
         <div data-node-label="Hero Supporting Content" className="flex min-w-0 max-w-[380px] flex-col justify-self-end gap-5" data-artboard-style="ref-6">
-          <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">Orsen Labs creates AI campaigns, automates work with agents, and builds custom business software.</span>
+          <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">We produce AI campaigns, build agents for everyday work, and develop software around your operations.</span>
           <div data-node-label="Hero Actions" className="flex flex-wrap items-center gap-2" data-artboard-style="ref-8">
             <RouteAction data-node-label="Explore Solutions Button" className="inline-flex w-fit min-h-[46px] shrink-0 justify-center items-center [background-color:var(--nura-white)] border-t border-b border-l border-r [color:var(--nura-ink)] text-[13px] font-medium leading-none rounded-full px-[17px] py-0 gap-2 border-transparent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="solutions" data-artboard-style="ref-9">
               <span data-node-label="Action Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-none tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-nowrap" data-artboard-style="ref-10">Explore our solutions</span>
@@ -39,12 +39,12 @@ function Homepage() {
 
     </div>
   </section>
-  <div data-node-label="Orsen Labs Introduction" className="block pt-11 pb-[35px] [background-color:var(--omni-paper)] [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] px-[60px]" data-artboard-style="ref-13">
+  <div data-node-label="Orsen Labs Introduction" className="home-intro" data-artboard-style="ref-13">
     <div data-node-label="Brand Statement Layout" className="flex w-full max-w-[1320px] flex-col items-center pt-0 pb-7 [border-top-color:var(--omni-line)] border-b [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 mx-auto my-0" data-artboard-style="ref-14">
       <span data-node-label="Orsen Labs Brand Statement" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-3xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-1.38px] text-center [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-15">Campaigns that connect. Systems that follow through.</span>
     </div>
   </div>
-  <div data-node-label="Business Challenge Gallery" className="block pt-[46px] pb-[58px] [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] max-[1000px]:px-9 max-[639px]:px-[22px] max-[639px]:pt-9 max-[639px]:pb-10" id="services">
+  <div data-node-label="Business Challenge Gallery" className="home-challenges" id="services">
     <div data-node-label="Challenge Gallery Content" className="flex w-full max-w-[1320px] flex-col mx-auto my-0 gap-[25px]" data-artboard-style="ref-16">
       <div data-node-label="Challenge Gallery Heading" className="flex flex-col items-start gap-2" data-artboard-style="ref-17">
         <h2 data-node-label="Business Challenges Headline" className="w-fit [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[62px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-3.41px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[900px]:text-[50px] max-[639px]:text-[39px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-18">Solving the problems</h2>
@@ -100,10 +100,23 @@ function Homepage() {
                 <span className="solution-preview-icon solution-preview-icon--film" />
                 <strong>Campaign studio</strong>
               </div>
-              <img className="solution-preview-still" src="/images/campaign-studio-fragrance.webp" alt="" width="720" height="360" loading="lazy" decoding="async" />
-              <div className="solution-preview-edit">
-                <span>Product campaign</span>
-                <span className="solution-preview-status">Ready</span>
+              <div className="solution-campaign-title">
+                <strong>Product launch</strong>
+                <span>In review</span>
+              </div>
+              <div className="solution-campaign-stages">
+                <div>
+                  <span className="solution-campaign-frame solution-campaign-frame--brief"><i /></span>
+                  <span>Brief</span>
+                </div>
+                <div>
+                  <span className="solution-campaign-frame solution-campaign-frame--storyboard"><i /><i /><i /><i /></span>
+                  <span>Storyboard</span>
+                </div>
+                <div>
+                  <span className="solution-campaign-frame solution-campaign-frame--edit"><i /></span>
+                  <span>Final edit</span>
+                </div>
               </div>
             </div>
           </div>
