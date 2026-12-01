@@ -20,7 +20,7 @@ function BlogPage() {
       <RouteAction to="contact-page" className="w-fit border-b border-[var(--nura-ink)] pb-1 text-[var(--nura-ink)]">Talk to our team ↗</RouteAction>
     </div>
   </section>
-  <SelectedProjects id="ai-automation" title="Automation case studies" />
+  <SelectedProjects id="ai-automation" title="Automation Projects" />
   </>;
 }
 
