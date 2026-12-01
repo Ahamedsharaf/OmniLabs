@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import { pageEntry, render } from '../.prerender/entry-server.js';
 import { routes } from '../src/site/routes.mjs';
-import { homeHero } from '../src/site/home-hero.mjs';
+import { homeHero, homeHeroPreloadMedia } from '../src/site/home-hero.mjs';
 const origin=process.env.VITE_SITE_URL || 'https://orsenlabs.ahamedsaraf18.workers.dev';
 const template=await fs.readFile('dist/index.html','utf8');
 const manifest=JSON.parse(await fs.readFile('dist/.vite/manifest.json','utf8'));
@@ -28,7 +28,10 @@ function pagePreloads(id) {
   ).join('');
 }
 
-const heroPreloads = homeHero.sources.map(({ image, media, sizes }) => {
+const heroPreloads = [
+  ...homeHero.sources,
+  { image: homeHero.image, media: homeHeroPreloadMedia, sizes: homeHero.sizes },
+].map(({ image, media, sizes }) => {
   const srcset = assets[image].map(({ src, width }) => `${src} ${width}w`).join(', ');
   return `<link rel="preload" as="image" data-home-hero fetchpriority="high" media="${escape(media)}" imagesrcset="${srcset}" imagesizes="${sizes}" />`;
 }).join('');

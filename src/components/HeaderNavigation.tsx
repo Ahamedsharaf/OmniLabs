@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useContext, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { RouteAction } from './RouteAction';
+import { SiteContent } from '../cms/context';
 import { primaryNavigation, type NavigationSection } from '../site/primary-navigation';
 
 const contact: NavigationSection = {
@@ -10,6 +11,8 @@ const contact: NavigationSection = {
 
 export function HeaderNavigation() {
   const id = useId();
+  const { site } = useContext(SiteContent);
+  const extra = site.links?.filter(link => link.placement === 'header') ?? [];
   const [active, setActive] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const focusOnOpen = useRef<string | null>(null);
@@ -139,6 +142,11 @@ export function HeaderNavigation() {
   return <>
     <nav data-node-label="Primary Navigation Links" className="header-primary" aria-label="Primary">
       {primaryNavigation.map(renderSection)}
+      {extra.length > 0 && <details className="cms-header-links" data-node-label="Additional header links">
+        <summary className="header-dropdown-trigger header-nav-link"><span className="header-nav-label">More</span></summary>
+        <div className="cms-header-links-panel">{extra.map(link =>
+          <a key={link.id} className="cms-header-extra-link" href={link.href}>{link.label}</a>)}</div>
+      </details>}
     </nav>
     {renderSection(contact)}
   </>;

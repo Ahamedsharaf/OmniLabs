@@ -4,14 +4,15 @@ import { routes } from '../site/routes.mjs';
 import { collections, emptyPage, entryKinds, entryPath, type CmsState, type Entry, type EntryKind, type PageEdit,
   type Revision, type SiteDocument } from '../cms/model';
 import { api, ApiError, errorMessage } from './api';
-import { BlockEditor } from './blocks';
+import { BlockEditor, moveItem } from './blocks';
 import { Dialog, ImageControl, MediaLibrary, type PickImage } from './media';
 import { VisualEditor, type PageOption } from './visual';
+import { NavigationEditor } from './navigation';
 import './studio.css';
 
 type Session = { authenticated: boolean; configured: boolean; setupReady: boolean };
-type Navigation = 'editor' | 'content' | 'media' | 'history';
-type Notice = { text: string; error?: boolean };
+type Navigation = 'editor' | 'content' | 'navigation' | 'media' | 'history';
+type Notice = { text: string; error?: boolean; conflict?: boolean };
 
 function Logo() {
   return <img className="admin-logo" src="/images/orsen-logo-black-640-v1.webp" width="640" height="111" alt="Orsen Labs" />;
@@ -77,24 +78,47 @@ function options(site: SiteDocument): PageOption[] {
   ];
 }
 
-function EntryEditor({ entries, selected, select, update, add, remove, preview, onPick }: {
+function EntryEditor({ entries, selected, select, update, add, remove, preview, onPick, reorder }: {
   entries: Entry[]; selected: string | null; select: (id: string) => void; update: (entry: Entry) => void;
   add: () => void; remove: (entry: Entry) => void; preview: (path: string) => void; onPick: PickImage;
+  reorder: (from: number, to: number) => void;
 }) {
-  const entry = entries.find(item => item.id === selected);
+  const [filter, setFilter] = useState('');
+  const [drag, setDrag] = useState<number | null>(null);
+  const index = entries.findIndex(item => item.id === selected);
+  const entry = entries[index];
+  const existing = routes.filter(route => route.path.startsWith('/blog/') || route.path.startsWith('/portfolio/'));
+  const query = filter.trim().toLowerCase();
+  const matches = (label: string) => !query || label.toLowerCase().includes(query);
   return <div className="content-layout">
     <aside className="content-nav">
-      <div className="rail-label"><h2>Entries</h2><span>{entries.length}</span></div>
+      <div className="rail-label"><h2>Entries</h2><span>{entries.length + existing.length}</span></div>
       <button className="primary create-content" type="button" onClick={add}>+ New entry</button>
-      {entries.map(item => <button className={`content-select${item.id === selected ? ' selected-control' : ''}`}
-        type="button" key={item.id} onClick={() => select(item.id)}>
+      <input aria-label="Find content" type="search" placeholder="Find content" value={filter} onChange={event => setFilter(event.target.value)} />
+      {entries.map((item, index) => matches(item.title) && <button className={`content-select${item.id === selected ? ' selected-control' : ''}`}
+        type="button" key={item.id} onClick={() => select(item.id)} draggable
+        onDragStart={event => { event.dataTransfer.setData('text/plain', item.id); setDrag(index); }}
+        onDragOver={event => { if (drag !== null) event.preventDefault(); }}
+        onDragEnd={() => setDrag(null)}
+        onDrop={event => { if (drag !== null) { event.preventDefault(); reorder(drag, index); setDrag(null); } }}>
         <strong>{item.title || 'Untitled'}</strong><small>{collections[item.kind].label}</small>
       </button>)}
+      <div className="existing-content">
+        <h3>Existing projects and stories</h3>
+        {existing.filter(route => matches(route.title)).map(route => <button type="button" className="content-select" key={route.id}
+          onClick={() => preview(route.path)}>
+          <strong>{route.title.replace(/ [—|] [^—|]+$/, '')}</strong><small>Edit in preview ↗</small>
+        </button>)}
+      </div>
     </aside>
     <div className="content-form">
       {entry ? <>
         <div className="section-header"><div><p className="subtle">{collections[entry.kind].label}</p><h1>{entry.title || 'Untitled'}</h1></div>
-          <button type="button" onClick={() => preview(entryPath(entry))}>Open preview ↗</button></div>
+          <div className="inline-actions">
+            <button type="button" aria-label="Move entry earlier" disabled={index < 1} onClick={() => reorder(index, index - 1)}>↑</button>
+            <button type="button" aria-label="Move entry later" disabled={index + 1 === entries.length} onClick={() => reorder(index, index + 1)}>↓</button>
+            <button type="button" onClick={() => preview(entryPath(entry))}>Open preview ↗</button>
+          </div></div>
         <div className="entry-card" key={entry.id}>
           <label>Title<input value={entry.title} maxLength={160} onChange={event => update({ ...entry, title: event.target.value })} /></label>
           <label>URL slug<input value={entry.slug} maxLength={95} pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -221,7 +245,7 @@ function Studio({ exit }: { exit: () => void }) {
         setNotice({ text: 'Website published.' });
       } else setNotice({ text: 'Draft saved.' });
     } catch (error) {
-      setNotice({ text: errorMessage(error), error: true });
+      setNotice({ text: errorMessage(error), error: true, conflict: error instanceof ApiError && error.status === 409 });
     } finally { setBusy(false); }
   }
   async function applyRestore(item: Revision) {
@@ -271,14 +295,17 @@ function Studio({ exit }: { exit: () => void }) {
         pages[nextPath] = pages[oldPath];
         delete pages[oldPath];
       }
-      return { ...site, entries: site.entries.map(item => item.id === entry.id ? entry : item), pages };
+      const links = oldPath && oldPath !== nextPath ? site.links?.map(link =>
+        link.href === oldPath ? { ...link, href: nextPath } : link) : site.links;
+      return { ...site, entries: site.entries.map(item => item.id === entry.id ? entry : item), pages, links };
     });
   }
   function deleteEntry(item: Entry) {
     changeSite(site => {
       const pages = { ...site.pages };
       delete pages[entryPath(item)];
-      return { ...site, pages, entries: site.entries.filter(entry => entry.id !== item.id) };
+      const links = site.links?.filter(link => link.href !== entryPath(item));
+      return { ...site, pages, links, entries: site.entries.filter(entry => entry.id !== item.id) };
     });
     setSelected(null);
     setRemove(null);
@@ -290,7 +317,7 @@ function Studio({ exit }: { exit: () => void }) {
     <header className="studio-header">
       <div className="studio-brand"><Logo /><span>Website Studio</span></div>
       <nav className="tabs studio-tabs" aria-label="Studio tools">
-        {([['editor', 'Visual editor'], ['content', 'Content'], ['media', 'Media'], ['history', 'History']] as const).map(([value, label]) =>
+        {([['editor', 'Visual editor'], ['content', 'Content'], ['navigation', 'Navigation'], ['media', 'Media'], ['history', 'History']] as const).map(([value, label]) =>
           <button type="button" key={value} aria-pressed={nav === value} onClick={() => setNav(value)}>{label}</button>)}
       </nav>
       <div className="studio-right">
@@ -310,11 +337,19 @@ function Studio({ exit }: { exit: () => void }) {
       </div>
     </div>
     {notice && <div className={`notice${notice.error ? ' notice-error' : ''}`} role={notice.error ? 'alert' : 'status'}>
-      <span>{notice.text}</span><button type="button" className="quiet" aria-label="Dismiss notice" onClick={() => setNotice(null)}>×</button></div>}
+      <span>{notice.text}</span><div className="inline-actions">
+        {notice.conflict && <button type="button" onClick={() => {
+          if (!dirty || window.confirm('Replace your local edits with the newer saved draft?')) load();
+        }}>Reload saved draft</button>}
+        <button type="button" className="quiet" aria-label="Dismiss notice" onClick={() => setNotice(null)}>×</button>
+      </div></div>}
     {content && state ? <>
       {nav === 'editor' && <VisualEditor key={activePath} site={content} path={activePath} pages={pages} selectPage={setPath} changePage={changePage} onPick={pickImage} />}
       {nav === 'content' && <EntryEditor entries={content.entries} selected={selected} select={setSelected} update={updateEntry}
-        add={() => setCreate(true)} remove={setRemove} preview={path => { setPath(path); setNav('editor'); }} onPick={pickImage} />}
+        add={() => setCreate(true)} remove={setRemove} preview={path => { setPath(path); setNav('editor'); }} onPick={pickImage}
+        reorder={(from, to) => changeSite(site => ({ ...site, entries: moveItem(site.entries, from, to) }))} />}
+      {nav === 'navigation' && <NavigationEditor pages={pages} links={content.links ?? []}
+        onChange={links => changeSite(site => ({ ...site, links }))} />}
       {nav === 'media' && <section className="wide-panel"><div className="section-header"><div><h1>Media library</h1>
         <p className="subtle">Upload an image or select one to copy its link.</p></div></div><MediaLibrary /></section>}
       {nav === 'history' && <History onRestore={setRestore} busy={busy} publishedAt={state.publishedAt} />}

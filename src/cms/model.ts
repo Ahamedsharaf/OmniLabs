@@ -9,6 +9,8 @@ export const collections: Record<EntryKind, { label: string; prefix: string; lis
   software: { label: 'Software case study', prefix: '/portfolio/software/', listing: '/portfolio/software' },
 };
 
+export const responsiveImageWidths = [480, 960, 1600, 2400, 3840];
+
 export const blockKinds = ['text', 'image', 'split', 'button', 'video', 'space'] as const;
 export type BlockKind = typeof blockKinds[number];
 export type Media = {
@@ -24,6 +26,7 @@ export type NodeEdit = {
   href?: string;
   alt?: string;
   media?: Media;
+  video?: string;
   hidden?: boolean;
   desktop?: Styles;
   mobile?: Styles;
@@ -57,7 +60,8 @@ export type PageEdit = {
   description?: string;
   socialImage?: Media;
 };
-export type SiteDocument = { version: 1; pages: Record<string, PageEdit>; entries: Entry[] };
+export type NavigationLink = { id: string; label: string; href: string; placement: 'header' | 'footer' };
+export type SiteDocument = { version: 1; pages: Record<string, PageEdit>; entries: Entry[]; links?: NavigationLink[] };
 export type Revision = { id: number; createdAt: string; label: string };
 export type CmsState = {
   draft: SiteDocument;
@@ -85,6 +89,7 @@ export const styleFields = [
   ['width', 'Width'], ['max-width', 'Max width'], ['height', 'Height'], ['min-height', 'Min height'], ['max-height', 'Max height'],
   ['padding', 'Padding'], ['margin', 'Margin'], ['gap', 'Gap'], ['border-width', 'Border width'], ['border-style', 'Border style'],
   ['border-radius', 'Radius'], ['object-fit', 'Image fit'], ['object-position', 'Image position'],
+  ['background-size', 'Background sizing'], ['background-position', 'Background position'],
   ['translate', 'X and Y position'], ['rotate', 'Rotation'], ['scale', 'Scale'],
   ['opacity', 'Opacity'], ['z-index', 'Layer'], ['align-self', 'Align within parent'],
   ['justify-content', 'Content alignment'], ['align-items', 'Item alignment'], ['flex-direction', 'Direction'],
@@ -103,6 +108,8 @@ const options: Record<string, RegExp> = {
   'text-align': /^(?:left|right|center|justify|start|end)$/,
   'object-fit': /^(?:cover|contain|fill|none|scale-down)$/,
   'object-position': /^(?:(?:\d{1,3}%|left|right|top|bottom|center)(?: (?:\d{1,3}%|left|right|top|bottom|center))?)$/,
+  'background-position': /^(?:(?:\d{1,3}%|left|right|top|bottom|center)(?: (?:\d{1,3}%|left|right|top|bottom|center))?)$/,
+  'background-size': /^(?:cover|contain|auto|\d{1,3}%|\d{1,4}px)$/,
   translate: /^-?\d{1,4}(?:\.\d{1,2})?px(?: -?\d{1,4}(?:\.\d{1,2})?px)?$/,
   rotate: /^-?\d{1,3}(?:\.\d{1,2})?deg$/,
   scale: /^(?:0(?:\.\d{1,3})?|[1-9](?:\.\d{1,3})?)$/,
@@ -140,4 +147,16 @@ export function inlineStyles(styles?: Styles) {
   return Object.fromEntries(Object.entries(styles ?? {}).map(([name, value]) =>
     [name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase()), value],
   ));
+}
+
+export const textElements = new Set([
+  'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'a', 'button', 'span',
+  'em', 'strong', 'small', 'b', 'i', 'li', 'dt', 'dd', 'figcaption', 'label', 'summary',
+]);
+
+export function mediaAssetId(path: string, origin: string) {
+  if (!safeLink(path, true)) return undefined;
+  const url = new URL(path, origin);
+  if (url.origin !== origin) return undefined;
+  return /^\/media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/[1-9][0-9]{0,3}\.webp$/.exec(url.pathname)?.[1];
 }

@@ -4,7 +4,7 @@ export const homeHero = {
   sources: [
     {
       image: 'business-workspace-phone',
-      media: '(max-width: 639px) and (orientation: portrait)',
+      media: '(width < 640px) and (orientation: portrait)',
       sizes: 'max(100vw, 96svh)',
     },
     {
@@ -14,3 +14,6 @@ export const homeHero = {
     },
   ],
 };
+
+export const homeHeroPreloadMedia =
+  '(640px <= width < 1100px), (width < 640px) and (orientation: landscape), (1100px <= width < 2000px) and (resolution < 1.5dppx)';

@@ -101,7 +101,7 @@ export function ImageControl({ label = 'Image', value, fallback, onChange, onPic
   const source = value?.src || fallback;
   return <div className="image-control">
     <div className="field-title">{label}</div>
-    {source && <img src={source} alt="" loading="lazy" decoding="async" />}
+    {source && <img src={value?.variants?.[0]?.src || source} alt="" loading="lazy" decoding="async" />}
     <div className="inline-actions">
       <button type="button" onClick={() => onPick(onChange)}>{source ? 'Replace image' : 'Choose image'}</button>
       <button type="button" onClick={() => setManual(current => !current)}>Image URL</button>

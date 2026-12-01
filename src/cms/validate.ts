@@ -1,7 +1,7 @@
 import { routes } from '../site/routes.mjs';
 import {
   blockKinds, entryKinds, entryPath, nodeIdPattern, safeLink, slugPattern, validStyle,
-  type Block, type Entry, type Media, type NodeEdit, type PageEdit, type SiteDocument, type Styles,
+  type Block, type Entry, type Media, type NavigationLink, type NodeEdit, type PageEdit, type SiteDocument, type Styles,
 } from './model';
 
 export class ValidationError extends Error {}
@@ -69,6 +69,7 @@ function edit(value: unknown): NodeEdit {
   if (item.alt !== undefined) next.alt = text(item.alt, 'Alt text', 350);
   if (item.href !== undefined) next.href = link(item.href, 'Destination');
   if (item.media !== undefined) next.media = media(item.media);
+  if (item.video !== undefined) next.video = link(item.video, 'Video source', true);
   if (item.hidden !== undefined) {
     expect(typeof item.hidden === 'boolean', 'Element visibility is invalid.');
     next.hidden = item.hidden;
@@ -140,5 +141,16 @@ export function validateSite(value: unknown): SiteDocument {
       socialImage: page.socialImage === undefined ? undefined : media(page.socialImage),
     }];
   }));
-  return { version: 1, entries, pages };
+  const linkIds = new Set<string>();
+  const links = raw.links === undefined ? undefined : list(raw.links, 'Navigation links', 30).map((raw): NavigationLink => {
+    const item = record(raw, 'Navigation link');
+    const id = identifier(item.id);
+    const label = text(item.label, 'Link label', 65);
+    const placement = item.placement;
+    expect(placement === 'header' || placement === 'footer', 'Choose the header or footer for this link.');
+    expect(label.trim() && !linkIds.has(id), 'Every navigation item needs a unique ID and a label.');
+    linkIds.add(id);
+    return { id, label, placement, href: link(item.href, 'Navigation destination') };
+  });
+  return { version: 1, entries, pages, links };
 }

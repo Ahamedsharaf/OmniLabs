@@ -86,7 +86,7 @@ For a custom domain, attach the confirmed domain to the Worker, set
 
 Open `/admin` on the deployed website. The Worker uses the `orsenlabs-cms` D1
 database and the `orsenlabs-cms-media` R2 bucket. Apply
-`migrations/0001_cms.sql` to the database before the first CMS deployment.
+the SQL files in `migrations/` in numeric order before the corresponding deployment.
 
 For first-time enrollment, add a secret named `CMS_OWNER_SETUP_KEY` to the
 `orsenlabs` Worker. Use a random value of at least 32 characters. Open `/admin`
@@ -96,9 +96,11 @@ You can remove the setup secret after enrollment.
 
 The Visual editor uses the actual website templates. Select an element in the
 preview or Layers to edit its text, media, links, styling, and position. Use the
-Content tab to add pages, blog posts, and portfolio entries. Save a draft
-privately, then use Publish when it is ready. The History tab restores a
-previously published version into the draft.
+Content tab to add pages, blog posts, and portfolio entries. Add published
+page links from Navigation. Images uploaded from your computer are encoded as
+responsive WebP and remain private until a published page references them.
+Save a draft privately, then use Publish when it is ready. The History tab
+restores a previously published version into the draft.
 
 ## Source limitations
 

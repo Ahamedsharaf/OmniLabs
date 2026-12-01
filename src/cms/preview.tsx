@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { SiteDocument } from './model';
+import { textElements, type SiteDocument } from './model';
 import type { EditorEvent, PreviewEvent, VisualNode } from './preview-types';
 
 function nodeById(id: string) {
@@ -8,8 +8,13 @@ function nodeById(id: string) {
 
 function directText(element: Element) {
   if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) return element.placeholder;
-  return Array.from(element.childNodes).filter(node => node.nodeType === Node.TEXT_NODE)
+  const direct = Array.from(element.childNodes).filter(node => node.nodeType === Node.TEXT_NODE)
     .map(node => node.textContent || '').join('').trim();
+  if (!textElements.has(element.tagName.toLowerCase())) return direct;
+  if (element instanceof HTMLElement && element.innerText.trim()) {
+    return element.innerText.trim().replace(/[ \t]*\n[ \t]*/g, '\n');
+  }
+  return direct;
 }
 
 function describe(element: Element): VisualNode {
@@ -21,6 +26,7 @@ function describe(element: Element): VisualNode {
   const label = element.getAttribute('data-node-label') || (tag === 'img'
     ? element.parentElement?.closest('[data-node-label]')?.getAttribute('data-node-label') : '');
   const box = element.getBoundingClientRect();
+  const childImage = element.querySelector(':scope > img, :scope > picture > img');
   return {
     id: element.getAttribute('data-cms-id')!,
     unit: element.getAttribute('data-cms-unit')!,
@@ -29,7 +35,8 @@ function describe(element: Element): VisualNode {
     text, shared: element.getAttribute('data-cms-shared') === 'true',
     alt: element.getAttribute('alt') ?? element.getAttribute('aria-label') ?? '',
     href: element.getAttribute('href') ?? '',
-    source: element.getAttribute(tag === 'video' ? 'poster' : 'src') ?? '',
+    source: element.getAttribute(tag === 'video' ? 'poster' : 'src') ?? childImage?.getAttribute('src') ?? '',
+    video: element.getAttribute('src') || element.querySelector('source')?.getAttribute('src') || '',
     visible: Boolean(box.width || box.height) && getComputedStyle(element).visibility !== 'hidden',
   };
 }
@@ -43,18 +50,19 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
     outline.setAttribute('aria-hidden', 'true');
     document.body.appendChild(outline);
     let selected: string | null = null;
-    let mode: 'select' | 'move' | 'browse' = 'select';
+    let mode: 'select' | 'move' | 'resize' | 'browse' = 'select';
     let frame = 0;
     let queue = 0;
-    let pointer: { id: string; startX: number; startY: number; x: number; y: number; pointerId: number } | null = null;
+    let pointer: { id: string; startX: number; startY: number; x: number; y: number;
+      pointerId: number; width: number; height: number; mode: 'move' | 'resize' } | null = null;
     function paint() {
       const box = selected && mode !== 'browse' ? nodeById(selected)?.getBoundingClientRect() : undefined;
       outline.style.display = box && (box.width || box.height) ? 'block' : 'none';
       if (box) {
-        outline.style.left = `${box.left + (pointer?.x ?? 0)}px`;
-        outline.style.top = `${box.top + (pointer?.y ?? 0)}px`;
-        outline.style.width = `${box.width}px`;
-        outline.style.height = `${box.height}px`;
+        outline.style.left = `${box.left + (pointer?.mode === 'move' ? pointer.x : 0)}px`;
+        outline.style.top = `${box.top + (pointer?.mode === 'move' ? pointer.y : 0)}px`;
+        outline.style.width = `${Math.max(0, box.width + (pointer?.mode === 'resize' ? pointer.x : 0))}px`;
+        outline.style.height = `${Math.max(0, box.height + (pointer?.mode === 'resize' ? pointer.y : 0))}px`;
       }
     }
     function tree() {
@@ -76,6 +84,7 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
         paint();
       } else if (event.data.type === 'orsen:mode') {
         mode = event.data.mode;
+        document.body.dataset.cmsTool = mode;
         paint();
       }
     }
@@ -86,9 +95,11 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
       const target = targetElement(event);
       if (mode === 'browse') {
         const link = target?.closest('a');
-        if (link && !link.getAttribute('href')?.startsWith('#')) {
+        if (link && !link.getAttribute('href')?.startsWith('#') && link instanceof HTMLAnchorElement) {
           event.preventDefault();
           event.stopPropagation();
+          const url = new URL(link.href, location.href);
+          if (url.origin === location.origin) send({ type: 'orsen:navigate', path: url.pathname });
         }
         return;
       }
@@ -101,14 +112,15 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
       send({ type: 'orsen:select', id });
     }
     function onPointerDown(event: PointerEvent) {
-      if (mode !== 'move' || event.button !== 0) return;
+      if ((mode !== 'move' && mode !== 'resize') || event.button !== 0) return;
       const target = targetElement(event);
       if (!target) return;
       event.preventDefault();
       const id = target.getAttribute('data-cms-id')!;
       selected = id;
-      pointer = { id, startX: event.clientX, startY: event.clientY, x: 0, y: 0, pointerId: event.pointerId };
-      target.setPointerCapture?.(event.pointerId);
+      const { width, height } = target.getBoundingClientRect();
+      pointer = { id, startX: event.clientX, startY: event.clientY, x: 0, y: 0, pointerId: event.pointerId, width, height, mode };
+      if (target instanceof HTMLElement || target instanceof SVGElement) target.setPointerCapture?.(event.pointerId);
       paint();
       send({ type: 'orsen:select', id });
     }
@@ -120,9 +132,13 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
     }
     function onPointerUp(event: PointerEvent) {
       if (!pointer || pointer.pointerId !== event.pointerId) return;
-      const { id, x, y } = pointer;
+      const { id, x, y, mode, width, height } = pointer;
       pointer = null;
-      if (event.type !== 'pointercancel' && (x || y)) send({ type: 'orsen:move', id, x, y });
+      if (event.type !== 'pointercancel' && (x || y)) {
+        if (mode === 'move') send({ type: 'orsen:move', id, x, y });
+        else send({ type: 'orsen:resize', id, width: Math.max(1, Math.min(9999, Math.round(width + x))),
+          height: Math.max(1, Math.min(9999, Math.round(height + y))) });
+      }
       paint();
     }
     function onScroll() {
@@ -133,7 +149,12 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
       if (records.some(record => record.target !== outline)) tree();
     });
     observer.observe(document.body, { attributes: true, childList: true, characterData: true, subtree: true });
+    function preventSubmit(event: SubmitEvent) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     window.addEventListener('message', receive);
+    document.addEventListener('submit', preventSubmit, true);
     window.addEventListener('scroll', onScroll, true);
     window.addEventListener('resize', onScroll);
     document.addEventListener('click', onClick, true);
@@ -148,6 +169,8 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
       window.clearTimeout(queue);
       cancelAnimationFrame(frame);
       outline.remove();
+      delete document.body.dataset.cmsTool;
+      document.removeEventListener('submit', preventSubmit, true);
       window.removeEventListener('message', receive);
       window.removeEventListener('scroll', onScroll, true);
       window.removeEventListener('resize', onScroll);

@@ -1,4 +1,6 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
+import { useContext } from "react";
+import { SiteContent } from "../cms/context";
 import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 const footerLinks = [{
@@ -38,6 +40,8 @@ const footerFrames = {
 function SiteFooter({
   screen
 }) {
+  const { site } = useContext(SiteContent);
+  const extra = site.links?.filter(link => link.placement === "footer") ?? [];
   const servicePage = screen === "creative" || screen === "agents" || screen === "software";
   const contactTarget = servicePage ? "contact" : screen === "contact-page" ? "contact-page:inquiry" : "contact-page";
   return <footer data-node-label="Essential Site Footer" className="premium-footer flex w-full min-w-0 flex-col [background-color:var(--omni-footer-ink)] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] overflow-clip">
@@ -66,6 +70,8 @@ function SiteFooter({
                 {group.links.map(([name, route]) => <RouteAction key={route} to={route} aria-current={screen === route ? "page" : undefined} data-node-label="Footer Navigation Link" className="flex w-full min-w-0 min-h-7 items-center py-[5px] max-[1100px]:min-h-9 max-[700px]:min-h-11 max-[700px]:py-[7px] cursor-pointer hover:underline underline-offset-4 aria-[current=page]:underline focus-visible:outline-2 focus-visible:outline-offset-2">
                     <span data-node-label="Footer Navigation Text" className="block min-w-0 [color:var(--omni-light-copy)] text-[14px] font-normal leading-[1.38]">{name}</span>
                   </RouteAction>)}
+                {group.title === "Company" && extra.map(link =>
+                  <a className="cms-footer-extra-link" href={link.href} key={link.id}>{link.label}</a>)}
               </div>
             </div>)}
         </nav>

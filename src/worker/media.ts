@@ -1,7 +1,7 @@
-import type { MediaRecord } from '../cms/model';
+import { mediaAssetId, responsiveImageWidths, type MediaRecord } from '../cms/model';
+import { isAdmin } from './auth';
 import { HttpError, type Env } from './http';
 
-export const imageWidths = [480, 960, 1600, 2400, 3840];
 const maxUpload = 25 * 1024 * 1024;
 
 export async function listMedia(env: Env, offset: number) {
@@ -39,21 +39,46 @@ function webpSize(bytes: Uint8Array) {
 }
 
 export async function uploadMedia(request: Request, env: Env): Promise<MediaRecord> {
-  const length = Number(request.headers.get('Content-Length'));
-  if (!Number.isSafeInteger(length) || length < 1 || length > maxUpload) {
-    throw new HttpError(413, 'The optimized upload must be under 25 MB.');
-  }
-  if (!request.headers.get('Content-Type')?.startsWith('multipart/form-data;')) {
+  const contentType = request.headers.get('Content-Type');
+  const size = Number(request.headers.get('Content-Length') ?? 0);
+  if (size > maxUpload) throw new HttpError(413, 'The optimized upload must be under 25 MB.');
+  if (!contentType?.startsWith('multipart/form-data;') || !request.body) {
     throw new HttpError(415, 'Choose an image from the media library.');
   }
   let form: FormData;
-  try { form = await request.formData(); } catch { throw new HttpError(400, 'The image upload could not be read.'); }
+  try {
+    if (size > 0) {
+      form = await request.formData();
+    } else {
+      const reader = request.body.getReader();
+      const chunks: Uint8Array<ArrayBuffer>[] = [];
+      let received = 0;
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          received += value.byteLength;
+          if (received > maxUpload) {
+            await reader.cancel();
+            throw new HttpError(413, 'The optimized upload must be under 25 MB.');
+          }
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      form = await new Response(new Blob(chunks), { headers: { 'Content-Type': contentType } }).formData();
+    }
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    throw new HttpError(400, 'The image upload could not be read.');
+  }
   const width = uint(form.get('width'), 3840);
   const height = uint(form.get('height'), 3840);
   const filename = form.get('name');
   const variants = form.getAll('variant');
   const sizeLabels = form.getAll('size').map(value => uint(value, 3840));
-  if (!width || !height || typeof filename !== 'string' || !variants.length || variants.length > imageWidths.length
+  if (!width || !height || typeof filename !== 'string' || !variants.length || variants.length > responsiveImageWidths.length
       || sizeLabels.length !== variants.length || sizeLabels.at(-1) !== width
       || new Set(sizeLabels).size !== sizeLabels.length || sizeLabels.some((n, i) => !n || i > 0 && n <= sizeLabels[i - 1])) {
     throw new HttpError(400, 'The image dimensions could not be verified.');
@@ -93,22 +118,30 @@ export async function uploadMedia(request: Request, env: Env): Promise<MediaReco
 }
 
 export async function serveMedia(request: Request, pathname: string, env: Env, context: ExecutionContext) {
-  const match = /^\/media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[1-9][0-9]{0,3}\.webp)$/.exec(pathname);
-  if (!match) return new Response('Image not found', { status: 404 });
-  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  const origin = new URL(request.url).origin;
+  const id = mediaAssetId(pathname, origin);
+  if (!id) return new Response('Image not found', { status: 404 });
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
   const edgeCache = (caches as CacheStorage & { default: Cache }).default;
-  const cacheKey = new Request(new URL(pathname, request.url));
+  const cacheKey = new Request(new URL(pathname, origin));
   if (request.method === 'GET') {
-    const cached = await edgeCache.match(new Request(cacheKey, { headers: request.headers }));
+    const cached = await edgeCache.match(new Request(cacheKey, { headers: request.headers })).catch(() => undefined);
     if (cached) return cached;
   }
-  const object = request.method === 'HEAD'
-    ? await env.CMS_MEDIA.head(match[1]) : await env.CMS_MEDIA.get(match[1]);
+  const item = await env.CMS_DB.prepare('SELECT is_public FROM cms_media WHERE id = ?')
+    .bind(id).first<{ is_public: number }>();
+  if (!item || !item.is_public && !await isAdmin(request, env)) {
+    return new Response('Image not found', { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
+  }
+  const key = pathname.slice('/media/'.length);
+  const object = request.method === 'HEAD' ? await env.CMS_MEDIA.head(key) : await env.CMS_MEDIA.get(key);
   if (!object) return new Response('Image not found', { status: 404 });
   const headers = new Headers();
   object.writeHttpMetadata(headers);
   headers.set('Content-Type', 'image/webp');
-  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  headers.set('Cache-Control', item.is_public ? 'public, max-age=31536000, immutable' : 'private, no-store');
   headers.set('Content-Length', String(object.size));
   headers.set('ETag', object.httpEtag);
   headers.set('X-Content-Type-Options', 'nosniff');
@@ -116,7 +149,8 @@ export async function serveMedia(request: Request, pathname: string, env: Env, c
     headers.delete('Content-Length');
     return new Response(null, { status: 304, headers });
   }
-  const response = new Response('body' in object && object.body instanceof ReadableStream ? object.body : null, { headers });
-  if (request.method === 'GET') context.waitUntil(edgeCache.put(cacheKey, response.clone()).catch(() => {}));
+  const body = 'body' in object && object.body instanceof ReadableStream ? object.body : null;
+  const response = new Response(body, { headers });
+  if (item.is_public && request.method === 'GET') context.waitUntil(edgeCache.put(cacheKey, response.clone()).catch(() => {}));
   return response;
 }

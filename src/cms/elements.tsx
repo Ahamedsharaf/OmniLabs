@@ -1,6 +1,6 @@
 import { cloneElement, createContext, createElement, Fragment, isValidElement, useContext, type ElementType, type ReactElement, type ReactNode } from 'react';
 import { cmsHash, ElementScope, useCmsPage } from './context';
-import { inlineStyles, srcSet, type Media } from './model';
+import { inlineStyles, srcSet, textElements, type Media } from './model';
 import { Blocks } from './blocks';
 
 type Input = Record<string, unknown> & { children?: ReactNode };
@@ -11,7 +11,8 @@ export type ElementInput = {
   itemKey?: string | number;
 };
 
-const PictureReplacement = createContext<Media | undefined>(undefined);
+type ArtOverride = { image?: Media; alt?: string; styles?: Record<string, unknown> };
+const PictureReplacement = createContext<ArtOverride | undefined>(undefined);
 const nodeId = ({ source, itemKey }: ElementInput, scope: string) =>
   source + '~' + (itemKey == null ? scope : cmsHash(scope + '/' + itemKey));
 
@@ -54,21 +55,32 @@ function keyChildren(children: ReactNode, scope: string): ReactNode {
   });
 }
 
-function replaceText(children: ReactNode, text: string) {
-  if (!Array.isArray(children)) {
-    return isValidElement(children) ? [text, children] : text;
-  }
+const inlineText = new Set(['span', 'em', 'strong', 'b', 'i', 'u', 's', 'mark', 'sup', 'sub', 'small', 'wbr', 'br', 'del', 'ins']);
+function textualChild(child: ReactNode): boolean {
+  if (child == null || typeof child === 'boolean' || typeof child === 'string' || typeof child === 'number') return true;
+  if (Array.isArray(child)) return child.every(textualChild);
+  const input = cmsChild(child);
+  return typeof input?.tag === 'string' && inlineText.has(input.tag) && textualChild(input.input.children);
+}
+
+function replaceText(children: ReactNode, text: string, aggregate: boolean) {
+  if (!aggregate && !Array.isArray(children)) return isValidElement(children) ? [text, children] : text;
   let inserted = false;
   function replace(items: ReactNode[]): ReactNode[] {
     return items.map(child => {
       if (Array.isArray(child)) return replace(child);
-      if (typeof child !== 'string' && typeof child !== 'number') return child;
+      const input = aggregate ? cmsChild(child) : undefined;
+      const ownText = typeof child === 'string' || typeof child === 'number';
+      if (!ownText && (!input || !textualChild(child))) return child;
       if (inserted) return null;
       inserted = true;
+      if (input && !['br', 'wbr'].includes(String(input.tag)) && isValidElement<ElementInput>(child)) {
+        return cloneElement(child, { input: { ...input.input, children: text } });
+      }
       return text;
     });
   }
-  const updated = replace(children);
+  const updated = replace(Array.isArray(children) ? children : [children]);
   return inserted ? updated : [text, ...updated];
 }
 
@@ -84,7 +96,7 @@ export function CmsComponent({ tag, source, itemKey, input }: ElementInput) {
 export function CmsHost({ tag, source, itemKey, input }: ElementInput): ReactElement | null {
   const parent = useContext(ElementScope);
   const { page, defaults } = useCmsPage();
-  const inheritedImage = useContext(PictureReplacement);
+  const inherited = useContext(PictureReplacement);
   const id = nodeId({ tag, source, itemKey, input }, parent.scope);
   const unit = parent.unit ?? id;
   const sharedEdit = defaults?.nodes[id];
@@ -95,39 +107,63 @@ export function CmsHost({ tag, source, itemKey, input }: ElementInput): ReactEle
   const childrenScope = itemKey == null ? parent.scope : cmsHash(id);
   let children: ReactNode = order ? orderedChildren(input.children, order, childrenScope) : input.children;
   const styles: Record<string, unknown> = patch ? {
-    ...(input.style as Record<string, unknown> | undefined),
     ...inlineStyles(sharedEdit?.desktop),
     ...inlineStyles(localEdit?.desktop),
   } : {};
   let actualTag = tag;
 
   const ownImage = patch?.media;
-  if (tag === 'source' && inheritedImage) return null;
-  if (tag === 'picture') {
-    const img = flatten(children).map(cmsChild).find(child => child?.tag === 'img');
-    const imgId = img && nodeId(img, childrenScope);
-    const replacement = ownImage || (imgId && (page?.nodes[imgId]?.media ?? defaults?.nodes[imgId]?.media));
-    if (replacement) children = <PictureReplacement.Provider value={replacement}>{children}</PictureReplacement.Provider>;
+  if (tag === 'source' && inherited?.image) return null;
+  const inspectArtwork = tag === 'picture' && (page || defaults)
+    || ownImage || styles.objectPosition || styles.objectFit || patch?.alt !== undefined;
+  const artwork = inspectArtwork
+    ? flatten(children).map(cmsChild).find(child => child?.tag === 'img' || child?.tag === 'picture')
+    : undefined;
+  const artworkId = artwork && nodeId(artwork, childrenScope);
+  const artworkEdit = artworkId ? page?.nodes[artworkId] ?? defaults?.nodes[artworkId] : undefined;
+
+  if (tag === 'picture' && (ownImage || artworkEdit?.media)) {
+    children = <PictureReplacement.Provider value={{
+      ...inherited, image: ownImage ?? artworkEdit?.media,
+    }}>{children}</PictureReplacement.Provider>;
   }
-  if (tag === 'img' && (ownImage || inheritedImage)) {
-    const image = (ownImage ?? inheritedImage)!;
-    Object.assign(next, {
+  if (tag === 'img') {
+    const image = ownImage ?? inherited?.image;
+    if (image) Object.assign(next, {
       src: image.src, srcSet: srcSet(image),
       sizes: image.variants?.length ? input.sizes ?? '(max-width: 720px) 100vw, 65vw' : undefined,
       width: image.width ?? input.width, height: image.height ?? input.height,
     });
+    if (inherited?.alt !== undefined) Object.assign(next, { alt: inherited.alt });
   } else if (tag === 'video' && ownImage) {
     Object.assign(next, { poster: ownImage.src });
-  } else if (ownImage && !['img', 'picture', 'source'].includes(String(tag))) {
+  } else if (tag !== 'picture' && artwork && (ownImage || styles.objectPosition || styles.objectFit || patch?.alt !== undefined)) {
+    children = <PictureReplacement.Provider value={{
+      image: ownImage, alt: patch?.alt,
+      styles: Object.fromEntries(Object.entries({
+        objectPosition: styles.objectPosition, objectFit: styles.objectFit,
+      }).filter(([, value]) => value !== undefined)),
+    }}>{children}</PictureReplacement.Provider>;
+  } else if (ownImage && tag !== 'picture') {
     styles.backgroundImage = 'url(' + JSON.stringify(ownImage.src) + ')';
     styles.backgroundSize ??= 'cover';
     styles.backgroundPosition ??= 'center';
   }
   if (patch?.hidden) styles.display = 'none';
-  if (patch) Object.assign(next, { style: styles });
+  if (patch?.text?.includes('\n') && textElements.has(String(tag))) styles.whiteSpace = 'pre-line';
+  if (patch || tag === 'img' && inherited?.styles) {
+    Object.assign(next, { style: { ...input.style as object, ...(tag === 'img' ? inherited?.styles : undefined), ...styles } });
+  }
   if (patch?.text !== undefined) {
     if (tag === 'input' || tag === 'textarea') Object.assign(next, { placeholder: patch.text });
-    else children = replaceText(children, patch.text);
+    else {
+      children = replaceText(children, patch.text, textElements.has(String(tag)));
+      if (/^h[1-6]$/.test(String(tag)) && input['aria-label']) Object.assign(next, { 'aria-label': patch.text });
+    }
+  }
+  if (tag === 'video' && patch?.video) {
+    Object.assign(next, { src: patch.video });
+    children = flatten(children).filter(child => cmsChild(child)?.tag !== 'source');
   }
   if (patch?.alt !== undefined) {
     Object.assign(next, tag === 'img' ? { alt: patch.alt } : { 'aria-label': patch.alt });

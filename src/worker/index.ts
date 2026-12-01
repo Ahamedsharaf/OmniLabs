@@ -165,6 +165,10 @@ export default {
       }
       if (url.pathname.startsWith('/media/')) return await serveMedia(request, url.pathname, env, context);
       if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
+      if (normalized !== url.pathname && !url.pathname.endsWith('.html')) {
+        url.pathname = normalized;
+        return Response.redirect(url, 308);
+      }
       if (preview) {
         if (!await isAdmin(request, env)) return json({ error: 'Sign in to preview this draft.' }, 401);
         return await renderContent(request, url, env, await publicContent(env, true) ?? emptySite, true);

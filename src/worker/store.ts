@@ -1,4 +1,4 @@
-import { emptySite, type CmsState, type Revision, type SiteDocument } from '../cms/model';
+import { emptySite, mediaAssetId, type CmsState, type Revision, type SiteDocument } from '../cms/model';
 import { validateSite } from '../cms/validate';
 import { HttpError, readJson, type Env } from './http';
 
@@ -55,12 +55,37 @@ export async function saveDraft(request: Request, env: Env) {
   return state(env);
 }
 
+function referencedImages(document: SiteDocument, origin: string) {
+  const ids = new Set<string>();
+  function visit(obj: unknown) {
+    if (!obj || typeof obj !== 'object') return;
+    if (Array.isArray(obj)) {
+      obj.forEach(visit);
+      return;
+    }
+    for (const [field, value] of Object.entries(obj)) {
+      if ((field === 'src' || field === 'href') && typeof value === 'string') {
+        const id = mediaAssetId(value, origin);
+        if (id) ids.add(id);
+      } else visit(value);
+    }
+  }
+  visit(document);
+  return [...ids];
+}
+
 export async function publish(request: Request, env: Env) {
   const body = await readJson(request, 4096);
   const expected = revisionNumber(body.revision);
   const now = new Date().toISOString();
   const label = typeof body.label === 'string' ? body.label.trim().slice(0, 120) : '';
-  const [, update] = await env.CMS_DB.batch([
+  const snapshot = await env.CMS_DB.prepare('SELECT draft FROM cms_state WHERE id = 1 AND revision = ?')
+    .bind(expected).first<{ draft: string }>();
+  if (!snapshot) throw new HttpError(409, 'A newer draft is saved. Reload the editor before publishing.');
+  const ids = referencedImages(JSON.parse(snapshot.draft) as SiteDocument, new URL(request.url).origin);
+  const [, , update] = await env.CMS_DB.batch([
+    env.CMS_DB.prepare(`UPDATE cms_media SET is_public = 1 WHERE is_public = 0 AND id IN (SELECT value FROM json_each(?))
+      AND EXISTS (SELECT 1 FROM cms_state WHERE id = 1 AND revision = ?)`).bind(JSON.stringify(ids), expected),
     env.CMS_DB.prepare(`INSERT INTO cms_revision (id, snapshot, created_at, label)
       SELECT revision + 1, draft, ?, ? FROM cms_state WHERE id = 1 AND revision = ?`).bind(now, label || 'Website published', expected),
     env.CMS_DB.prepare(`UPDATE cms_state SET published = draft, published_at = ?, updated_at = ?, published_revision = revision + 1, revision = revision + 1

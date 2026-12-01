@@ -6,7 +6,7 @@ import { ImageControl, type PickImage } from './media';
 
 export type PageOption = { path: string; title: string; group: string };
 type ChangePage = (path: string, change: (page: PageEdit) => PageEdit) => void;
-type Tool = 'select' | 'move' | 'browse';
+type Tool = 'select' | 'move' | 'resize' | 'browse';
 type InspectorTab = 'content' | 'design' | 'layout';
 
 function pageTitle(title: string) { return title.replace(/\s+[—|]\s+Orsen Labs$|^Orsen Labs\s+\|\s+/g, ''); }
@@ -106,12 +106,20 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [shared, setShared] = useState(true);
   const [ready, setReady] = useState(false);
+  const [previewAttempt, setPreviewAttempt] = useState(0);
+  const [previewError, setPreviewError] = useState(false);
+  useEffect(() => {
+    if (ready) return;
+    const timeout = window.setTimeout(() => setPreviewError(true), 12000);
+    return () => window.clearTimeout(timeout);
+  }, [ready, previewAttempt]);
   const picked = nodes.find(node => node.id === selectedId);
   const page = site.pages[path] ?? emptyPage;
   const targetPath = picked?.shared && shared ? '/@shared' : path;
   const patch = (picked && site.pages[targetPath]?.nodes[picked.id]) ?? {};
   const virtualWidth = device === 'mobile' ? 390 : 1440;
-  const scale = Math.max(.1, Math.min(1, (size.width - 14) / virtualWidth));
+  const virtualHeight = device === 'mobile' ? 844 : 900;
+  const scale = Math.max(.12, Math.min(1, (size.width - 14) / virtualWidth, (size.height - 9) / virtualHeight));
   const location = path + '?cms-preview=1';
 
   function send(message: EditorEvent) {
@@ -161,13 +169,25 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
     function receive(event: MessageEvent<PreviewEvent>) {
       if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow || !event.data) return;
       if (event.data.type === 'orsen:ready') {
+        setPreviewError(false);
         setReady(true);
         send({ type: 'orsen:draft', site });
         send({ type: 'orsen:mode', mode: tool });
         send({ type: 'orsen:target', id: selectedId });
       } else if (event.data.type === 'orsen:tree') setNodes(event.data.nodes);
       else if (event.data.type === 'orsen:select') setSelectedId(event.data.id);
-      else if (event.data.type === 'orsen:move') {
+      else if (event.data.type === 'orsen:navigate') {
+        const path = event.data.path;
+        if (pages.some(page => page.path === path) && path !== location.split('?')[0]) selectPage(path);
+      } else if (event.data.type === 'orsen:resize') {
+        const { id, width, height } = event.data;
+        const item = nodes.find(node => node.id === id);
+        if (item) {
+          const key = device === 'desktop' ? 'desktop' : 'mobile';
+          const style = site.pages[item.shared && shared ? '/@shared' : path]?.nodes[id]?.[key];
+          changeNode(item, { [key]: { ...style, width: width + 'px', height: height + 'px' } });
+        }
+      } else if (event.data.type === 'orsen:move') {
         const { id, x, y } = event.data;
         const item = nodes.find(node => node.id === id);
         if (item) nudge(item, x, y);
@@ -204,15 +224,19 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
         <div className="segmented" aria-label="Preview tools">
           <button type="button" aria-pressed={tool === 'select'} onClick={() => setTool('select')}>Select</button>
           <button type="button" aria-pressed={tool === 'move'} onClick={() => setTool('move')}>Move</button>
+          <button type="button" aria-pressed={tool === 'resize'} onClick={() => setTool('resize')}>Resize</button>
           <button type="button" aria-pressed={tool === 'browse'} onClick={() => setTool('browse')}>Browse</button>
         </div>
       </div>
       <div className="canvas-area">
         <div ref={target} className="frame-area">
-          {!ready && <div className="canvas-loading" role="status">Loading page preview…</div>}
-          <div className="scaled-frame" style={{ width: Math.round(virtualWidth * scale), height: Math.max(260, size.height - 9) }}>
-            <iframe ref={iframe} title="Editable website preview" src={location}
-              style={{ width: virtualWidth, height: Math.max(260, size.height - 9) / scale, transform: `scale(${scale})` }} />
+          {!ready && <div className="canvas-loading" role="status">{previewError ? <div>
+            <p>The preview could not connect.</p>
+            <button type="button" onClick={() => { setPreviewError(false); setPreviewAttempt(attempt => attempt + 1); }}>Reload preview</button>
+          </div> : 'Loading page preview…'}</div>}
+          <div className="scaled-frame" style={{ width: Math.round(virtualWidth * scale), height: Math.round(virtualHeight * scale) }}>
+            <iframe key={previewAttempt} ref={iframe} title="Editable website preview" src={location}
+              style={{ width: virtualWidth, height: virtualHeight, transform: `scale(${scale})` }} />
           </div>
         </div>
       </div>
@@ -233,6 +257,8 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
                 onChange={event => changeNode(picked, { text: event.target.value })} /></label>}
             {['a', 'button'].includes(picked.tag) && <label>Link destination<input value={patch.href ?? picked.href}
               onChange={event => changeNode(picked, { href: event.target.value || undefined })} placeholder="https://…" /></label>}
+            {picked.tag === 'video' && <label>Video file URL<input value={patch.video ?? picked.video}
+              onChange={event => changeNode(picked, { video: event.target.value || undefined })} placeholder="https://…" /></label>}
             <ImageControl label={picked.tag === 'video' ? 'Video poster' : ['img', 'picture'].includes(picked.tag) ? 'Image' : 'Background image'}
               value={patch.media} fallback={picked.source} onChange={media => changeNode(picked, { media })} onPick={onPick} />
             <label>{picked.tag === 'img' ? 'Alt text' : 'Accessibility label'}
@@ -245,7 +271,7 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
           </>}
           {activeTab === 'layout' && <>
             <h3>Position</h3>
-            <p className="subtle">Drag in the preview with Move selected, or move by 8 pixels.</p>
+            <p className="subtle">Use Move or Resize and drag the element in the preview. Use the arrows to move it by 8 pixels.</p>
             <div className="inline-actions">
               {[[-8, 0, '←'], [0, -8, '↑'], [0, 8, '↓'], [8, 0, '→']].map(([x, y, label]) =>
                 <button type="button" key={label} onClick={() => nudge(picked, Number(x), Number(y))}>{label}</button>)}
@@ -255,7 +281,7 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
               <button type="button" disabled={!picked.parent || rank < 1} onClick={() => storeOrder(picked, moveItem(availableSiblings, rank, rank - 1))}>Move earlier</button>
               <button type="button" disabled={!picked.parent || rank >= availableSiblings.length - 1} onClick={() => storeOrder(picked, moveItem(availableSiblings, rank, rank + 1))}>Move later</button>
             </div>
-            {['section', 'article'].includes(picked.tag) && <>
+            {['section', 'article', 'div'].includes(picked.tag) && !picked.shared && <>
               <h3>Sections after this element</h3>
               <BlockEditor blocks={site.pages[targetPath]?.insertions?.[picked.id] ?? []} onPick={onPick}
                 onChange={blocks => changePage(targetPath, page => ({

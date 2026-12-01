@@ -60,8 +60,14 @@ export function CmsResponsiveStyles() {
   const css = [site.pages['/@shared'], site.pages[path]]
     .flatMap(page => Object.entries(page?.nodes ?? {}))
     .filter(([, node]) => node.mobile && Object.keys(node.mobile).length)
-    .map(([id, node]) => `[data-cms-id="${id}"]{${Object.entries(node.mobile!)
-      .map(([property, value]) => `${property}:${value}!important`).join(';')}}`)
+    .map(([id, node]) => {
+      const selector = `[data-cms-id="${id}"]`;
+      const declarations = Object.entries(node.mobile!);
+      const rule = (selectors: string, fields: [string, string][]) => fields.length
+        ? `${selectors}{${fields.map(([property, value]) => `${property}:${value}!important`).join(';')}}` : '';
+      const crops = declarations.filter(([property]) => property === 'object-fit' || property === 'object-position');
+      return rule(selector, declarations) + rule(`${selector} > img,${selector} > picture > img`, crops);
+    })
     .join('');
   return css && <style id="cms-responsive">{`@media (max-width:720px){${css}}`}</style>;
 }

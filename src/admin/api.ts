@@ -1,4 +1,4 @@
-import type { Media, MediaRecord } from '../cms/model';
+import { responsiveImageWidths, type Media, type MediaRecord } from '../cms/model';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -20,7 +20,6 @@ export function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'Something went wrong. Try again.';
 }
 
-const widths = [480, 960, 1600, 2400, 3840];
 function encode(canvas: HTMLCanvasElement, quality: number) {
   return new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => {
     if (!blob || blob.type !== 'image/webp') {
@@ -41,7 +40,7 @@ export async function optimizeImage(file: File, progress: (message: string) => v
     const limit = Math.min(1, 3840 / Math.max(decoded.width, decoded.height));
     const width = Math.max(1, Math.round(decoded.width * limit));
     const height = Math.max(1, Math.round(decoded.height * limit));
-    const sizes = Array.from(new Set([...widths.filter(size => size < width), width]));
+    const sizes = Array.from(new Set([...responsiveImageWidths.filter(size => size < width), width]));
     const form = new FormData();
     form.set('width', String(width));
     form.set('height', String(height));

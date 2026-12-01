@@ -32,8 +32,10 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   }));
   t.after(() => worker.dispose());
   const db = await worker.getD1Database('CMS_DB');
-  const migration = await readFile('migrations/0001_cms.sql', 'utf8');
-  await db.batch(migration.split(';').map(command => command.trim()).filter(Boolean).map(command => db.prepare(command)));
+  for (const path of ['0001_cms.sql', '0002_private_media.sql']) {
+    const migration = await readFile('migrations/' + path, 'utf8');
+    await db.batch(migration.split(';').map(command => command.trim()).filter(Boolean).map(command => db.prepare(command)));
+  }
   const fetch = (path, options) => worker.dispatchFetch(new URL(path, origin), options);
   const route = await fetch('/admin');
   assert.equal(route.status, 200, await route.clone().text());
@@ -55,6 +57,8 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
     .map(([, unit]) => unit);
   const initialOrder = order(original);
   assert.ok(cards && initialOrder.length > 1);
+  const frame = /<div data-cms-id="([^"]+)"[^>]*data-node-label="Window-side Hero Photograph"/.exec(original)?.[1];
+  assert.ok(frame, 'The visual editor exposes the hero photo frame.');
   const hero = original.match(/<picture[^>]*>[\s\S]*?<\/picture>/)?.[0];
   const heroImage = hero?.match(/<img data-cms-id="([^"]+)"/)?.[1];
   assert.ok(heroImage && hero.includes('<source'), 'The original hero uses art-directed responsive sources.');
@@ -81,17 +85,18 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   }, body: uploadBody });
   assert.equal(upload.status, 201, await upload.clone().text());
   const image = await upload.json();
-  const media = await fetch(image.src);
+  assert.equal((await fetch(image.src)).status, 404);
+  const media = await fetch(image.src, { headers: auth });
   assert.equal(media.status, 200);
-  assert.match(media.headers.get('cache-control'), /immutable/);
+  assert.match(media.headers.get('cache-control'), /private, no-store/);
   assert.equal(media.headers.get('content-type'), 'image/webp');
-  assert.equal((await fetch(image.src, { headers: { 'If-None-Match': media.headers.get('etag') } })).status, 304);
+  assert.equal((await fetch(image.src, { headers: { ...auth, 'If-None-Match': media.headers.get('etag') } })).status, 304);
   const { draft, revision } = await (await fetch('/api/admin/draft', { headers: auth })).json();
   const reversed = [...initialOrder].reverse();
   draft.pages['/'] = {
     nodes: {
       [heading]: { text: 'New Orsen studio headline', mobile: { 'font-size': '28px' } },
-      [heroImage]: { media: image, alt: 'Test replacement' },
+      [frame]: { media: image, alt: 'Test replacement', desktop: { 'object-position': '45% 32%' } },
     },
     orders: { [cards]: reversed },
     insertions: { [cards]: [{ id: 'inserted', kind: 'text', title: 'New section after cards', text: '' }] },
@@ -102,6 +107,7 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
     summary: 'A published article', cover: image,
     blocks: [{ id: 'one', kind: 'text', title: 'Update', text: 'The new site is live.' }],
   });
+  draft.links = [{ id: 'header-story', label: 'Release notes', href: '/blog/studio-release', placement: 'header' }];
   const saveOptions = { method: 'PUT', headers: auth, body: JSON.stringify({ revision, site: draft }) };
   const saved = await fetch('/api/admin/draft', saveOptions);
   assert.equal(saved.status, 200, await saved.clone().text());
@@ -122,15 +128,23 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   });
   assert.equal(publish.status, 200, await publish.clone().text());
   const published = await publish.json();
+  const publicImage = await fetch(image.src);
+  assert.equal(publicImage.status, 200);
+  assert.match(publicImage.headers.get('cache-control'), /immutable/);
   const live = await fetch('/');
   const liveHtml = await live.text();
-  assert.match(liveHtml, /New Orsen studio headline/);
+  const renderedHeading = liveHtml.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0];
+  assert.match(renderedHeading, /aria-label="New Orsen studio headline"/);
+  assert.match(renderedHeading, />New Orsen studio headline</);
+  assert.doesNotMatch(renderedHeading, /and software that grow/);
   assert.ok(live.headers.get('etag'));
   assert.equal((await fetch('/', { headers: { 'If-None-Match': live.headers.get('etag') } })).status, 304);
   const replacement = liveHtml.match(/<picture[^>]*>[\s\S]*?<\/picture>/)?.[0];
   assert.ok(replacement?.includes(image.src));
   assert.ok(!replacement?.includes('<source'));
   assert.match(replacement, /alt="Test replacement"/);
+  assert.match(replacement, /object-position:45% 32%/);
+  assert.match(liveHtml, /class="cms-header-extra-link" href="\/blog\/studio-release">Release notes/);
   const story = await fetch('/blog/studio-release');
   assert.equal(story.status, 200, await story.clone().text());
   assert.match(await story.text(), /The new site is live/);
@@ -143,4 +157,11 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   assert.equal(restored.status, 200);
   assert.equal((await fetch('/api/admin/logout', { method: 'POST', headers: auth })).status, 200);
   assert.equal((await fetch('/api/admin/draft', { headers: auth })).status, 401);
+  const signin = await fetch('/api/admin/login', {
+    method: 'POST', headers: headers(), body: JSON.stringify({ email, password }),
+  });
+  assert.equal(signin.status, 200, await signin.clone().text());
+  const nextCookie = signin.headers.get('set-cookie')?.split(';')[0];
+  assert.ok(nextCookie && nextCookie !== cookie);
+  assert.equal((await fetch('/api/admin/draft', { headers: headers({ Cookie: nextCookie }) })).status, 200);
 });
