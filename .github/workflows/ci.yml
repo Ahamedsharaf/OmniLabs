@@ -14,3 +14,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orsenlabs-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
