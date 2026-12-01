@@ -39,24 +39,54 @@ function ProjectStoryPage({ pageKey }) {
         <figure className="project-story-hero" data-project-theme={project.theme}>
           <img src={`/images/project-partners/${project.theme}.webp`} alt="" fetchPriority="high" />
         </figure>
-        <div className="project-story-body">
-          <p className="project-story-intro">{project.summary}</p>
-          <section>
-            <h2>Building it</h2>
-            <p>{project.focus}</p>
-          </section>
-          <section>
-            <h2>Where the team steps in</h2>
-            <p>{project.oversight}</p>
-          </section>
-          <section className="project-story-facts" aria-labelledby="project-details-heading">
+        <div className="project-story-layout">
+          <div className="project-story-body">
+            <section className="project-story-overview" aria-label="Project overview">
+              <p>{project.summary}</p>
+              <p className="project-story-demo-copy"><span>Sample copy</span> Add the background to this project here: the team’s needs, the challenge they wanted to solve, and the opportunity for automation.</p>
+            </section>
+            <section>
+              <h2>Building it</h2>
+              <p>{project.focus}</p>
+              <p>{project.oversight}</p>
+              <p className="project-story-demo-copy"><span>Sample copy</span> Add details about the tools, integrations and decisions behind this project here. Explain how the workflow was designed and how it fits into the team’s existing process.</p>
+            </section>
+            <section>
+              <h2>What changed</h2>
+              <p className="project-story-demo-label">Sample results — replace with verified figures</p>
+              <ul>
+                <li>XX% improvement in a key workflow metric.</li>
+                <li>X hours saved across a typical week.</li>
+              </ul>
+              <p className="project-story-demo-copy"><span>Sample copy</span> Describe the project’s outcomes here, including how the workflow supports the team and what improvements were observed after launch.</p>
+            </section>
+            <div className="project-story-quotes" aria-label="Sample testimonials">
+              <figure>
+                <blockquote>“This is a sample testimonial. Add an approved client quote here describing the experience of working with Orsen Labs and the difference the project made for the team.”</blockquote>
+                <figcaption>Sample testimonial · Replace with client name and role</figcaption>
+              </figure>
+              <figure>
+                <blockquote>“Use this space for another approved quote about the process, collaboration and the results achieved. Replace this sample text with the client’s own words.”</blockquote>
+                <figcaption>Sample testimonial · Replace with client name and role</figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside className="project-story-facts" aria-labelledby="project-details-heading">
             <h2 id="project-details-heading">About the project</h2>
             <dl>
               <div><dt>Client</dt><dd>{project.partner}</dd></div>
               <div><dt>Service</dt><dd>AI Agents &amp; Automation</dd></div>
-              <div><dt>Focus</dt><dd>{project.headline}</dd></div>
+              <div><dt>Use case</dt><dd>{project.headline}</dd></div>
+              <div><dt>Industry</dt><dd>To be added</dd></div>
+              <div><dt>Channels</dt><dd>To be added</dd></div>
             </dl>
-          </section>
+            <div className="project-story-facts-results">
+              <h3>Results</h3>
+              <p className="project-story-demo-label">Sample data</p>
+              <p><strong>XX%</strong><span>Key metric</span></p>
+              <p><strong>X hours</strong><span>Time saved</span></p>
+            </div>
+          </aside>
         </div>
         <section className="project-story-related" aria-labelledby="related-projects-heading">
           <div className="project-story-related-heading">
