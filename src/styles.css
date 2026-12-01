@@ -207,62 +207,76 @@ main:focus,h1:focus,h2:focus { outline:none; }
   container-type: inline-size;
   aspect-ratio: 3 / 2;
   border-radius: 8px;
-  background: var(--project-gradient);
+  background: var(--project-fallback);
   color: #fff;
 }
-.project-artwork::before {
+.project-artwork::before, .project-artwork::after {
   position: absolute;
-  z-index: -1;
   inset: 0;
   content: "";
-  background: radial-gradient(ellipse at center, #070d2066, transparent 75%),
-    linear-gradient(144deg, #ffffff22, transparent 28%, transparent 78%, #03091144);
+  pointer-events: none;
+}
+.project-artwork::before {
+  z-index: -2;
+  background: var(--project-image) center / cover no-repeat;
+}
+.project-artwork::after {
+  z-index: -1;
+  background: var(--project-overlay);
 }
 .project-artwork[data-project-theme="y5"] {
-  --project-gradient: radial-gradient(ellipse at 91% 1%, #e8a071a6, transparent 52%),
-    radial-gradient(ellipse at 13% 28%, #9666ded9, transparent 69%),
-    linear-gradient(135deg, #1b1943, #362b62 54%, #3d2238);
+  --project-fallback: #30433d;
+  --project-image: url("/images/project-soft-light.webp");
+  --project-overlay: linear-gradient(132deg, #103b3ba8, #334e3d91 45%, #17292fbd);
 }
 .project-artwork[data-project-theme="smartx"] {
-  --project-gradient: radial-gradient(ellipse at 85% 17%, #3c9affc9, transparent 58%),
-    radial-gradient(ellipse at 14% 10%, #516ee4ad, transparent 60%),
-    linear-gradient(122deg, #07152d, #102c58 63%, #2773a8);
+  --project-fallback: #203c50;
+  --project-image: url("/images/project-motion-landscape.webp");
+  --project-overlay: linear-gradient(136deg, #174e648c, #1832539e 48%, #101b2cba);
 }
 .project-artwork[data-project-theme="indicard"] {
-  --project-gradient: radial-gradient(ellipse at 95% 8%, #d79469c5, transparent 55%),
-    radial-gradient(ellipse at 8% 99%, #bb6455b3, transparent 57%),
-    linear-gradient(145deg, #311731, #491f44 59%, #844456);
+  --project-fallback: #423953;
+  --project-image: url("/images/project-soft-light.webp");
+  --project-overlay: linear-gradient(135deg, #444466a8, #643d64bd 52%, #26203ccc);
 }
 .project-artwork[data-project-theme="imaad"] {
-  --project-gradient: radial-gradient(ellipse at 98% 12%, #51b9a6bd, transparent 60%),
-    radial-gradient(ellipse at 10% 3%, #348b73a8, transparent 63%),
-    linear-gradient(137deg, #082721, #153945 65%, #226a68);
+  --project-fallback: #184442;
+  --project-image: url("/images/project-motion-landscape.webp");
+  --project-overlay: linear-gradient(120deg, #1d635da6, #16524aa6 47%, #0d262ed1);
 }
 .project-lockup {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.18fr) auto minmax(0, 1fr);
   align-items: center;
   justify-items: center;
-  gap: clamp(9px, 4cqi, 25px);
-  width: min(82%, 540px);
+  gap: clamp(8px, 3.5cqi, 24px);
+  width: min(84%, 560px);
+  filter: drop-shadow(0 1px 7px #0005);
 }
 .project-lockup img { display: block; width: 100%; height: auto; }
-.project-lockup-divider { color: #fffe; font-size: clamp(15px, 6.5cqi, 31px); font-weight: 300; line-height: 1; }
-.project-partner {
+.project-lockup-divider { color: #fff; font-size: clamp(15px, 6cqi, 31px); font-weight: 300; line-height: 1; }
+.partner-logo {
+  display: flex;
   justify-self: start;
-  white-space: nowrap;
+  align-items: center;
+  min-width: 0;
+  gap: 2cqi;
+  color: #fff;
   font-family: Inter, sans-serif;
-  font-size: clamp(15px, 7cqi, 43px);
-  line-height: .94;
-  letter-spacing: -.055em;
-  font-weight: 650;
+  white-space: nowrap;
 }
-[data-project-theme="y5"] .project-partner { display: inline-flex; align-items: baseline; gap: .24em; }
-[data-project-theme="y5"] .project-partner strong { font-size: 1.42em; font-weight: 850; letter-spacing: -.09em; }
-[data-project-theme="y5"] .project-partner span { font-size: .73em; font-weight: 750; letter-spacing: .12em; }
-[data-project-theme="smartx"] .project-partner { font-weight: 760; letter-spacing: -.065em; }
-[data-project-theme="indicard"] .project-partner { font-weight: 640; letter-spacing: -.05em; }
-[data-project-theme="imaad"] .project-partner { font-size: clamp(14px, 5.8cqi, 37px); font-weight: 610; }
+.partner-mark { width: 7cqi; height: 7cqi; flex: none; }
+.partner-y5-word { display: inline-flex; align-items: baseline; gap: .16em; }
+.partner-y5-word strong { font-size: 7.8cqi; font-weight: 850; line-height: 1; letter-spacing: -.09em; }
+.partner-y5-word span { font-size: 3.3cqi; font-weight: 750; letter-spacing: .12em; }
+.partner-smart-word { font-size: 5.5cqi; font-weight: 740; letter-spacing: -.07em; line-height: 1; }
+.partner-smart-word span { font-weight: 900; }
+.partner-indi-word { font-size: 5.2cqi; font-weight: 400; letter-spacing: -.07em; line-height: 1; }
+.partner-indi-word span { font-weight: 750; }
+.partner-imaad-word { display: flex; flex-direction: column; line-height: 1; gap: .32em; }
+.partner-imaad-word strong { font-size: 5.9cqi; font-weight: 500; letter-spacing: -.055em; }
+.partner-imaad-word small { font-size: 2.1cqi; font-weight: 750; letter-spacing: .24em; }
+.home-editorial-card:focus-visible { outline: 3px solid #264b3d; outline-offset: 6px; border-radius: 8px; }
 
 .project-story {
   min-height: 75vh;
