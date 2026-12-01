@@ -245,67 +245,25 @@ main:focus,h1:focus,h2:focus { outline:none; }
   width: min(88%, 560px);
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .24));
 }
-.project-lockup img { display: block; width: 100%; height: auto; }
+.project-brand-master {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+}
 .project-lockup-divider {
   color: #fff;
-  font-size: clamp(20px, 5cqi, 30px);
+  font-size: clamp(22px, 5.2cqi, 34px);
   font-weight: 300;
   line-height: 1;
 }
 .partner-wordmark {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 58px;
-  overflow: visible;
-  color: #fff;
-}
-.partner-wordmark text { fill: currentColor; }
-.wordmark-y5-main {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 58px;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: -6px;
-}
-.wordmark-y5-name {
-  font-family: Inter, sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 5px;
-}
-.wordmark-smart {
-  font-family: Inter, sans-serif;
-  font-size: 39px;
-  font-weight: 500;
-  letter-spacing: -2.5px;
-}
-.wordmark-smart-x {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 4.2;
-  stroke-linecap: square;
-}
-.wordmark-indi-first,
-.wordmark-indi-second {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 44px;
-  font-weight: 400;
-  letter-spacing: -2px;
-}
-.wordmark-indi-second { font-style: italic; }
-.wordmark-imaad-main {
-  font-family: Inter, sans-serif;
-  font-size: 43px;
-  font-weight: 500;
-  letter-spacing: -2px;
-}
-.wordmark-imaad-rule { fill: none; stroke: currentColor; stroke-width: 1.4; opacity: .9; }
-.wordmark-imaad-sub {
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 4px;
+  height: 48px;
+  max-width: 174px;
+  object-fit: contain;
 }
 .home-editorial-card:focus-visible { outline: 3px solid #264b3d; outline-offset: 6px; border-radius: 12px; }
 @media (max-width: 620px) {
