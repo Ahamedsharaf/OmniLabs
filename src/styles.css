@@ -413,20 +413,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   text-wrap: balance;
 }
 [data-node-label="Business Challenge Gallery"] [data-node-label="Concept Link Control"] { display: none; }
-[data-node-label="Business Challenge Gallery"] [data-node-label="Concept Solution Category"] {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  width: 88%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(14px, 1.15vw, 17px);
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  text-wrap: balance;
-  text-shadow: 0 1px 14px rgba(0,0,0,.9), 0 1px 4px rgba(0,0,0,.9);
-}
+
 @media (max-width: 639px) {
   [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] { aspect-ratio: 1.08; }
   [data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Title"] { font-size: clamp(25px, 7vw, 32px); }

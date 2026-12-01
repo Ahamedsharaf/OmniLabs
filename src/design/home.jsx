@@ -61,7 +61,6 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <span data-node-label="Concept Solution Category" className="relative w-fit z-[10] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-22">AI Creative &amp; Marketing</span>
         </RouteAction>
         <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="agents" aria-label="Automate customer support — AI Agents & Automation" data-artboard-style="ref-23">
           <Artwork data-node-label="Green Technology Film Still" className="size-full inset-0 block absolute max-w-full bg-cover bg-no-repeat [background-position-x:50%] [background-position-y:47%]" image="agents-film" positionId="art-3" sizes="(max-width: 1100px) 460px, 590px"></Artwork>
@@ -74,7 +73,6 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <span data-node-label="Concept Solution Category" className="relative w-fit z-[10] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-26">AI Agents &amp; Automation</span>
         </RouteAction>
         <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="software" aria-label="Build websites and business apps — Applications & Business Software" data-artboard-style="ref-27">
           <Artwork data-node-label="Retro Office Photograph" className="absolute inset-0 size-full block max-w-full bg-cover bg-no-repeat [background-position:48%_50%]" image="retro-office-restored" positionId="art-4" sizes="640px"></Artwork>
@@ -87,7 +85,6 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <span data-node-label="Concept Solution Category" className="relative w-fit z-[10] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-30">Applications &amp; Business Software</span>
         </RouteAction>
       </div>
     </div>
