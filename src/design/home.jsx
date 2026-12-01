@@ -50,7 +50,7 @@ function Homepage() {
         <h2 data-node-label="Business Challenges Headline" className="w-fit [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[62px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-3.41px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[900px]:text-[50px] max-[639px]:text-[39px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-18">Solving the problems</h2>
       </div>
       <div data-node-label="Business Challenge Cards" className="grid grid-cols-[minmax(0px,_1fr)_minmax(0px,_1fr)_minmax(0px,_1fr)] gap-3.5 max-[639px]:grid-cols-1" data-artboard-style="ref-102">
-        <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="creative" aria-label={"AI Creative & Marketing"} data-artboard-style="ref-19">
+        <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="creative" aria-label="Launch campaigns faster — AI Creative & Marketing" data-artboard-style="ref-19">
           <Artwork data-node-label="Creative Film Still" role="img" aria-label="Cinematic still of a man using a desk phone" className="absolute inset-0 size-full bg-cover bg-no-repeat [background-position:50%_50%]" image="creative-film-still" positionId="art-2" sizes="(max-width: 639px) max(335px, calc(100vw - 44px)), (max-width: 1100px) 350px, 440px"></Artwork>
           <div data-node-label="Challenge Photograph Contrast" className="inset-0 block absolute [background-image:linear-gradient(180deg,_var(--omni-cinema-scrim)_0%,_var(--omni-cinema-soft)_27%,_var(--omni-clear-shade)_52%,_var(--omni-clear-shade)_65%,_var(--omni-cinema-scrim)_100%)]"></div>
           <div data-node-label="Challenge Concept Header" className="flex relative min-w-0 justify-between items-start z-[10] gap-[7px]" data-artboard-style="ref-20">
@@ -63,7 +63,7 @@ function Homepage() {
           </div>
           <span data-node-label="Concept Solution Category" className="relative w-fit z-[10] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-22">AI Creative &amp; Marketing</span>
         </RouteAction>
-        <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="agents" aria-label={"AI Agents & Automation"} data-artboard-style="ref-23">
+        <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="agents" aria-label="Automate customer support — AI Agents & Automation" data-artboard-style="ref-23">
           <Artwork data-node-label="Green Technology Film Still" className="size-full inset-0 block absolute max-w-full bg-cover bg-no-repeat [background-position-x:50%] [background-position-y:47%]" image="agents-film" positionId="art-3" sizes="(max-width: 1100px) 460px, 590px"></Artwork>
           <div data-node-label="Challenge Photograph Contrast" className="inset-0 block absolute [background-image:linear-gradient(180deg,_var(--omni-cinema-scrim)_0%,_var(--omni-cinema-soft)_27%,_var(--omni-clear-shade)_52%,_var(--omni-clear-shade)_65%,_var(--omni-cinema-scrim)_100%)]"></div>
           <div data-node-label="Challenge Concept Header" className="flex relative min-w-0 justify-between items-start z-[10] gap-[7px]" data-artboard-style="ref-24">
@@ -76,7 +76,7 @@ function Homepage() {
           </div>
           <span data-node-label="Concept Solution Category" className="relative w-fit z-[10] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-26">AI Agents &amp; Automation</span>
         </RouteAction>
-        <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="software" aria-label={"Applications & Business Software"} data-artboard-style="ref-27">
+        <RouteAction data-node-label="Business Challenge Concept" className="flex relative w-full min-w-0 min-h-[440px] flex-col justify-between [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[18px] p-[22px] overflow-clip max-[1000px]:min-h-[338px] max-[639px]:min-h-[325px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="software" aria-label="Build websites and business apps — Applications & Business Software" data-artboard-style="ref-27">
           <Artwork data-node-label="Retro Office Photograph" className="absolute inset-0 size-full block max-w-full bg-cover bg-no-repeat [background-position:48%_50%]" image="retro-office-restored" positionId="art-4" sizes="640px"></Artwork>
           <div data-node-label="Challenge Photograph Contrast" className="inset-0 block absolute [background-image:linear-gradient(180deg,_var(--omni-cinema-scrim)_0%,_var(--omni-cinema-soft)_27%,_var(--omni-clear-shade)_52%,_var(--omni-clear-shade)_65%,_var(--omni-cinema-scrim)_100%)]"></div>
           <div data-node-label="Challenge Concept Header" className="flex relative min-w-0 justify-between items-start z-[10] gap-[7px]" data-artboard-style="ref-28">
@@ -213,26 +213,30 @@ function Homepage() {
       </div>
     </div>
   </div>
-  <section className="automation-spotlight" aria-labelledby="projects-heading">
-    <div className="home-card-container automation-spotlight-heading"><h2 id="projects-heading" tabIndex={-1}>Automation Projects</h2></div>
-    <div className="automation-spotlight-frame">
-      <img src="/images/automation-calls-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-      <div className="automation-spotlight-content">
-        <h3>Automate the busywork.<br />Make room for more.</h3>
-        <RouteAction to="agents" className="automation-spotlight-link">Explore automation</RouteAction>
+  <section className="feature-showcase" aria-labelledby="projects-heading">
+    <div className="feature-showcase-heading home-card-container"><h2 id="projects-heading" tabIndex={-1}>Automation Projects</h2></div>
+    <div className="feature-showcase-stage">
+      <div className="feature-showcase-grid">
+        <article className="feature-showcase-card feature-showcase-card--automation">
+          <img src="/images/automation-calls-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          <div className="feature-showcase-content">
+            <h3>Automate the busywork.<br />Make room for more.</h3>
+            <p>Let AI take care of routine work so your team can focus on what matters.</p>
+            <RouteAction to="agents" className="feature-showcase-link">Explore automation</RouteAction>
+          </div>
+        </article>
+        <article className="feature-showcase-card feature-showcase-card--creative">
+          <img src="/images/creative-marketing-studio.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          <div className="feature-showcase-content">
+            <h3>Big ideas.<br />No million-dollar ad budget.</h3>
+            <p>Create standout campaigns without a million-dollar production budget.</p>
+            <RouteAction to="creative" className="feature-showcase-link">Explore creative marketing</RouteAction>
+          </div>
+        </article>
       </div>
     </div>
   </section>
   <SelectedProjects showHeading={false} />
-  <section className="automation-spotlight" aria-labelledby="creative-spotlight-heading">
-    <div className="automation-spotlight-frame">
-      <img src="/images/creative-marketing-studio.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-      <div className="automation-spotlight-content">
-        <h2 id="creative-spotlight-heading">Big ideas.<br />No million-dollar ad budget.</h2>
-        <RouteAction to="creative" className="automation-spotlight-link">Explore creative marketing</RouteAction>
-      </div>
-    </div>
-  </section>
   <div data-node-label="Industry Overview" className="block [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] py-[69px] max-[1000px]:px-9 max-[639px]:px-[22px] max-[639px]:py-10" id="industries" data-artboard-style="ref-86">
     <div data-node-label="Industry Content" className="grid w-full max-w-[1320px] grid-cols-[0.82fr_1.18fr] mx-auto my-0 gap-10 max-[810px]:grid-cols-1 max-[810px]:gap-5" data-artboard-style="ref-87">
       <h2 data-node-label="Industry Display Type" className="w-fit [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[59px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-3.245px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-[38px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-88">Industries</h2>

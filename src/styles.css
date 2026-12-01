@@ -213,17 +213,31 @@ main:focus,h1:focus,h2:focus { outline:none; }
   .journal-topics { grid-template-columns: 1fr; gap: 10px; }
   .journal-topic { min-height: auto; gap: 6px; padding: 16px; }
 }
-.automation-spotlight { padding: 0 clamp(22px, 4.17vw, 60px); background: var(--omni-paper); }
-.automation-spotlight + .home-card-section { padding-top: clamp(28px, 3.5vw, 48px); }
-.automation-spotlight-heading { padding-top: clamp(28px, 4vw, 56px); }
-.automation-spotlight-frame { position: relative; display: flex; align-items: center; max-width: 1320px; min-height: clamp(260px, 26vw, 360px); margin: 0 auto; overflow: hidden; border-radius: 14px; background: #101618; isolation: isolate; }
-.automation-spotlight-frame > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.automation-spotlight-frame::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 13, 14, .82) 0%, rgba(10, 13, 14, .55) 33%, transparent 66%); }
-.automation-spotlight-content { display: flex; flex-direction: column; align-items: flex-start; max-width: 48%; padding: clamp(28px, 5vw, 70px); gap: 22px; color: #fff; text-align: left; }
-.automation-spotlight-content :is(h2, h3) { margin: 0; font-family: "ABC Favorit", Inter, sans-serif; font-size: clamp(28px, 3.2vw, 48px); font-weight: 300; line-height: 1.08; letter-spacing: -.045em; text-shadow: 0 2px 20px rgba(0,0,0,.45); }
-.automation-spotlight-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 23px; border-radius: 999px; background: #fff; color: #151515; font-size: 14px; font-weight: 500; transition: opacity .2s ease; }
-.automation-spotlight-link:hover { opacity: .85; }
-@media (max-width: 639px) { .automation-spotlight-frame { display: flex; flex-direction: column; align-items: stretch; min-height: 0; border-radius: 11px; } .automation-spotlight-frame > img { position: relative; inset: auto; z-index: auto; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: center; } .automation-spotlight-frame::after { display: none; } .automation-spotlight-content { max-width: none; gap: 16px; padding: 24px; } .automation-spotlight-content :is(h2, h3) { font-size: clamp(1.65rem, 7vw, 2.375rem); } }
+/* Paired feature cards */
+.feature-showcase { background: var(--omni-paper); }
+.feature-showcase-heading { padding: clamp(28px, 4vw, 56px) clamp(22px, 4.17vw, 60px) 0; max-width: 1440px; }
+.feature-showcase-heading > h2 { margin-bottom: clamp(24px, 4vw, 48px); }
+.feature-showcase-stage { padding: clamp(44px, 6vw, 88px) clamp(22px, 4vw, 60px); background: radial-gradient(ellipse at 50% 0%, #303b43 0%, #111619 48%, #070808 90%); }
+.feature-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1125px; margin: 0 auto; }
+.feature-showcase-card { position: relative; display: flex; min-height: clamp(520px, 50vw, 655px); align-items: flex-end; justify-content: center; overflow: hidden; isolation: isolate; border-radius: 8px; background: #111; color: #fff; }
+.feature-showcase-card > img { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 76%; object-fit: cover; object-position: 72% center; }
+.feature-showcase-card--creative > img { object-position: 76% center; }
+.feature-showcase-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 15%, rgba(17,17,17,.12) 35%, #111 75%); }
+.feature-showcase-content { display: flex; width: 100%; max-width: 420px; flex-direction: column; align-items: center; padding: 32px 24px clamp(38px, 4vw, 58px); text-align: center; }
+.feature-showcase-content h3 { margin: 0; color: #fff; font-family: "ABC Favorit", Inter, sans-serif; font-size: clamp(26px, 2.4vw, 34px); font-weight: 300; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
+.feature-showcase-content p { max-width: 340px; margin: 14px 0 26px; color: #c2c2c2; font-size: 16px; line-height: 1.4; text-wrap: balance; }
+.feature-showcase-link { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 21px; border-radius: 999px; background: #fff; color: #151515; font-size: 14px; font-weight: 500; transition: opacity .2s ease; }
+.feature-showcase-link:hover { opacity: .85; }
+.feature-showcase-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.feature-showcase + .home-card-section { padding-top: clamp(28px, 3.5vw, 48px); }
+@media (max-width: 639px) {
+  .feature-showcase-heading { padding-inline: 22px; }
+  .feature-showcase-stage { padding: 24px 22px; }
+  .feature-showcase-grid { grid-template-columns: 1fr; gap: 14px; }
+  .feature-showcase-card { min-height: clamp(450px, 120vw, 550px); }
+  .feature-showcase-content { padding: 24px 20px 36px; }
+  .feature-showcase-content h3 { font-size: clamp(25px, 7vw, 32px); }
+}
 .project-artwork {
   position: relative;
   display: grid;
@@ -373,3 +387,47 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .premium-footer [data-node-label="Oversized Orsen Logo"] { width: 100%; height: auto; top: 0; opacity: .07; }
 @media (max-width: 900px) { .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .premium-footer [data-node-label="Footer Navigation Area"] { padding: 64px 22px; } .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } .premium-footer [data-node-label="Footer Signature Crop"] { height: clamp(60px, 18vw, 115px); } }
+
+/* Image-led challenge cards */
+[data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] {
+  min-height: 0;
+  aspect-ratio: 1.05;
+  padding: 0;
+  border-radius: 8px;
+  isolation: isolate;
+}
+[data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Photograph Contrast"] {
+  background-image: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.16) 54%, rgba(0,0,0,.78) 100%);
+}
+[data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Header"] {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(20px, 2vw, 32px);
+  z-index: 2;
+}
+[data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Title"] {
+  max-width: 100%;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.14;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+[data-node-label="Business Challenge Gallery"] [data-node-label="Concept Link Control"] { display: none; }
+[data-node-label="Business Challenge Gallery"] [data-node-label="Concept Solution Category"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 88%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(0,0,0,.9), 0 1px 4px rgba(0,0,0,.9);
+}
+@media (max-width: 639px) {
+  [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] { aspect-ratio: 1.08; }
+  [data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Title"] { font-size: clamp(25px, 7vw, 32px); }
+}
