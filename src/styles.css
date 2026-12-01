@@ -361,3 +361,15 @@ main:focus,h1:focus,h2:focus { outline:none; }
 }
 @media (prefers-reduced-motion: reduce) { .project-story-related-card .project-artwork { transition: none; } }
 @media (max-height: 780px) { .project-story-facts { position: static; } }
+
+/* Footer */
+.premium-footer { background: #000; }
+.premium-footer [data-node-label="Footer Navigation Area"] { max-width: 1640px; padding: clamp(80px, 11vw, 170px) clamp(24px, 5vw, 80px) clamp(64px, 8vw, 130px); }
+.premium-footer [data-node-label="Footer Columns"] { grid-template-columns: minmax(220px, 1.9fr) repeat(4, minmax(120px, 1fr)); gap: 36px; }
+.premium-footer [data-node-label="Footer Brand Group"] { gap: 18px; }
+.premium-footer [data-node-label="Footer Group Title"] { color: #777; font-size: 14px; }
+.premium-footer [data-node-label="Footer Navigation Text"] { color: #e4e4e4; font-size: 15px; }
+.premium-footer [data-node-label="Footer Signature Crop"] { width: 94%; max-width: 1800px; height: clamp(90px, 17vw, 300px); }
+.premium-footer [data-node-label="Oversized Orsen Logo"] { width: 100%; height: auto; top: 0; opacity: .07; }
+@media (max-width: 900px) { .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .premium-footer [data-node-label="Footer Navigation Area"] { padding: 64px 22px; } .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } .premium-footer [data-node-label="Footer Signature Crop"] { height: clamp(60px, 18vw, 115px); } }
