@@ -7,7 +7,6 @@ const revealTargets = [
   ".home-delivery h2",
   '[data-node-label="Work Together Section"]',
   '[data-node-label$="Video Gallery"]',
-  '[data-node-label="Visual Workflow Card"]',
 ].join(', ');
 
 /** Animate sections as they enter view while keeping their content available. */

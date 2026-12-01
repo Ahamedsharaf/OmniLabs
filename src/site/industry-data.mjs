@@ -16,6 +16,14 @@ export const industryPages = {
       ['Customer support', 'Answer common questions and hand complex enquiries to your team.'],
       ['Orders and operations', 'Connect order information and internal workflows across your tools.'],
     ],
+    example: {
+      title: 'An order status enquiry',
+      steps: [
+        ['Receive the question', 'A shopper asks when their order will arrive.'],
+        ['Look up the order', 'The assistant checks the latest fulfilment status.'],
+        ['Reply or hand over', 'Share the delivery update or route an exception to staff.'],
+      ],
+    },
   },
   hospitality: {
     name: 'Hospitality & travel',
@@ -34,6 +42,14 @@ export const industryPages = {
       ['Enquiries and bookings', 'Help guests find answers and reach the right person when needed.'],
       ['Guest operations', 'Bring booking details and team workflows into a clearer process.'],
     ],
+    example: {
+      title: 'A pre-arrival enquiry',
+      steps: [
+        ['Receive the question', 'A guest asks about arriving outside front desk hours.'],
+        ['Check the booking', 'Look up the reservation and the property’s arrival instructions.'],
+        ['Guide the guest', 'Share the next steps or ask the front desk to follow up.'],
+      ],
+    },
   },
   realestate: {
     name: 'Real estate',
@@ -52,6 +68,14 @@ export const industryPages = {
       ['Enquiry handling', 'Capture questions, qualify interest, and organise follow-ups.'],
       ['Team coordination', 'Connect client information and viewing workflows to your existing tools.'],
     ],
+    example: {
+      title: 'A viewing request',
+      steps: [
+        ['Capture interest', 'A buyer requests a viewing from the property listing.'],
+        ['Collect the details', 'Confirm the property, preferred times, and how to reach them.'],
+        ['Notify the agent', 'Send the request and its context to the agent for confirmation.'],
+      ],
+    },
   },
   professional: {
     name: 'Professional services',
@@ -70,6 +94,14 @@ export const industryPages = {
       ['Intake and handover', 'Collect project information and guide it to the right team.'],
       ['Delivery and collaboration', 'Connect client portals, knowledge, and project tools around your process.'],
     ],
+    example: {
+      title: 'A new client brief',
+      steps: [
+        ['Collect the brief', 'A client explains what they need through an intake form.'],
+        ['Prepare a summary', 'Gather the scope, timeline, and questions in one place.'],
+        ['Assign the review', 'Route the brief to the team that can assess it.'],
+      ],
+    },
   },
   growing: {
     name: 'Growing businesses',
@@ -88,6 +120,14 @@ export const industryPages = {
       ['Respond to demand', 'Organise customer questions, leads, and follow-ups.'],
       ['Run with clarity', 'Bring important business information into useful tools and dashboards.'],
     ],
+    example: {
+      title: 'A lead from a campaign',
+      steps: [
+        ['Capture the enquiry', 'A visitor submits a question from a campaign landing page.'],
+        ['Log the lead', 'Record the enquiry and its source in the team’s workspace.'],
+        ['Prompt a follow-up', 'Notify the right person with the details they need to reply.'],
+      ],
+    },
   },
   enterprise: {
     name: 'Enterprise teams',
@@ -106,5 +146,13 @@ export const industryPages = {
       ['Build and integrate', 'Develop a focused solution that fits your existing environment.'],
       ['Review and improve', 'Test with users, refine the workflow, and plan the next stage.'],
     ],
+    example: {
+      title: 'An internal support request',
+      steps: [
+        ['Receive the request', 'An employee submits a question in the service portal.'],
+        ['Find approved guidance', 'Retrieve the relevant policy or support article.'],
+        ['Route the exception', 'Send requests that need approval to the service owner.'],
+      ],
+    },
   },
 };
