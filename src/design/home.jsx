@@ -224,6 +224,15 @@ function Homepage() {
     </div>
   </section>
   <SelectedProjects />
+  <section className="automation-spotlight" aria-labelledby="creative-spotlight-heading">
+    <div className="automation-spotlight-frame">
+      <img src="/images/creative-marketing-studio.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+      <div className="automation-spotlight-content">
+        <h2 id="creative-spotlight-heading">Big ideas.<br />No million-dollar ad budget.</h2>
+        <RouteAction to="creative" className="automation-spotlight-link">Explore creative marketing</RouteAction>
+      </div>
+    </div>
+  </section>
   <div data-node-label="Industry Overview" className="block [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] py-[69px] max-[1000px]:px-9 max-[639px]:px-[22px] max-[639px]:py-10" id="industries" data-artboard-style="ref-86">
     <div data-node-label="Industry Content" className="grid w-full max-w-[1320px] grid-cols-[0.82fr_1.18fr] mx-auto my-0 gap-10 max-[810px]:grid-cols-1 max-[810px]:gap-5" data-artboard-style="ref-87">
       <h2 data-node-label="Industry Display Type" className="w-fit [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[59px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-3.245px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-[38px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-88">Industries</h2>
