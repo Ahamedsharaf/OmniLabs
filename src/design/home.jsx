@@ -5,6 +5,15 @@ import { SiteNavigation } from "./navigation";
 import { homeHero } from "../site/home-hero.mjs";
 import { SelectedProjects } from "./selected-projects";
 
+const industryExamples = [
+  { to: "retail", title: "Retail & e-commerce", summary: "Connect product content, order enquiries, and store operations." },
+  { to: "hospitality", title: "Hospitality & travel", summary: "Answer guest questions and connect booking requests to your team." },
+  { to: "realestate", title: "Real estate", summary: "Capture property enquiries and route follow-ups to the right agent." },
+  { to: "professional", title: "Professional services", summary: "Bring client intake, internal knowledge, and delivery into one workflow." },
+  { to: "growing", title: "Growing businesses", summary: "Automate the repetitive tasks that slow down a small team." },
+  { to: "enterprise", title: "Enterprise teams", summary: "Build around existing systems, with a clear path for human review." },
+];
+
 function Homepage() {
   return <div className="homepage" style={{ "--omni-paper": "#ffffff" }}>
   <section data-node-label="Cinematic Hero" aria-labelledby="home-heading" className="home-hero">
@@ -210,34 +219,42 @@ function Homepage() {
     </div>
   </section>
   <SelectedProjects showHeading={false} />
-  <div data-node-label="Industry Overview" className="block [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] py-[69px] max-[1000px]:px-9 max-[639px]:px-[22px] max-[639px]:py-10" id="industries" data-artboard-style="ref-86">
-    <div data-node-label="Industry Content" className="grid w-full max-w-[1320px] grid-cols-[0.82fr_1.18fr] mx-auto my-0 gap-10 max-[810px]:grid-cols-1 max-[810px]:gap-5" data-artboard-style="ref-87">
-      <h2 data-node-label="Industry Display Type" className="w-fit [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[59px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-3.245px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-[38px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-88">Industries</h2>
-      <div data-node-label="Industry List" className="grid grid-cols-[minmax(0px,_1fr)_minmax(0px,_1fr)] gap-x-[22px]" data-artboard-style="ref-89">
-        <div data-node-label="Industry Row" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-[13px]" data-artboard-style="ref-90">
-          <RouteAction data-node-label="Industry Name" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-0.54px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" to="retail" data-artboard-style="ref-91">Retail &amp; e-commerce</RouteAction>
-        </div>
-        <div data-node-label="Industry Row" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-[13px]" data-artboard-style="ref-92">
-          <RouteAction data-node-label="Industry Name" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-0.54px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" to="hospitality" data-artboard-style="ref-93">Hospitality &amp; travel</RouteAction>
-        </div>
-        <div data-node-label="Industry Row" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-[13px]" data-artboard-style="ref-94">
-          <RouteAction data-node-label="Industry Name" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-0.54px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" to="realestate" data-artboard-style="ref-95">Real estate</RouteAction>
-        </div>
-        <div data-node-label="Industry Row" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-[13px]" data-artboard-style="ref-96">
-          <RouteAction data-node-label="Industry Name" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-0.54px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" to="professional" data-artboard-style="ref-97">Professional services</RouteAction>
-        </div>
-        <div data-node-label="Industry Row" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-[13px]" data-artboard-style="ref-98">
-          <RouteAction data-node-label="Industry Name" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-0.54px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" to="growing" data-artboard-style="ref-99">Growing businesses</RouteAction>
-        </div>
-        <div data-node-label="Industry Row" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-[13px]" data-artboard-style="ref-100">
-          <RouteAction data-node-label="Industry Name" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-0.54px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" to="enterprise" data-artboard-style="ref-101">Enterprise teams</RouteAction>
-        </div>
+  <section className="home-delivery" aria-labelledby="home-delivery-heading">
+    <div className="home-delivery-panel">
+      <div className="home-delivery-intro">
+        <h2 id="home-delivery-heading" tabIndex={-1}>From first brief to launch</h2>
+        <p>Work with one team from the first decisions through review and handover.</p>
+        <RouteAction to="workflow" className="pill pill-dark">See how we work</RouteAction>
+      </div>
+      <ol className="home-delivery-steps">
+        <li>
+          <h3>Define the outcome</h3>
+          <p>Agree on what needs to change, who it serves, and how to judge success.</p>
+        </li>
+        <li>
+          <h3>Build and review together</h3>
+          <p>Review campaign drafts, test workflows, or try software prototypes with your team.</p>
+        </li>
+        <li>
+          <h3>Launch with a handover</h3>
+          <p>Approve the release and receive the files, access, or documentation your team needs.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section id="industries" className="home-industries" aria-labelledby="home-industries-heading">
+    <div className="home-industries-inner">
+      <h2 id="home-industries-heading" tabIndex={-1}>Industries</h2>
+      <div className="home-industry-grid">
+        {industryExamples.map(({ to, title, summary }) => (
+          <RouteAction key={to} to={to} className="home-industry-link">
+            <h3>{title}</h3>
+            <p>{summary}</p>
+          </RouteAction>
+        ))}
       </div>
     </div>
-  </div>
-
-
-
+  </section>
   </div>;
 }
 export { Homepage };

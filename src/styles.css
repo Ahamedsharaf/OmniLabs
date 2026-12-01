@@ -406,7 +406,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .home-challenges {
   padding: clamp(36px, 4.8vw, 68px) var(--home-gutter) clamp(34px, 4.3vw, 62px);
 }
-.homepage :is([data-node-label="Business Challenges Headline"], .solutions-overview h2, [data-node-label="Industry Display Type"]) {
+.homepage :is([data-node-label="Business Challenges Headline"], .solutions-overview h2, .home-delivery h2, .home-industries h2) {
   font-family: Inter, Arial, sans-serif;
   font-size: var(--home-heading-size);
   font-weight: 300;
@@ -750,4 +750,71 @@ main:focus,h1:focus,h2:focus { outline:none; }
   .solutions-overview-grid { grid-template-columns: 1fr; gap: 26px; }
   .solution-preview { aspect-ratio: 6 / 5; }
   .solution-summary-card h3 { margin-top: 13px; }
+}
+
+/* Homepage delivery and industry use cases */
+.home-delivery, .home-industries { padding-inline: var(--home-gutter); }
+.home-delivery-panel, .home-industries-inner { max-width: 1320px; margin-inline: auto; }
+.home-delivery-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 84px);
+  padding: clamp(28px, 5.2vw, 74px);
+  border: 1px solid #dce6e0;
+  border-radius: 16px;
+  background: #eef4f0;
+  color: #1c3029;
+}
+.home-delivery-intro > p {
+  max-width: 32ch;
+  margin: 18px 0 24px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #41544c;
+}
+.home-delivery-steps { margin: 0; padding: 0; list-style: none; }
+.home-delivery-steps li { padding: 20px 0; border-top: 1px solid #cbd9d1; }
+.home-delivery-steps li:first-child { padding-top: 0; border-top: 0; }
+.home-delivery-steps li:last-child { padding-bottom: 0; }
+.home-delivery-steps h3, .home-industry-link h3 {
+  margin: 0 0 7px;
+  font-size: clamp(18px, 1.58vw, 23px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+.home-delivery-steps p, .home-industry-link p {
+  max-width: 48ch;
+  margin: 0;
+  color: #485952;
+  font-size: clamp(15px, 1.16vw, 17px);
+  line-height: 1.55;
+}
+.home-industries { padding-block: clamp(55px, 7vw, 105px); }
+.home-industries-inner > h2 { margin-bottom: clamp(24px, 3.2vw, 42px); }
+.home-industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(14px, 2vw, 30px);
+}
+.home-industry-link {
+  display: block;
+  min-width: 0;
+  padding: clamp(17px, 2vw, 28px) 0;
+  border-top: 1px solid #dbdfdc;
+  text-decoration: none;
+  color: #151515;
+}
+.home-industry-link:is(:hover, :focus-visible) h3 {
+  color: var(--omni-spruce);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+@media (max-width: 820px) {
+  .home-delivery-panel { grid-template-columns: 1fr; }
+  .home-industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .home-industry-grid { grid-template-columns: 1fr; }
 }
