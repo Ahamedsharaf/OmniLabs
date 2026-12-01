@@ -250,8 +250,11 @@ function Homepage() {
       <div className="home-industry-grid">
         {industryExamples.map(({ to, title, summary }) => (
           <RouteAction key={to} to={to} className="home-industry-link">
-            <h3>{title}</h3>
-            <p>{summary}</p>
+            <div>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+            </div>
+            <span className="home-industry-arrow" aria-hidden="true">→</span>
           </RouteAction>
         ))}
       </div>
