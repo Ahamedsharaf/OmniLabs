@@ -214,6 +214,15 @@ function Homepage() {
       </div>
     </div>
   </div>
+  <section className="automation-spotlight" aria-labelledby="automation-spotlight-heading">
+    <div className="automation-spotlight-frame">
+      <img src="/images/automation-busywork-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+      <div className="automation-spotlight-content">
+        <h2 id="automation-spotlight-heading">Automate the busywork.<br />Make room for more.</h2>
+        <RouteAction to="agents" className="automation-spotlight-link">Explore automation</RouteAction>
+      </div>
+    </div>
+  </section>
   <SelectedProjects />
   <div data-node-label="Industry Overview" className="block [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] py-[69px] max-[1000px]:px-9 max-[639px]:px-[22px] max-[639px]:py-10" id="industries" data-artboard-style="ref-86">
     <div data-node-label="Industry Content" className="grid w-full max-w-[1320px] grid-cols-[0.82fr_1.18fr] mx-auto my-0 gap-10 max-[810px]:grid-cols-1 max-[810px]:gap-5" data-artboard-style="ref-87">
