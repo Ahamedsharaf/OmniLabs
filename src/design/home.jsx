@@ -213,8 +213,7 @@ function Homepage() {
       </div>
     </div>
   </div>
-  <section className="feature-showcase" aria-labelledby="projects-heading">
-    <div className="feature-showcase-heading home-card-container"><h2 id="projects-heading" tabIndex={-1}>Automation Projects</h2></div>
+  <section className="feature-showcase" aria-label="Automation and creative marketing">
     <div className="feature-showcase-stage">
       <div className="feature-showcase-grid">
         <article className="feature-showcase-card feature-showcase-card--automation">

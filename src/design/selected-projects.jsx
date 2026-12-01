@@ -28,7 +28,7 @@ export function ProjectArtwork({ project }) {
 
 export function SelectedProjects({ id = "projects", title = "Automation Projects", showHeading = true }) {
   return (
-    <section id={id} className="home-card-section" aria-labelledby={id + "-heading"}>
+    <section id={id} className="home-card-section" aria-labelledby={showHeading ? id + "-heading" : undefined} aria-label={showHeading ? undefined : title}>
       <div className="home-card-container">
         {showHeading && <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>}
         <div className="home-card-grid">
