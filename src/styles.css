@@ -264,6 +264,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   height: 48px;
   max-width: 174px;
   object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 .home-editorial-card:focus-visible { outline: 3px solid #264b3d; outline-offset: 6px; border-radius: 12px; }
 @media (max-width: 620px) {

@@ -5,9 +5,9 @@ function PartnerWordmark({ theme }) {
   return (
     <img
       className="partner-wordmark"
-      src={`/images/partner-logos/${theme}-white.svg`}
-      width="420"
-      height="120"
+      src={`/images/partner-logos/${theme}-wordmark.png`}
+      width="2172"
+      height="724"
       alt=""
       loading="lazy"
       decoding="async"
