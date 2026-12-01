@@ -450,6 +450,19 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .contact-form-panel .inquiry-fields input, .contact-form-panel .inquiry-fields select, .contact-form-panel .inquiry-fields textarea { background: #f7f7f6; }
 .contact-privacy { margin-top: 26px; color: #707070; font-size: 13px; line-height: 1.5; }
 .contact-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 801px) and (max-height: 800px) {
+  .contact-image-copy { padding: 36px clamp(30px, 4vw, 60px); }
+  .contact-image-copy h1 { font-size: clamp(40px, 4vw, 58px); }
+  .contact-image-copy p { margin-top: 12px; }
+  .contact-form-panel { padding: 18px clamp(30px, 4vw, 60px); }
+  .contact-form-inner > h2 { font-size: 32px; }
+  .contact-form-inner > p:first-of-type { margin: 6px 0 16px; }
+  .contact-form-panel .inquiry-fields { gap: 12px; }
+  .contact-form-panel .inquiry-fields input, .contact-form-panel .inquiry-fields select { min-height: 44px; padding: 9px 12px; }
+  .contact-form-panel .inquiry-fields textarea { min-height: 76px; height: 76px; padding: 9px 12px; }
+  .contact-form-panel .inquiry-actions { padding-top: 12px; }
+  .contact-privacy { margin-top: 12px; }
+}
 @media (max-width: 800px) {
   .contact-layout { grid-template-columns: 1fr; }
   .contact-image-panel { min-height: 380px; }

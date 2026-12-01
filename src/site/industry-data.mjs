@@ -1,6 +1,6 @@
 export const industryPages = {
   retail: {
-    name: 'Retail & e-commerce',
+    name: 'Retail & e‑commerce',
     image: 'industry-retail',
     title: 'Make every part of retail work together.',
     intro: 'Connect the customer journey, from the first campaign to the next order.',
