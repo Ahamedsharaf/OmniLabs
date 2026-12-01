@@ -72,15 +72,33 @@ npm run deploy
 ```
 
 The build output and CLI configuration were also checked with
-`npx cf deploy ./dist --dry-run`. This project uses `cf`, with no Wrangler config.
+`node scripts/cloudflare-output.mjs` and `npx cf deploy --prebuilt --dry-run`.
 Cloudflare Workers Builds tracks `codex/omnilabs-wonder-website` for production.
 Pushes to that branch run `npm run build && npm test` and publish the passing
-build to `orsenlabs` using `npx --no-install cf deploy ./dist`. GitHub Actions
+build to `orsenlabs` using `node scripts/cloudflare-output.mjs` and `npx --no-install cf deploy --prebuilt`. GitHub Actions
 also runs the build and tests. Check Cloudflare Workers & Pages → orsenlabs →
 Builds for deployment status and logs.
 
 For a custom domain, attach the confirmed domain to the Worker, set
 `VITE_SITE_URL` and rebuild so canonical URLs and the sitemap use that domain.
+
+## Website Studio
+
+Open `/admin` on the deployed website. The Worker uses the `orsenlabs-cms` D1
+database and the `orsenlabs-cms-media` R2 bucket. Apply
+`migrations/0001_cms.sql` to the database before the first CMS deployment.
+
+For first-time enrollment, add a secret named `CMS_OWNER_SETUP_KEY` to the
+`orsenlabs` Worker. Use a random value of at least 32 characters. Open `/admin`
+and enter the setup key, your owner email, and a password of at least 16
+characters. Once enrollment succeeds, sign in with your email and password.
+You can remove the setup secret after enrollment.
+
+The Visual editor uses the actual website templates. Select an element in the
+preview or Layers to edit its text, media, links, styling, and position. Use the
+Content tab to add pages, blog posts, and portfolio entries. Save a draft
+privately, then use Publish when it is ready. The History tab restores a
+previously published version into the draft.
 
 ## Source limitations
 

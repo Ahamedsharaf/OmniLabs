@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs",
+    "build": "npm run check && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs && vite build --mode worker --ssr src/worker/index.ts --outDir .cloudflare/bundle",
     "preview": "vite preview --host 0.0.0.0",
-    "check": "tsc -b",
+    "check": "node scripts/worker-types.mjs && tsc -b",
     "test": "node --test tests/*.test.mjs",
-    "deploy": "npm run build && cf deploy ./dist"
+    "deploy": "npm run build && node scripts/cloudflare-output.mjs && cf deploy --prebuilt"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -20,10 +20,14 @@
     "@babel/parser": "^7.28.5",
     "@babel/traverse": "^7.28.5",
     "@babel/types": "^7.28.5",
+    "@cloudflare/build-output-utils": "1.0.0-rc.3",
+    "@cloudflare/config": "1.0.0-rc.3",
+    "@cloudflare/runtime-types": "0.1.32",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
     "cf": "^1.0.0-rc.4",
+    "miniflare": "5.20261119.0-beta",
     "typescript": "~5.9.3",
     "vite": "^7.2.0"
   }

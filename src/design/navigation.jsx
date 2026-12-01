@@ -3,6 +3,7 @@ import { RouteAction } from "../components/RouteAction";
 import { HeaderNavigation } from "../components/HeaderNavigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { CmsShared } from "../cms/context";
 function SiteNavigation({
   light = false,
   darkScroll = false
@@ -32,6 +33,7 @@ function SiteNavigation({
 
 <RouteAction to="menu" aria-label="Open menu" aria-haspopup="dialog" className="header-menu-toggle size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--omni-light-copy)] text-[var(--nura-white)] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="size-[19px]"><path d="M4 7h16M4 12h16M4 17h16" /></svg></RouteAction>
 </div>;
-  return portalReady ? createPortal(header, document.body) : header;
+  const sharedHeader = <CmsShared name="masthead">{header}</CmsShared>;
+  return portalReady ? createPortal(sharedHeader, document.body) : sharedHeader;
 }
 export { SiteNavigation };

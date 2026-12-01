@@ -9,6 +9,10 @@ import { siteConfig } from './site/config';
 import { usePageMotion } from './components/usePageMotion';
 import assets from './site/assets.json';
 import { getPreparedView, loadPageView, type PageView } from './site/page-views';
+import { CmsShared, SiteContent } from './cms/context';
+import { CmsEntryView, CmsResponsiveStyles, PageAdditions, cmsRoute } from './cms/content';
+import { emptySite, type SiteDocument } from './cms/model';
+import { PreviewBridge } from './cms/preview';
 
 function fragmentTarget(path: string) {
   const hashIndex = path.indexOf('#');
@@ -28,7 +32,10 @@ function prefetchPage(url: string) {
   if (route && !connection?.saveData) void loadPageView(route.id).catch(() => {});
 }
 
-export function App({ initialPath, initialView }: { initialPath: string; initialView: PageView | null }) {
+export function App({ initialPath, initialView, initialSite = emptySite, preview = false }: {
+  initialPath: string; initialView: PageView | null; initialSite?: SiteDocument; preview?: boolean;
+}) {
+  const [content, setContent] = useState(initialSite);
   const [{ location, View, navigation, restoreY }, setPage] = useState({
     location: initialPath, View: initialView, navigation: 0, restoreY: undefined as number | undefined,
   });
@@ -40,13 +47,13 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
   const lastNavigation = useRef(-1);
   const requestNumber=useRef(0);
   const pathname=location.split('#')[0];
-  const route=routeForPath(pathname);
+  const route=cmsRoute(pathname, content);
   usePageMotion(route?.id||'404');
   function close(){setOverlay(null);}
 
   const navigate = useCallback((url: string, push = true) => {
     const request = ++requestNumber.current;
-    const next = routeForPath(url.split('#')[0]);
+    const next = cmsRoute(url.split('#')[0], content);
     scrollPositions.current.set(currentLocation.current, window.scrollY);
 
     const commit = (view: PageView | null) => {
@@ -65,6 +72,10 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
       commit(null);
       return;
     }
+    if (next.entry) {
+      commit(CmsEntryView);
+      return;
+    }
     const prepared = getPreparedView(next.id);
     if (prepared) {
       commit(prepared);
@@ -75,7 +86,7 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
     void loadPageView(next.id).then(commit).catch(() => {
       if (request === requestNumber.current) window.location.assign(url);
     });
-  }, []);
+  }, [content]);
 
   useEffect(()=>{
     const pop=()=>navigate(window.location.pathname+window.location.hash,false);
@@ -94,6 +105,8 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
     values.forEach(([selector,value])=>document.querySelector(selector)?.setAttribute('content',value));
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',new URL(route.path,siteConfig.siteUrl).href);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',new URL(route.path,siteConfig.siteUrl).href);
+    const cover = content.pages[route.path]?.socialImage?.src || route.entry?.cover?.src || '/images/business-workspace-1672.webp';
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content',new URL(cover,siteConfig.siteUrl).href);
     if (lastNavigation.current === navigation) return;
     lastNavigation.current = navigation;
     if (restoreY !== undefined) {
@@ -110,7 +123,7 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
     } else if(navigation > 0) {
       window.scrollTo({top:0,behavior:'instant'});document.querySelector<HTMLElement>('main h1')?.focus({preventScroll:true});
     }
-  },[location,route,navigation,restoreY]);
+  },[content,location,route,navigation,restoreY]);
   useEffect(()=>{
     const element=dialog.current;
     if (overlay && element) {
@@ -121,15 +134,18 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
     document.body.classList.toggle('has-dialog',Boolean(overlay));
     return()=>document.body.classList.remove('has-dialog');
   },[overlay]);
-  return <RuntimeContext.Provider value={{pathname,navigate,prefetch:prefetchPage,open:(next,element)=>{
+  return <SiteContent.Provider value={{ site: content, path: pathname.replace(/\/+$/, '') || '/' }}>
+  <RuntimeContext.Provider value={{pathname,navigate,prefetch:prefetchPage,open:(next,element)=>{
     if (!dialog.current?.open) trigger.current=element;
     setOverlay(next);
   },close}}>
+    <CmsResponsiveStyles />
+    {preview && <PreviewBridge onDraft={setContent} />}
     <a className="skip-link" href="#main-content">Skip to content</a>
     <main id="main-content" tabIndex={-1} className="site-main" key={route?.id||'404'}>
-      {route&&View?<View pageKey={route.id}/>:<div className="not-found"><img src="/images/orsen-logo-black-640-v1.webp" width="640" height="111" alt="Orsen Labs"/><h1 tabIndex={-1}>Page not found.</h1><p>Let’s get you back to what’s next.</p><RouteAction to="home" className="pill pill-dark">Back to home</RouteAction></div>}
+      {route&&(route.entry||View)?<>{route.entry?<CmsEntryView />:View&&<View pageKey={route.id}/>}<PageAdditions /></>:<div className="not-found"><img src="/images/orsen-logo-black-640-v1.webp" width="640" height="111" alt="Orsen Labs"/><h1 tabIndex={-1}>Page not found.</h1><p>Let’s get you back to what’s next.</p><RouteAction to="home" className="pill pill-dark">Back to home</RouteAction></div>}
     </main>
-    <SiteFooter screen={route?.id||'home'}/>
+    <CmsShared name="footer"><SiteFooter screen={route?.id||'home'}/></CmsShared>
     <dialog ref={dialog} className="site-dialog" data-kind={overlay?.kind} aria-label={overlay?.kind==='media'?`${overlay.item.title} preview`:overlay?.kind==='contact'?'Contact Orsen Labs':'Navigation menu'} onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
       {overlay?.kind==='menu'?<MobileMenu/>:overlay?.kind==='contact'?<ContactForm screen={route?.id}/>:overlay?.kind==='media'?<div className="media-dialog">
         <div className="media-dialog-head"><h2>{overlay.item.title}</h2><button type="button" className="circle-button" data-dialog-close aria-label="Close preview" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
@@ -137,5 +153,6 @@ export function App({ initialPath, initialView }: { initialPath: string; initial
         <p>This is a concept poster. A video has not been supplied for this preview.</p>
       </div>:null}
     </dialog>
-  </RuntimeContext.Provider>;
+  </RuntimeContext.Provider>
+  </SiteContent.Provider>;
 }

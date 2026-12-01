@@ -30,7 +30,7 @@ function pagePreloads(id) {
 
 const heroPreloads = homeHero.sources.map(({ image, media, sizes }) => {
   const srcset = assets[image].map(({ src, width }) => `${src} ${width}w`).join(', ');
-  return `<link rel="preload" as="image" fetchpriority="high" media="${escape(media)}" imagesrcset="${srcset}" imagesizes="${sizes}" />`;
+  return `<link rel="preload" as="image" data-home-hero fetchpriority="high" media="${escape(media)}" imagesrcset="${srcset}" imagesizes="${sizes}" />`;
 }).join('');
 
 for(const route of [...routes,{path:'/404',title:'Page Not Found — Omni Labs',description:'The requested page could not be found.'}]) {
@@ -51,6 +51,7 @@ for(const route of [...routes,{path:'/404',title:'Page Not Found — Omni Labs',
   else {await fs.mkdir(directory,{recursive:true});await fs.writeFile(`${directory}/index.html`,html);}
 }
 await fs.writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${origin}${r.path}</loc></url>`).join('')}</urlset>\n`);
-await fs.writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+await fs.writeFile('dist/_cms-shell.htm',template);
+await fs.writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin/\nSitemap: ${origin}/sitemap.xml\n`);
 await fs.unlink('dist/.vite/manifest.json');
 console.log(`Pre-rendered ${routes.length} pages and the 404 page.`);

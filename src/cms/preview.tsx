@@ -1,0 +1,162 @@
+import { useEffect } from 'react';
+import type { SiteDocument } from './model';
+import type { EditorEvent, PreviewEvent, VisualNode } from './preview-types';
+
+function nodeById(id: string) {
+  return document.querySelector<Element>(`[data-cms-id="${CSS.escape(id)}"]`);
+}
+
+function directText(element: Element) {
+  if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) return element.placeholder;
+  return Array.from(element.childNodes).filter(node => node.nodeType === Node.TEXT_NODE)
+    .map(node => node.textContent || '').join('').trim();
+}
+
+function describe(element: Element): VisualNode {
+  const parent = element.parentElement?.closest('[data-cms-id]');
+  let depth = 0;
+  for (let item = parent; item; item = item.parentElement?.closest('[data-cms-id]') ?? null) depth++;
+  const tag = element.tagName.toLowerCase();
+  const text = directText(element);
+  const label = element.getAttribute('data-node-label') || (tag === 'img'
+    ? element.parentElement?.closest('[data-node-label]')?.getAttribute('data-node-label') : '');
+  const box = element.getBoundingClientRect();
+  return {
+    id: element.getAttribute('data-cms-id')!,
+    unit: element.getAttribute('data-cms-unit')!,
+    parent: parent?.getAttribute('data-cms-id') ?? null, tag, depth,
+    label: label || text.slice(0, 65) || element.getAttribute('aria-label') || element.id || tag,
+    text, shared: element.getAttribute('data-cms-shared') === 'true',
+    alt: element.getAttribute('alt') ?? element.getAttribute('aria-label') ?? '',
+    href: element.getAttribute('href') ?? '',
+    source: element.getAttribute(tag === 'video' ? 'poster' : 'src') ?? '',
+    visible: Boolean(box.width || box.height) && getComputedStyle(element).visibility !== 'hidden',
+  };
+}
+
+export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => void }) {
+  useEffect(() => {
+    if (window.parent === window) return;
+    const send = (payload: PreviewEvent) => window.parent.postMessage(payload, window.location.origin);
+    const outline = document.createElement('div');
+    outline.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #26bdb2;box-shadow:0 0 0 1px #fff9;display:none;box-sizing:border-box';
+    outline.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(outline);
+    let selected: string | null = null;
+    let mode: 'select' | 'move' | 'browse' = 'select';
+    let frame = 0;
+    let queue = 0;
+    let pointer: { id: string; startX: number; startY: number; x: number; y: number; pointerId: number } | null = null;
+    function paint() {
+      const box = selected && mode !== 'browse' ? nodeById(selected)?.getBoundingClientRect() : undefined;
+      outline.style.display = box && (box.width || box.height) ? 'block' : 'none';
+      if (box) {
+        outline.style.left = `${box.left + (pointer?.x ?? 0)}px`;
+        outline.style.top = `${box.top + (pointer?.y ?? 0)}px`;
+        outline.style.width = `${box.width}px`;
+        outline.style.height = `${box.height}px`;
+      }
+    }
+    function tree() {
+      window.clearTimeout(queue);
+      queue = window.setTimeout(() => {
+        const nodes = Array.from(document.querySelectorAll('[data-cms-id]:not(source)')).map(describe);
+        send({ type: 'orsen:tree', nodes });
+        paint();
+      }, 80);
+    }
+    function receive(event: MessageEvent<EditorEvent>) {
+      if (event.source !== window.parent || event.origin !== location.origin || !event.data) return;
+      if (event.data.type === 'orsen:draft') {
+        onDraft(event.data.site);
+        tree();
+      } else if (event.data.type === 'orsen:target') {
+        selected = event.data.id;
+        if (selected && event.data.scroll) nodeById(selected)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        paint();
+      } else if (event.data.type === 'orsen:mode') {
+        mode = event.data.mode;
+        paint();
+      }
+    }
+    function targetElement(event: Event) {
+      return event.target instanceof Element ? event.target.closest('[data-cms-id]') : null;
+    }
+    function onClick(event: MouseEvent) {
+      const target = targetElement(event);
+      if (mode === 'browse') {
+        const link = target?.closest('a');
+        if (link && !link.getAttribute('href')?.startsWith('#')) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        return;
+      }
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const id = target.getAttribute('data-cms-id')!;
+      selected = id;
+      paint();
+      send({ type: 'orsen:select', id });
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (mode !== 'move' || event.button !== 0) return;
+      const target = targetElement(event);
+      if (!target) return;
+      event.preventDefault();
+      const id = target.getAttribute('data-cms-id')!;
+      selected = id;
+      pointer = { id, startX: event.clientX, startY: event.clientY, x: 0, y: 0, pointerId: event.pointerId };
+      target.setPointerCapture?.(event.pointerId);
+      paint();
+      send({ type: 'orsen:select', id });
+    }
+    function onPointerMove(event: PointerEvent) {
+      if (!pointer || pointer.pointerId !== event.pointerId) return;
+      pointer.x = Math.round(event.clientX - pointer.startX);
+      pointer.y = Math.round(event.clientY - pointer.startY);
+      paint();
+    }
+    function onPointerUp(event: PointerEvent) {
+      if (!pointer || pointer.pointerId !== event.pointerId) return;
+      const { id, x, y } = pointer;
+      pointer = null;
+      if (event.type !== 'pointercancel' && (x || y)) send({ type: 'orsen:move', id, x, y });
+      paint();
+    }
+    function onScroll() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(paint);
+    }
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.target !== outline)) tree();
+    });
+    observer.observe(document.body, { attributes: true, childList: true, characterData: true, subtree: true });
+    window.addEventListener('message', receive);
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', onScroll);
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('pointermove', onPointerMove, true);
+    document.addEventListener('pointerup', onPointerUp, true);
+    document.addEventListener('pointercancel', onPointerUp, true);
+    send({ type: 'orsen:ready' });
+    tree();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(queue);
+      cancelAnimationFrame(frame);
+      outline.remove();
+      window.removeEventListener('message', receive);
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onScroll);
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('pointermove', onPointerMove, true);
+      document.removeEventListener('pointerup', onPointerUp, true);
+      document.removeEventListener('pointercancel', onPointerUp, true);
+    };
+  }, [onDraft]);
+  return null;
+}

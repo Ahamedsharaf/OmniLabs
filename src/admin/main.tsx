@@ -1,0 +1,362 @@
+import { StrictMode, useEffect, useRef, useState, type FormEvent } from 'react';
+import { createRoot } from 'react-dom/client';
+import { routes } from '../site/routes.mjs';
+import { collections, emptyPage, entryKinds, entryPath, type CmsState, type Entry, type EntryKind, type PageEdit,
+  type Revision, type SiteDocument } from '../cms/model';
+import { api, ApiError, errorMessage } from './api';
+import { BlockEditor } from './blocks';
+import { Dialog, ImageControl, MediaLibrary, type PickImage } from './media';
+import { VisualEditor, type PageOption } from './visual';
+import './studio.css';
+
+type Session = { authenticated: boolean; configured: boolean; setupReady: boolean };
+type Navigation = 'editor' | 'content' | 'media' | 'history';
+type Notice = { text: string; error?: boolean };
+
+function Logo() {
+  return <img className="admin-logo" src="/images/orsen-logo-black-640-v1.webp" width="640" height="111" alt="Orsen Labs" />;
+}
+
+function date(value: string | null) {
+  return value ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : 'Never';
+}
+
+function AuthForm({ session, reload, onSignIn }: { session: Session; reload: () => void; onSignIn: () => void }) {
+  const [problem, setProblem] = useState('');
+  const [busy, setBusy] = useState(false);
+  const setup = !session.configured;
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setProblem('');
+    setBusy(true);
+    const form = new FormData(event.currentTarget);
+    try {
+      await api(setup ? 'setup' : 'login', {
+        method: 'POST',
+        body: JSON.stringify({ email: form.get('email'), password: form.get('password'), key: form.get('key') }),
+      });
+      onSignIn();
+    } catch (error) { setProblem(errorMessage(error)); }
+    finally { setBusy(false); }
+  }
+  return <div className="login-page">
+    <header className="login-header"><Logo /><a href="/">Visit website ↗</a></header>
+    <main className="login-shell">
+      <div className="login-copy"><p className="login-eyebrow">Orsen Labs workspace</p>
+        <h1>Website<br />Studio<span>.</span></h1><p>Edit the website, manage projects and articles, and publish changes from one place.</p>
+      </div>
+      <div className="login-card">
+        <h2>{setup ? 'Set up owner access' : 'Sign in'}</h2>
+        {setup && !session.setupReady ? <>
+          <p>In Cloudflare, add <code>CMS_OWNER_SETUP_KEY</code> as a Worker secret using a random value of at least 32 characters.</p>
+          <p>Once the secret is active, come back here to choose your owner email and password.</p>
+          <button className="primary" type="button" onClick={reload}>Check setup</button>
+        </> : <form onSubmit={event => void submit(event)}>
+          {setup && <label>Setup key<input type="password" name="key" autoComplete="off" minLength={32} required /></label>}
+          <label>Owner email<input type="email" name="email" autoComplete="username" required /></label>
+          <label>Password<input type="password" name="password" autoComplete={setup ? 'new-password' : 'current-password'}
+            minLength={setup ? 16 : undefined} maxLength={256} required /></label>
+          {setup && <small className="subtle">Use at least 16 characters.</small>}
+          {problem && <p className="error" role="alert">{problem}</p>}
+          <button className="primary" disabled={busy} type="submit">{busy ? 'Working…' : setup ? 'Create owner account' : 'Sign in'}</button>
+        </form>}
+      </div>
+    </main>
+  </div>;
+}
+
+function options(site: SiteDocument): PageOption[] {
+  return [
+    ...routes.map(route => ({
+      path: route.path, title: route.path === '/' ? 'Home' : route.title,
+      group: route.path.startsWith('/solutions/') ? 'Solutions'
+        : route.path.startsWith('/industries/') ? 'Industries'
+        : route.path.startsWith('/blog/') || route.path.startsWith('/portfolio/') ? 'Projects and stories' : 'Website',
+    })),
+    ...site.entries.map(entry => ({ path: entryPath(entry), title: entry.title, group: collections[entry.kind].label })),
+  ];
+}
+
+function EntryEditor({ entries, selected, select, update, add, remove, preview, onPick }: {
+  entries: Entry[]; selected: string | null; select: (id: string) => void; update: (entry: Entry) => void;
+  add: () => void; remove: (entry: Entry) => void; preview: (path: string) => void; onPick: PickImage;
+}) {
+  const entry = entries.find(item => item.id === selected);
+  return <div className="content-layout">
+    <aside className="content-nav">
+      <div className="rail-label"><h2>Entries</h2><span>{entries.length}</span></div>
+      <button className="primary create-content" type="button" onClick={add}>+ New entry</button>
+      {entries.map(item => <button className={`content-select${item.id === selected ? ' selected-control' : ''}`}
+        type="button" key={item.id} onClick={() => select(item.id)}>
+        <strong>{item.title || 'Untitled'}</strong><small>{collections[item.kind].label}</small>
+      </button>)}
+    </aside>
+    <div className="content-form">
+      {entry ? <>
+        <div className="section-header"><div><p className="subtle">{collections[entry.kind].label}</p><h1>{entry.title || 'Untitled'}</h1></div>
+          <button type="button" onClick={() => preview(entryPath(entry))}>Open preview ↗</button></div>
+        <div className="entry-card" key={entry.id}>
+          <label>Title<input value={entry.title} maxLength={160} onChange={event => update({ ...entry, title: event.target.value })} /></label>
+          <label>URL slug<input value={entry.slug} maxLength={95} pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+            onChange={event => update({ ...entry, slug: event.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-') })} /></label>
+          <small className="subtle">{entryPath(entry)}</small>
+          <label>Summary<textarea value={entry.summary} maxLength={450} rows={3} onChange={event => update({ ...entry, summary: event.target.value })} /></label>
+          <ImageControl label="Cover image" value={entry.cover} onPick={onPick} onChange={cover => update({ ...entry, cover })} />
+          <label>Cover image alt text<input value={entry.alt ?? ''} maxLength={350} onChange={event => update({ ...entry, alt: event.target.value })} /></label>
+        </div>
+        <div className="entry-card">
+          <h2>Sections</h2><BlockEditor blocks={entry.blocks} onPick={onPick} onChange={blocks => update({ ...entry, blocks })} />
+        </div>
+        <button className="danger-link" type="button" onClick={() => remove(entry)}>Remove entry from draft</button>
+      </> : <div className="empty-content">
+        <h1>Content</h1>
+        <p>Add pages, blog posts, portfolio projects and case studies. Edit existing work in the Visual editor.</p>
+        <button className="primary" type="button" onClick={add}>Create an entry</button>
+      </div>}
+    </div>
+  </div>;
+}
+
+function History({ onRestore, busy, publishedAt }: { onRestore: (revision: Revision) => void; busy: boolean; publishedAt: string | null }) {
+  const [revisions, setRevisions] = useState<Revision[]>([]);
+  const [status, setStatus] = useState('Loading history…');
+  useEffect(() => {
+    let active = true;
+    void api<Revision[]>('revisions').then(items => {
+      if (active) { setRevisions(items); setStatus(''); }
+    }).catch(error => { if (active) setStatus(errorMessage(error)); });
+    return () => { active = false; };
+  }, [publishedAt]);
+  return <section className="wide-panel">
+    <div className="section-header"><div><h1>Publish history</h1>
+      <p className="subtle">Restore a published version to the draft, then review and publish it.</p></div></div>
+    {status && <p role="status">{status}</p>}
+    {!status && !revisions.length && <p className="subtle">Published versions will appear here.</p>}
+    {revisions.map(item => <div className="history-row" key={item.id}>
+      <div><strong>{item.label}</strong><span>{date(item.createdAt)}</span></div>
+      <button type="button" disabled={busy} onClick={() => onRestore(item)}>Restore to draft</button>
+    </div>)}
+  </section>;
+}
+
+function Studio({ exit }: { exit: () => void }) {
+  const [state, setState] = useState<CmsState | null>(null);
+  const [content, setContent] = useState<SiteDocument | null>(null);
+  const current = useRef<SiteDocument | null>(null);
+  const [nav, setNav] = useState<Navigation>('editor');
+  const [path, setPath] = useState('/');
+  const [selected, setSelected] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [picker, setPicker] = useState<Parameters<PickImage>[0] | null>(null);
+  const [create, setCreate] = useState(false);
+  const [remove, setRemove] = useState<Entry | null>(null);
+  const [restore, setRestore] = useState<Revision | null>(null);
+  const [kind, setKind] = useState<EntryKind>('blog');
+  const previous = useRef<SiteDocument[]>([]);
+  const future = useRef<SiteDocument[]>([]);
+  const dirty = content !== state?.draft;
+
+  function load() {
+    setNotice(null);
+    void api<CmsState>('draft').then(value => {
+      setState(value);
+      current.current = value.draft;
+      setContent(value.draft);
+    }).catch(error => {
+      if (error instanceof ApiError && error.status === 401) exit();
+      else setNotice({ text: errorMessage(error), error: true });
+    });
+  }
+  useEffect(load, []);
+  useEffect(() => {
+    function guard(event: BeforeUnloadEvent) {
+      if (state && dirty) { event.preventDefault(); event.returnValue = ''; }
+    }
+    window.addEventListener('beforeunload', guard);
+    return () => window.removeEventListener('beforeunload', guard);
+  }, [dirty, state]);
+
+  function setDocument(site: SiteDocument) {
+    current.current = site;
+    setContent(site);
+  }
+  function changeSite(update: (site: SiteDocument) => SiteDocument) {
+    if (!current.current) return;
+    const before = current.current;
+    previous.current = [...previous.current.slice(-49), before];
+    future.current = [];
+    setDocument(update(before));
+  }
+  function step(undo: boolean) {
+    const from = undo ? previous.current : future.current;
+    const to = undo ? future.current : previous.current;
+    const snapshot = from.pop();
+    if (snapshot && current.current) {
+      to.push(current.current);
+      setDocument(snapshot);
+    }
+  }
+  function changePage(pagePath: string, change: (page: PageEdit) => PageEdit) {
+    changeSite(site => ({ ...site, pages: { ...site.pages, [pagePath]: change(site.pages[pagePath] ?? emptyPage) } }));
+  }
+  const pickImage: PickImage = apply => setPicker(() => apply);
+  function accept(result: CmsState, expected: SiteDocument | null) {
+    setState(result);
+    if (current.current === expected) setDocument(result.draft);
+  }
+  async function save(alsoPublish: boolean) {
+    if (!state || !current.current || busy) return;
+    setBusy(true);
+    setNotice(null);
+    const snapshot = current.current;
+    try {
+      const saved = dirty ? await api<CmsState>('draft', {
+        method: 'PUT', body: JSON.stringify({ site: snapshot, revision: state.revision }),
+      }) : state;
+      accept(saved, snapshot);
+      if (alsoPublish) {
+        const published = await api<CmsState>('publish', { method: 'POST', body: JSON.stringify({ revision: saved.revision }) });
+        accept(published, saved.draft);
+        setNotice({ text: 'Website published.' });
+      } else setNotice({ text: 'Draft saved.' });
+    } catch (error) {
+      setNotice({ text: errorMessage(error), error: true });
+    } finally { setBusy(false); }
+  }
+  async function applyRestore(item: Revision) {
+    if (!state) return;
+    const snapshot = current.current;
+    setBusy(true);
+    setRestore(null);
+    try {
+      const result = await api<CmsState>('restore', { method: 'POST', body: JSON.stringify({ id: item.id, revision: state.revision }) });
+      if (snapshot) previous.current.push(snapshot);
+      accept(result, snapshot);
+      setNotice({ text: 'Version restored to the draft.' });
+    } catch (error) { setNotice({ text: errorMessage(error), error: true }); }
+    finally { setBusy(false); }
+  }
+  async function logout() {
+    if (dirty && !window.confirm('You have unsaved changes. Sign out and discard them?')) return;
+    try {
+      await api('logout', { method: 'POST' });
+      exit();
+    } catch (error) { setNotice({ text: errorMessage(error), error: true }); }
+  }
+  function addEntry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const title = String(form.get('title') ?? '').trim();
+    if (!title || !current.current) return;
+    const base = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 75).replace(/-$/, '') || 'new-entry';
+    const paths = new Set(options(current.current).map(item => item.path));
+    const entry: Entry = { id: crypto.randomUUID(), kind, title, slug: base, summary: '', blocks: [] };
+    let suffix = 2;
+    while (paths.has(entryPath(entry)) || ['admin', 'api', 'media', 'assets', 'images', 'fonts', 'videos', 'downloads', '404'].includes(entry.slug)) {
+      entry.slug = `${base}-${suffix++}`;
+    }
+    changeSite(site => ({ ...site, entries: [...site.entries, entry] }));
+    setSelected(entry.id);
+    setCreate(false);
+    setNav('content');
+  }
+  function updateEntry(entry: Entry) {
+    changeSite(site => {
+      const original = site.entries.find(item => item.id === entry.id);
+      const oldPath = original && entryPath(original);
+      const nextPath = entryPath(entry);
+      const pages = { ...site.pages };
+      if (oldPath && oldPath !== nextPath && pages[oldPath]) {
+        pages[nextPath] = pages[oldPath];
+        delete pages[oldPath];
+      }
+      return { ...site, entries: site.entries.map(item => item.id === entry.id ? entry : item), pages };
+    });
+  }
+  function deleteEntry(item: Entry) {
+    changeSite(site => {
+      const pages = { ...site.pages };
+      delete pages[entryPath(item)];
+      return { ...site, pages, entries: site.entries.filter(entry => entry.id !== item.id) };
+    });
+    setSelected(null);
+    setRemove(null);
+  }
+
+  const pages = content ? options(content) : [];
+  const activePath = pages.some(page => page.path === path) ? path : '/';
+  return <div className="studio">
+    <header className="studio-header">
+      <div className="studio-brand"><Logo /><span>Website Studio</span></div>
+      <nav className="tabs studio-tabs" aria-label="Studio tools">
+        {([['editor', 'Visual editor'], ['content', 'Content'], ['media', 'Media'], ['history', 'History']] as const).map(([value, label]) =>
+          <button type="button" key={value} aria-pressed={nav === value} onClick={() => setNav(value)}>{label}</button>)}
+      </nav>
+      <div className="studio-right">
+        <a href="/" target="_blank" rel="noreferrer">Live site ↗</a>
+        <button type="button" className="quiet" onClick={() => void logout()}>Sign out</button>
+      </div>
+    </header>
+    <div className="studio-actions">
+      <div className="save-status" aria-live="polite"><span data-dirty={dirty || state?.hasDraftChanges} />
+        {state ? dirty ? 'Unsaved changes' : state.hasDraftChanges ? 'Draft saved' : state.publishedAt ? 'Published' : 'Ready to edit' : 'Loading website…'}</div>
+      <div className="action-buttons">
+        <button type="button" aria-label="Undo change" onClick={() => step(true)} disabled={busy || !previous.current.length}>↶</button>
+        <button type="button" aria-label="Redo change" onClick={() => step(false)} disabled={busy || !future.current.length}>↷</button>
+        <button type="button" disabled={busy || !state || !dirty} onClick={() => void save(false)}>Save draft</button>
+        <button type="button" className="primary" disabled={busy || !state || !(dirty || state.hasDraftChanges || !state.publishedAt)}
+          onClick={() => void save(true)}>{busy ? 'Working…' : 'Publish'}</button>
+      </div>
+    </div>
+    {notice && <div className={`notice${notice.error ? ' notice-error' : ''}`} role={notice.error ? 'alert' : 'status'}>
+      <span>{notice.text}</span><button type="button" className="quiet" aria-label="Dismiss notice" onClick={() => setNotice(null)}>×</button></div>}
+    {content && state ? <>
+      {nav === 'editor' && <VisualEditor key={activePath} site={content} path={activePath} pages={pages} selectPage={setPath} changePage={changePage} onPick={pickImage} />}
+      {nav === 'content' && <EntryEditor entries={content.entries} selected={selected} select={setSelected} update={updateEntry}
+        add={() => setCreate(true)} remove={setRemove} preview={path => { setPath(path); setNav('editor'); }} onPick={pickImage} />}
+      {nav === 'media' && <section className="wide-panel"><div className="section-header"><div><h1>Media library</h1>
+        <p className="subtle">Upload an image or select one to copy its link.</p></div></div><MediaLibrary /></section>}
+      {nav === 'history' && <History onRestore={setRestore} busy={busy} publishedAt={state.publishedAt} />}
+    </> : notice && <div className="wide-panel"><button type="button" onClick={load}>Reload editor</button></div>}
+    {picker && <Dialog title="Choose an image" onClose={() => setPicker(null)}><MediaLibrary onPick={image => {
+      picker(image);
+      setPicker(null);
+    }} /></Dialog>}
+    {create && <Dialog title="Create an entry" onClose={() => setCreate(false)}>
+      <form className="dialog-form" onSubmit={addEntry}>
+        <label>Type<select value={kind} onChange={event => setKind(event.target.value as EntryKind)}>
+          {entryKinds.map(item => <option value={item} key={item}>{collections[item].label}</option>)}
+        </select></label>
+        <label>Title<input name="title" required maxLength={160} autoFocus /></label>
+        <button type="submit" className="primary">Create draft entry</button>
+      </form>
+    </Dialog>}
+    {remove && <Dialog title="Remove draft entry" onClose={() => setRemove(null)}>
+      <p>Remove “{remove.title}” from the draft? Published visitors will see the change after the next publish.</p>
+      <button type="button" className="danger-link" onClick={() => deleteEntry(remove)}>Remove entry</button>
+    </Dialog>}
+    {restore && <Dialog title="Restore a revision" onClose={() => setRestore(null)}>
+      <p>Load the version from {date(restore.createdAt)} into the current draft?</p>
+      <button type="button" className="primary" onClick={() => void applyRestore(restore)}>Restore to draft</button>
+    </Dialog>}
+  </div>;
+}
+
+function Admin() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [failure, setFailure] = useState('');
+  function refresh() {
+    setFailure('');
+    void api<Session>('session').then(setSession).catch(error => setFailure(errorMessage(error)));
+  }
+  useEffect(refresh, []);
+  if (!session) return <div className="startup"><Logo />
+    <p role={failure ? 'alert' : 'status'}>{failure || 'Opening Website Studio…'}</p>
+    {failure && <button type="button" onClick={refresh}>Try again</button>}</div>;
+  if (!session.authenticated) return <AuthForm session={session} reload={refresh}
+    onSignIn={() => setSession({ ...session, authenticated: true })} />;
+  return <Studio exit={() => setSession({ ...session, authenticated: false, configured: true })} />;
+}
+
+createRoot(document.getElementById('admin-root')!).render(<StrictMode><Admin /></StrictMode>);
