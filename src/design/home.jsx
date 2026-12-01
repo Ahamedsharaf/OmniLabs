@@ -94,22 +94,56 @@ function Homepage() {
       <h2 id="solutions-overview-heading" tabIndex={-1}>Solutions built for growth</h2>
       <div className="solutions-overview-grid">
         <RouteAction to="creative" className="solution-summary-card">
+          <div className="solution-preview solution-preview--creative" aria-hidden="true">
+            <div className="solution-preview-window">
+              <span className="solution-preview-kicker">Campaign studio</span>
+              <strong>Brand launch</strong>
+              <div className="solution-preview-storyboard">
+                <span>Concept</span><span>Storyboard</span><span>Final edit</span>
+              </div>
+              <div className="solution-preview-row"><span>Creative review</span><span className="solution-preview-status">Ready</span></div>
+            </div>
+          </div>
           <h3>AI Creative &amp; Marketing</h3>
-          <p>Build campaigns and content that connect with your audience.</p>
-          <span className="solution-summary-detail">Campaigns · Brand films · Content</span>
-          <span className="solution-summary-link">Explore creative marketing</span>
+          <p>Develop campaigns, ads, and brand films from concept to launch.</p>
         </RouteAction>
         <RouteAction to="agents" className="solution-summary-card">
+          <div className="solution-preview solution-preview--agents" aria-hidden="true">
+            <div className="solution-preview-window">
+              <span className="solution-preview-kicker">Support inbox</span>
+              <div className="solution-preview-message"><span>Customer</span>Where’s my order?</div>
+              <div className="solution-preview-message solution-preview-message--agent"><span>AI agent</span>It’s on the way. I’ll send you the tracking link.</div>
+            </div>
+          </div>
           <h3>AI Agents &amp; Automation</h3>
-          <p>Give your team more time with intelligent support and connected workflows.</p>
-          <span className="solution-summary-detail">Customer support · Workflows · Integrations</span>
-          <span className="solution-summary-link">Explore automation</span>
+          <p>Handle routine requests and route complex cases to your team.</p>
         </RouteAction>
         <RouteAction to="software" className="solution-summary-card">
+          <div className="solution-preview solution-preview--software" aria-hidden="true">
+            <div className="solution-preview-window">
+              <span className="solution-preview-kicker">Operations workspace</span>
+              <strong>Orders</strong>
+              <div className="solution-preview-row"><span>Order #1042</span><span className="solution-preview-status">Shipped</span></div>
+              <div className="solution-preview-row"><span>Order #1043</span><span className="solution-preview-status solution-preview-status--neutral">Packing</span></div>
+              <div className="solution-preview-row"><span>Order #1044</span><span className="solution-preview-status solution-preview-status--neutral">New</span></div>
+            </div>
+          </div>
           <h3>Applications &amp; Business Software</h3>
-          <p>Bring your ideas to life with software built around your business.</p>
-          <span className="solution-summary-detail">Websites · Apps · Business systems</span>
-          <span className="solution-summary-link">Explore software</span>
+          <p>Build websites, apps, and internal tools around how your business works.</p>
+        </RouteAction>
+        <RouteAction to="agents" className="solution-summary-card">
+          <div className="solution-preview solution-preview--integrations" aria-hidden="true">
+            <div className="solution-preview-window">
+              <span className="solution-preview-kicker">Connected workflow</span>
+              <div className="solution-preview-flow">
+                <span>Web form</span>
+                <span>CRM record</span>
+                <span>Team inbox</span>
+              </div>
+            </div>
+          </div>
+          <h3>Connected Workflows</h3>
+          <p>Link forms, inboxes, and your CRM so information moves with the work.</p>
         </RouteAction>
       </div>
     </div>
