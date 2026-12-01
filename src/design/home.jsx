@@ -89,132 +89,36 @@ function Homepage() {
       </div>
     </div>
   </div>
-  <div data-node-label="Solutions Overview" className="block pt-[53px] pb-[70px] [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] max-[1000px]:px-9 max-[639px]:px-[22px]">
-    <div data-node-label="Solutions Section Content" className="flex w-full max-w-[1320px] flex-col mx-auto my-0 gap-[31px]" data-artboard-style="ref-31">
-      <div data-node-label="Solutions Section Heading" className="flex flex-col items-start gap-[11px]" data-artboard-style="ref-32">
-        <h2 data-node-label="Solutions Display Type" className="max-w-[790px] [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-6xl font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.04] tracking-[-3.3px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[900px]:text-[48px] max-[639px]:text-[39px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-33">Solutions built for growth</h2>
-      </div>
-      <div data-node-label="Solution Capability Grid" className="grid grid-cols-[minmax(0px,_1fr)_minmax(0px,_1fr)_minmax(0px,_1fr)_minmax(0px,_1fr)] gap-[13px] max-[1110px]:grid-cols-2 max-[639px]:grid-cols-1">
-        <RouteAction data-node-label="AI Creative Photo Panel" className="flex relative min-w-0 min-h-[453px] flex-col justify-end [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[19px] p-[22px] overflow-clip max-[639px]:min-h-[392px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="creative" aria-label={"AI Creative & Marketing"} data-artboard-style="ref-34">
-          <Artwork data-node-label="AI Creative Campaign Portrait" className="absolute inset-0 size-full block max-w-full bg-cover bg-no-repeat [background-position:50%_48%]" image="creative-portrait" positionId="art-5" sizes="(max-width: 639px) calc(100vw - 44px), (max-width: 1100px) 45vw, 380px"></Artwork>
-          <div data-node-label="Creative Photograph Contrast" className="inset-0 block absolute [background-image:linear-gradient(180deg,_var(--omni-clear-shade)_0%,_var(--omni-clear-shade)_51%,_var(--omni-cinema-soft)_72%,_var(--omni-cinema-scrim)_100%)]"></div>
-          <div data-node-label="Creative Capability Title" className="flex relative flex-col z-[10] gap-[5px]" data-artboard-style="ref-35">
-            <span data-node-label="AI Creative Heading" className="w-fit [color:var(--nura-white)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-4xl font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.04] tracking-[-1.98px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-36">AI Creative &amp; Marketing</span>
-            <span data-node-label="Creative Capability Description" className="w-fit [color:var(--omni-light-copy)] [font-family:var(--omni-interface-font)] text-[15px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.43] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-37">Ads, brand films, and campaign strategy</span>
-          </div>
+  <section className="solutions-overview" aria-labelledby="solutions-overview-heading">
+    <div className="solutions-overview-inner">
+      <h2 id="solutions-overview-heading" tabIndex={-1}>Solutions built for growth</h2>
+      <div className="solutions-overview-grid">
+        <RouteAction to="creative" className="solution-summary-card">
+          <h3>AI Creative &amp; Marketing</h3>
+          <p>Build campaigns and content that connect with your audience.</p>
+          <span className="solution-summary-detail">Campaigns · Brand films · Content</span>
+          <span className="solution-summary-link">Explore creative marketing</span>
         </RouteAction>
-        <RouteAction data-node-label="AI Agents Interface Panel" className="flex min-w-0 min-h-[453px] flex-col [background-color:var(--nura-paper)] [color:var(--nura-ink)] rounded-[19px] p-[22px] gap-[21px] overflow-clip max-[639px]:min-h-[352px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="agents" aria-label={"AI Agents & Automation"} data-artboard-style="ref-38">
-          <div data-node-label="Agent Capability Heading" className="flex flex-col gap-2" data-artboard-style="ref-39">
-            <span data-node-label="AI Agents Heading" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[27px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.12] tracking-[-1.296px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-40">AI Agents &amp; Automation</span>
-            <span data-node-label="Agent Capability Description" className="[color:var(--omni-muted)] [font-family:var(--omni-interface-font)] text-[15px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.43] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-41">Answer questions and route requests.</span>
-          </div>
-          <div data-node-label="Support Chat Interface" className="flex flex-col [background-color:var(--nura-white)] border-t [border-top-color:var(--omni-line)] border-b [border-bottom-color:var(--omni-line)] border-l [border-left-color:var(--omni-line)] border-r [border-right-color:var(--omni-line)] rounded-xl p-2.5 gap-[7px]" data-artboard-style="ref-42">
-            <div data-node-label="Support Chat Header" className="flex items-center pt-0 pb-1 px-0 gap-[7px]" data-artboard-style="ref-43">
-              <div data-node-label="Support Inbox Symbol" className="size-[15px] block aspect-[1] shrink-0 [color:var(--omni-spruce)]" data-wonder-svg-host="true">
-                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path></svg>
-              </div>
-              <span data-node-label="Support Chat Title" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-semibold not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-44">Support inbox</span>
-            </div>
-            <div data-node-label="Customer Message" className="flex flex-col [background-color:var(--nura-paper)] rounded-lg px-[9px] py-2 gap-1" data-artboard-style="ref-45">
-              <span data-node-label="Chat Speaker" className="w-fit [color:var(--omni-muted)] [font-family:var(--omni-interface-font)] text-[11px] font-semibold not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-46">Customer</span>
-              <span data-node-label="Chat Message" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.37] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-47">Can I track my order?</span>
-            </div>
-            <div data-node-label="AI Agent Message" className="flex flex-col [background-color:var(--omni-workflow-surface)] rounded-lg px-[9px] py-2 gap-1" data-artboard-style="ref-48">
-              <span data-node-label="Chat Speaker" className="w-fit [color:var(--omni-spruce)] [font-family:var(--omni-interface-font)] text-[11px] font-semibold not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-49">AI agent</span>
-              <span data-node-label="Chat Message" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.37] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-50">Yes. What’s your order number?</span>
-            </div>
-          </div>
-          <div data-node-label="Agent Handoff Label" className="flex min-h-[27px] items-center pt-[9px] pb-0 mt-auto mb-0 px-0 mx-0 gap-1.5" data-artboard-style="ref-51">
-            <div data-node-label="Human Handoff Symbol" className="size-4 block aspect-[1] shrink-0 [color:var(--omni-spruce)]" data-wonder-svg-host="true">
-              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path><circle cx="8.5" cy="7" r="4" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></circle><polyline points="17 11 19 13 23 9" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></polyline></svg>
-            </div>
-            <span data-node-label="Human Handoff Text" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-52">Human handoff</span>
-          </div>
+        <RouteAction to="agents" className="solution-summary-card">
+          <h3>AI Agents &amp; Automation</h3>
+          <p>Give your team more time with intelligent support and connected workflows.</p>
+          <span className="solution-summary-detail">Customer support · Workflows · Integrations</span>
+          <span className="solution-summary-link">Explore automation</span>
         </RouteAction>
-        <RouteAction data-node-label="Business Software Panel" className="flex min-w-0 min-h-[453px] flex-col [background-color:var(--nura-ink)] [color:var(--nura-white)] rounded-[19px] p-[22px] gap-[19px] overflow-clip max-[639px]:min-h-[365px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="software" aria-label={"Applications & Business Software"} data-artboard-style="ref-53">
-          <div data-node-label="Software Capability Badge" className="size-9 flex justify-center items-center [background-color:var(--nura-white)] [color:var(--nura-ink)] rounded-[9px]">
-            <div data-node-label="Business App Icon" className="size-[18px] block aspect-[1]" data-wonder-svg-host="true">
-              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></rect><line x1="8" y1="21" x2="16" y2="21" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line><line x1="12" y1="17" x2="12" y2="21" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line></svg>
-            </div>
-          </div>
-          <div data-node-label="Business Software Heading Group" className="flex flex-col gap-2" data-artboard-style="ref-54">
-            <span data-node-label="Business Software Heading" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[27px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.12] tracking-[-1.296px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-55">Applications &amp; Business Software</span>
-            <span data-node-label="Business Software Description" className="[color:var(--omni-light-copy)] [font-family:var(--omni-interface-font)] text-[15px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.43] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-56">Websites, mobile apps, and systems tailored to your business.</span>
-          </div>
-          <div data-node-label="Retail Software Preview" className="flex flex-col [background-color:var(--omni-charcoal)] border-t [border-top-color:var(--omni-dark-line)] border-b [border-bottom-color:var(--omni-dark-line)] border-l [border-left-color:var(--omni-dark-line)] border-r [border-right-color:var(--omni-dark-line)] rounded-xl px-2.5 py-2 gap-[5px]" data-artboard-style="ref-57">
-            <span data-node-label="Retail Software Preview Heading" className="[border-top-color:var(--omni-dark-line)] border-b [border-bottom-color:var(--omni-dark-line)] [border-left-color:var(--omni-dark-line)] [border-right-color:var(--omni-dark-line)] [color:var(--omni-olive)] [font-family:var(--omni-interface-font)] text-[13px] font-semibold not-italic [-webkit-font-smoothing:antialiased] leading-normal tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal px-[3px] py-1.5" data-artboard-style="ref-58">Business workspace</span>
-            <div data-node-label="Retail Software Module" className="flex min-h-8 items-center px-[3px] py-1.5 gap-2" data-artboard-style="ref-59">
-              <div data-node-label="Retail Module Icon" className="size-4 flex shrink-0 items-center [color:var(--omni-olive)]">
-                <div data-node-label="Website Icon" className="size-[15px] block aspect-[1]" data-wonder-svg-host="true">
-                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><circle cx="12" cy="12" r="10" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></circle><line x1="2" y1="12" x2="22" y2="12" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path></svg>
-                </div>
-              </div>
-              <span data-node-label="Retail Module Name" className="w-fit [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-60">Websites &amp; portals</span>
-            </div>
-            <div data-node-label="Retail Software Module" className="flex min-h-8 items-center px-[3px] py-1.5 gap-2" data-artboard-style="ref-61">
-              <div data-node-label="Retail Module Icon" className="size-4 flex shrink-0 items-center [color:var(--omni-olive)]">
-                <div data-node-label="Mobile App Icon" className="size-[15px] block aspect-[1]" data-wonder-svg-host="true">
-                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></rect><line x1="12" y1="18" x2="12.01" y2="18" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line></svg>
-                </div>
-              </div>
-              <span data-node-label="Retail Module Name" className="w-fit [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-62">Mobile apps</span>
-            </div>
-            <div data-node-label="Retail Software Module" className="flex min-h-8 items-center px-[3px] py-1.5 gap-2" data-artboard-style="ref-63">
-              <div data-node-label="Retail Module Icon" className="size-4 flex shrink-0 items-center [color:var(--omni-olive)]">
-                <div data-node-label="Point Of Sale Icon" className="size-[15px] block aspect-[1]" data-wonder-svg-host="true">
-                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path><line x1="3" y1="6" x2="21" y2="6" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line><path d="M16 10a4 4 0 0 1-8 0" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path></svg>
-                </div>
-              </div>
-              <span data-node-label="Retail Module Name" className="w-fit [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-64">POS &amp; inventory</span>
-            </div>
-          </div>
+        <RouteAction to="software" className="solution-summary-card">
+          <h3>Applications &amp; Business Software</h3>
+          <p>Bring your ideas to life with software built around your business.</p>
+          <span className="solution-summary-detail">Websites · Apps · Business systems</span>
+          <span className="solution-summary-link">Explore software</span>
         </RouteAction>
-        <div data-node-label="Connected Tools Panel" className="flex min-w-0 min-h-[453px] flex-col [background-color:var(--omni-workflow-surface)] [color:var(--nura-ink)] rounded-[19px] p-[22px] gap-[22px] overflow-clip max-[639px]:min-h-[365px]" data-artboard-style="ref-65">
-          <div data-node-label="Integration Capability Heading" className="flex flex-col gap-2" data-artboard-style="ref-66">
-            <span data-node-label="Integrations Heading" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[27px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.12] tracking-[-1.296px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-67">Connect your tools</span>
-            <span data-node-label="Integration Capability Description" className="[color:var(--omni-workflow-muted)] [font-family:var(--omni-interface-font)] text-[15px] font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.43] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-68">One workflow across the systems you already use.</span>
-          </div>
-          <div data-node-label="Integrated Surfaces" className="grid grid-cols-[minmax(0px,_1fr)_minmax(0px,_1fr)_minmax(0px,_1fr)] [background-color:var(--omni-paper)] border-t [border-top-color:var(--omni-workflow-line)] border-b [border-bottom-color:var(--omni-workflow-line)] border-l [border-left-color:var(--omni-workflow-line)] border-r [border-right-color:var(--omni-workflow-line)] rounded-xl px-[7px] py-[13px] gap-1" data-artboard-style="ref-69">
-            <div data-node-label="Integration Surface" className="flex min-w-0 flex-col items-center gap-1.5" data-artboard-style="ref-70">
-              <div data-node-label="Integration Tile" className="size-12 flex justify-center items-center [background-color:var(--nura-white)] border-t [border-top-color:var(--omni-workflow-line)] border-b [border-bottom-color:var(--omni-workflow-line)] border-l [border-left-color:var(--omni-workflow-line)] border-r [border-right-color:var(--omni-workflow-line)] [color:var(--omni-spruce)] rounded-[11px]">
-                <div data-node-label="Web Form Icon" className="size-[18px] block aspect-[1] shrink-0" data-wonder-svg-host="true">
-                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><circle cx="12" cy="12" r="10" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></circle><line x1="2" y1="12" x2="22" y2="12" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path></svg>
-                </div>
-              </div>
-              <span data-node-label="Integration Surface Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xs font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-center [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-71">Web forms</span>
-            </div>
-            <div data-node-label="Integration Surface" className="flex min-w-0 flex-col items-center gap-1.5" data-artboard-style="ref-72">
-              <div data-node-label="Integration Tile" className="size-12 flex justify-center items-center [background-color:var(--nura-white)] border-t [border-top-color:var(--omni-workflow-line)] border-b [border-bottom-color:var(--omni-workflow-line)] border-l [border-left-color:var(--omni-workflow-line)] border-r [border-right-color:var(--omni-workflow-line)] [color:var(--omni-spruce)] rounded-[11px]">
-                <div data-node-label="Team Inbox Icon" className="size-[18px] block aspect-[1] shrink-0" data-wonder-svg-host="true">
-                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path><polyline points="22,6 12,13 2,6" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></polyline></svg>
-                </div>
-              </div>
-              <span data-node-label="Integration Surface Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xs font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-center [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-73">Inbox</span>
-            </div>
-            <div data-node-label="Integration Surface" className="flex min-w-0 flex-col items-center gap-1.5" data-artboard-style="ref-74">
-              <div data-node-label="Integration Tile" className="size-12 flex justify-center items-center [background-color:var(--nura-white)] border-t [border-top-color:var(--omni-workflow-line)] border-b [border-bottom-color:var(--omni-workflow-line)] border-l [border-left-color:var(--omni-workflow-line)] border-r [border-right-color:var(--omni-workflow-line)] [color:var(--omni-spruce)] rounded-[11px]">
-                <div data-node-label="CRM Database Icon" className="size-[18px] block aspect-[1] shrink-0" data-wonder-svg-host="true">
-                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><ellipse cx="12" cy="5" rx="9" ry="3" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path></svg>
-                </div>
-              </div>
-              <span data-node-label="Integration Surface Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-xs font-medium not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[0px] text-center [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-75">CRM</span>
-            </div>
-          </div>
-          <div data-node-label="Integration Protocol Row" className="flex items-center pt-3 pb-0 mt-auto mb-0 border-t [border-top-color:var(--omni-workflow-line)] [border-bottom-color:var(--omni-workflow-line)] [border-left-color:var(--omni-workflow-line)] [border-right-color:var(--omni-workflow-line)] px-0 mx-0 gap-[7px]" data-artboard-style="ref-76">
-            <div data-node-label="Connection Protocol Icon" className="size-4 block aspect-[1] shrink-0 [color:var(--omni-spruce)]" data-wonder-svg-host="true">
-              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></path><line x1="8" y1="12" x2="16" y2="12" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line></svg>
-            </div>
-            <span data-node-label="Integration Protocol Labels" className="w-fit [color:var(--omni-spruce)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-normal tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-77">API &amp; webhooks</span>
-          </div>
-        </div>
       </div>
     </div>
-  </div>
+  </section>
   <section className="feature-showcase" aria-label="Automation and creative marketing">
     <div className="feature-showcase-stage">
       <div className="feature-showcase-grid">
         <article className="feature-showcase-card feature-showcase-card--automation">
-          <img src="/images/automation-calls-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          <img src="/images/automation-calls-repaired.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
           <div className="feature-showcase-content">
             <h3>Automate the busywork.<br />Make room for more.</h3>
             <p>Let AI take care of routine work so your team can focus on what matters.</p>

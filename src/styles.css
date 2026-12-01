@@ -221,6 +221,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .feature-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1125px; margin: 0 auto; }
 .feature-showcase-card { position: relative; display: flex; min-height: clamp(520px, 50vw, 655px); align-items: flex-end; justify-content: center; overflow: hidden; isolation: isolate; border-radius: 8px; background: #111; color: #fff; }
 .feature-showcase-card > img { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 76%; object-fit: cover; object-position: 72% center; }
+.feature-showcase-card--automation > img { object-position: center top; }
 .feature-showcase-card--creative > img { object-position: 76% center; }
 .feature-showcase-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 15%, rgba(17,17,17,.12) 35%, #111 75%); }
 .feature-showcase-content { display: flex; width: 100%; max-width: 420px; flex-direction: column; align-items: center; padding: 32px 24px clamp(38px, 4vw, 58px); text-align: center; }
@@ -383,10 +384,10 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .premium-footer [data-node-label="Footer Brand Group"] { gap: 18px; }
 .premium-footer [data-node-label="Footer Group Title"] { color: #777; font-size: 14px; }
 .premium-footer [data-node-label="Footer Navigation Text"] { color: #e4e4e4; font-size: 15px; }
-.premium-footer [data-node-label="Footer Signature Crop"] { width: 94%; max-width: 1800px; height: clamp(90px, 17vw, 300px); }
+.premium-footer [data-node-label="Footer Signature Crop"] { width: 94%; max-width: 1800px; height: clamp(46px, 8.2vw, 150px); }
 .premium-footer [data-node-label="Oversized Orsen Logo"] { width: 100%; height: auto; top: 0; opacity: .07; }
 @media (max-width: 900px) { .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } }
-@media (max-width: 640px) { .premium-footer [data-node-label="Footer Navigation Area"] { padding: 64px 22px; } .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } .premium-footer [data-node-label="Footer Signature Crop"] { height: clamp(60px, 18vw, 115px); } }
+@media (max-width: 640px) { .premium-footer [data-node-label="Footer Navigation Area"] { padding: 64px 22px; } .premium-footer [data-node-label="Footer Columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; } .premium-footer [data-node-label="Footer Brand Group"] { grid-column: 1 / -1; } .premium-footer [data-node-label="Footer Signature Crop"] { height: clamp(32px, 8.2vw, 56px); } }
 
 /* Image-led challenge cards */
 [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] {
@@ -418,3 +419,17 @@ main:focus,h1:focus,h2:focus { outline:none; }
   [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] { aspect-ratio: 1.08; }
   [data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Title"] { font-size: clamp(25px, 7vw, 32px); }
 }
+
+/* Three clear service choices */
+.solutions-overview { padding: clamp(48px, 5vw, 72px) clamp(22px, 4.17vw, 60px) clamp(64px, 7vw, 105px); background: var(--omni-paper); color: var(--nura-ink); }
+.solutions-overview-inner { max-width: 1320px; margin: 0 auto; }
+.solutions-overview h2 { margin: 0 0 clamp(26px, 3vw, 42px); font-family: "ABC Favorit", Inter, sans-serif; font-size: clamp(39px, 4.2vw, 60px); font-weight: 300; line-height: 1.06; letter-spacing: -.05em; }
+.solutions-overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.solution-summary-card { display: flex; min-height: 310px; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border: 1px solid #e7e7e5; border-radius: 12px; background: #f8f8f7; color: #151515; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
+.solution-summary-card:hover { background: #f2f2f0; border-color: #cececb; }
+.solution-summary-card:focus-visible { outline: 2px solid #264b3d; outline-offset: 4px; }
+.solution-summary-card h3 { max-width: 320px; margin: 0; font-family: "ABC Favorit", Inter, sans-serif; font-size: clamp(26px, 2.3vw, 33px); font-weight: 400; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+.solution-summary-card p { max-width: 340px; margin: 15px 0 0; color: #666; font-size: 16px; line-height: 1.5; }
+.solution-summary-detail { display: block; margin-top: 22px; color: #666; font-size: 13px; line-height: 1.5; }
+.solution-summary-link { display: block; margin-top: auto; padding-top: 22px; border-top: 1px solid #dededb; color: #171717; font-size: 14px; font-weight: 500; }
+@media (max-width: 900px) { .solutions-overview-grid { grid-template-columns: 1fr; } .solution-summary-card { min-height: 245px; } }
