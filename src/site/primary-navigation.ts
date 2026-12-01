@@ -22,6 +22,7 @@ export const primaryNavigation: readonly NavigationSection[] = [
   {
     label: 'Projects',
     to: 'portfolio',
+    disclosure: true,
     links: portfolioCollections.map(({ title, id, format }) => [title, id, format]),
   },
   {
@@ -39,10 +40,6 @@ export const primaryNavigation: readonly NavigationSection[] = [
   {
     label: 'Blog',
     to: 'blog',
-    links: [
-      ['AI and automation', 'blog:ai-automation', 'Practical notes on AI agents and business automation.'],
-      ['Marketing and creative', 'creative', 'Explore campaigns, content, and creative production.'],
-      ['Business software', 'software', 'Explore websites, applications, and business systems.'],
-    ],
+    links: [],
   },
 ];

@@ -51,6 +51,13 @@ export function HeaderNavigation() {
   }, [active, id]);
 
   function renderSection({ label, to, links, disclosure }: NavigationSection) {
+    if (!links.length) {
+      return <RouteAction key={to} to={to} className="header-dropdown-trigger header-nav-link"
+        data-node-label="Header Navigation Link" onClick={() => setActive(null)}>
+        <span className="header-nav-label">{label}</span>
+      </RouteAction>;
+    }
+
     const isContact = to === contact.to;
     const booking = isContact ? siteConfig.calUrl : undefined;
     const open = active === to;

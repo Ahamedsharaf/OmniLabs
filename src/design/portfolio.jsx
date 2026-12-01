@@ -92,15 +92,13 @@ const collectionDescriptions = {
 };
 
 function PortfolioPage({ pageKey }) {
-  const collection = portfolioCollections.find(({ id }) => id === pageKey);
+  const collection = portfolioCollections.find(({ id }) => id === pageKey) ?? creativeCollection;
 
   return (
     <div className="portfolio-page">
       <SiteNavigation darkScroll />
       <div className="portfolio-shell">
-        {collection && <RouteAction className="portfolio-back" to="portfolio">All projects</RouteAction>}
-        <h1 tabIndex={-1}>{collection?.title ?? "Projects"}</h1>
-        {collection ? (
+        <h1 tabIndex={-1}>{collection.title}</h1>
           <>
             <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>
             {collection === creativeCollection && <CreativePortfolio />}
@@ -119,13 +117,6 @@ function PortfolioPage({ pageKey }) {
               ))}
             </nav>
           </>
-        ) : (
-          <nav className="portfolio-index" aria-label="Project collections">
-            {portfolioCollections.map(({ id, title }) => (
-              <RouteAction key={id} id={id} to={id}>{title}</RouteAction>
-            ))}
-          </nav>
-        )}
       </div>
     </div>
   );

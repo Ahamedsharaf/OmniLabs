@@ -23,19 +23,12 @@
   font-size: 16px;
   line-height: 1.55;
 }
-.portfolio-index { display: grid; margin-top: 22px; }
-.portfolio-index a, .portfolio-back, .portfolio-text-nav a {
+.portfolio-text-nav a {
   width: fit-content;
   color: var(--portfolio-link);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.portfolio-index a, .portfolio-back {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-}
-.portfolio-back { margin: -8px 0 12px; }
 .portfolio-text-nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .portfolio-text-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
 .portfolio-case-link {

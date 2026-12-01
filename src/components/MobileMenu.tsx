@@ -7,13 +7,26 @@ export function MobileMenu() {
       <RouteAction to="dismiss" className="circle-button" data-dialog-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></RouteAction>
     </div>
     <nav aria-label="Mobile navigation">
-      {primaryNavigation.map(({ label, to }) => (
-        <RouteAction className="mobile-major mobile-row" key={to} to={to}>
-          <span className="header-nav-label">{label}</span>
-        </RouteAction>
+      {primaryNavigation.map(({ label, to, links }) => (
+        to === 'portfolio' ? (
+          <details className="mobile-project-menu" key={to}>
+            <summary className="mobile-major mobile-row">
+              <span className="header-nav-label">{label}</span>
+              <span className="mobile-project-indicator" aria-hidden="true">+</span>
+            </summary>
+            <div className="mobile-project-options">
+              {links.map(([name, target]) => (
+                <RouteAction key={target} to={target}>{name}</RouteAction>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <RouteAction className="mobile-major mobile-row" key={to} to={to}>
+            <span className="header-nav-label">{label}</span>
+          </RouteAction>
+        )
       ))}
     </nav>
-    <RouteAction to="automation-case-studies" className="mobile-projects-link">Automation Projects</RouteAction>
     <RouteAction to="contact" className="pill pill-dark mobile-contact">Let’s talk</RouteAction>
   </div>;
 }
