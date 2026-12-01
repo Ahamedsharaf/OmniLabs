@@ -87,10 +87,10 @@ const workflowVisualData = [{
 function WorkflowEditorialPhase({
   item
 }) {
-  return <div data-node-label="Workflow Editorial Phase" className="flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-6 gap-4">
+  return <div id={item.anchor} data-node-label="Workflow Editorial Phase" className="workflow-phase flex min-w-0 border-t [border-top-color:var(--omni-line)] [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 py-6 gap-4">
           <span data-node-label="Editorial Phase Number" className="w-8 shrink-0 pt-1 pb-0 [color:var(--omni-muted)] [font-family:var(--omni-mono-font)] text-sm font-normal not-italic leading-[1.42857] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal px-0">{item.text[0]}</span>
           <div data-node-label="Editorial Phase Copy" className="flex min-w-0 flex-col gap-2">
-            <span data-node-label="Editorial Phase Title" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[22px] font-normal not-italic leading-[1.3] tracking-[-0.4px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal">{item.text[1]}</span>
+            <h3 tabIndex={-1} data-node-label="Editorial Phase Title" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[22px] font-normal not-italic leading-[1.3] tracking-[-0.4px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal">{item.text[1]}</h3>
             <span data-node-label="Editorial Phase Description" className="w-fit [color:var(--omni-muted)] [font-family:var(--omni-interface-font)] text-base font-normal not-italic leading-[1.6] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal">{item.text[2]}</span>
           </div>
         </div>;
@@ -142,18 +142,23 @@ function WorkflowPage() {
       <div data-node-label="Workflow Editorial Phases" className="flex flex-col mt-10 mb-0 mx-0">
         {[{
               "ids": ["lie.irs", "lie.did", "lie.uta", "lie.rio", "lie.buy"],
+              "anchor": "discover",
               "text": ["01", "Discover", "Map the business goal, audience, systems, and scope."]
             }, {
               "ids": ["lie.bea", "lie.yom", "lie.hey", "lie.quo", "lie.usa"],
+              "anchor": "design",
               "text": ["02", "Design", "Shape the campaign direction, storyboard, interface, or workflow."]
             }, {
               "ids": ["lie.hen", "lie.big", "lie.yao", "lie.tam", "lie.ens"],
+              "anchor": "build",
               "text": ["03", "Build", "Produce the content or develop the application, agents, and integrations."]
             }, {
               "ids": ["lie.zig", "lie.huh", "lie.mon", "lie.wir", "lie.two"],
+              "anchor": "review",
               "text": ["04", "Review", "Test with your team, refine the details, and approve the release."]
             }, {
               "ids": ["lie.lim", "lie.pty", "lie.man", "lie.art", "lie.jut"],
+              "anchor": "launch",
               "text": ["05", "Launch & improve", "Deliver files and access, document the setup, and plan ongoing support."]
             }].map(item => <WorkflowEditorialPhase key={item.ids[0]} item={item} />)}
       </div>

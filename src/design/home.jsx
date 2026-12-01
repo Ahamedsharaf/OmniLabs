@@ -4,6 +4,45 @@ import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { WorkTogetherBand } from "./visuals";
 import { homeHero } from "../site/home-hero.mjs";
+const workflowCards = [
+  { title: "Define the brief", image: "studio-conversation", to: "workflow:discover" },
+  { title: "Design the solution", image: "creative-workspace", to: "workflow:design" },
+  { title: "Build and test", image: "film-production", to: "workflow:build" },
+  { title: "Launch and hand over", image: "golden-gate", to: "workflow:launch" },
+];
+
+const projectCards = [
+  { title: "Creative campaigns", type: "AI Creative & Marketing · Videos", image: "creative-portrait", to: "portfolio:commercial" },
+  { title: "AI agents", type: "AI Agents & Automation", image: "agents-studio", to: "agents" },
+  { title: "Connected workflows", type: "Automation · Case studies", image: "business-workspace-4k", to: "portfolio:automation-case-studies" },
+  { title: "Business software", type: "Applications & Business Software · Case studies", image: "retro-office-restored", to: "portfolio:software-case-studies" },
+];
+
+function HomepageCardSection({ id, title, cards }) {
+  const headingId = `${id}-heading`;
+  return (
+    <section id={id} className="home-card-section" aria-labelledby={headingId}>
+      <div className="home-card-container">
+        <h2 id={headingId} tabIndex={-1}>{title}</h2>
+        <div className="home-card-grid">
+          {cards.map(({ title: cardTitle, image, to, type }) => (
+            <RouteAction key={to} to={to} className="home-editorial-card">
+              <Artwork
+                image={image}
+                className="home-card-image"
+                sizes="(max-width: 620px) calc(100vw - 44px), (max-width: 1000px) 46vw, (max-width: 1440px) 23vw, 315px"
+                aria-hidden="true"
+              />
+              <span className="home-card-title">{cardTitle}</span>
+              {type && <span className="home-card-type">{type}</span>}
+            </RouteAction>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Homepage() {
   return <>
   <section data-node-label="Cinematic Hero" aria-labelledby="home-heading" className="home-hero">
@@ -212,27 +251,8 @@ function Homepage() {
       </div>
     </div>
   </div>
-  <section data-node-label="Selected Projects" id="projects" className="w-full bg-white px-[60px] py-[72px] max-[1100px]:px-10 max-[700px]:px-[22px] max-[1100px]:py-12" aria-labelledby="homepage-projects-heading">
-    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8">
-      <h2 id="homepage-projects-heading" className="text-[54px] font-light leading-[1.06] tracking-[-2.5px] max-[900px]:text-[46px] max-[700px]:text-[38px] max-[700px]:tracking-[-1.7px]">Selected projects</h2>
-      <div className="grid grid-cols-4 gap-6 max-[1100px]:grid-cols-2 max-[700px]:grid-cols-1 max-[1100px]:gap-5 max-[700px]:gap-8">
-        {[
-          { title: 'Creative campaigns', type: 'AI Creative & Marketing · Videos', image: 'creative-portrait', to: 'portfolio:commercial' },
-          { title: 'AI agents', type: 'AI Agents & Automation', image: 'agents-studio', to: 'agents' },
-          { title: 'Connected workflows', type: 'Automation · Case studies', image: 'business-workspace-4k', to: 'portfolio:automation-case-studies' },
-          { title: 'Business software', type: 'Applications & Business Software · Case studies', image: 'retro-office-restored', to: 'portfolio:software-case-studies' },
-        ].map(project => (
-          <RouteAction key={project.title} data-node-label="Homepage Project Card" to={project.to} aria-label={`View ${project.title}`} className="flex min-w-0 flex-col gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]">
-            <span className="relative block aspect-[1.23] w-full overflow-clip rounded-[5px] bg-[#efefec]">
-              <Artwork className="absolute inset-0 size-full" image={project.image} sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 45vw, 22vw" aria-hidden="true" />
-            </span>
-            <span className="block text-[21px] font-normal leading-[1.25] tracking-[-0.55px] max-[700px]:text-[19px]">{project.title}</span>
-            <span className="-mt-3 block text-[14px] leading-[1.4] text-[#777873]">{project.type}</span>
-          </RouteAction>
-        ))}
-      </div>
-    </div>
-  </section>
+  <HomepageCardSection id="brief-to-launch" title="From brief to launch" cards={workflowCards} />
+  <HomepageCardSection id="projects" title="Selected projects" cards={projectCards} />
   <div data-node-label="Industry Overview" className="block [background-color:var(--omni-paper)] [font-family:var(--omni-interface-font)] px-[60px] py-[69px] max-[1000px]:px-9 max-[639px]:px-[22px] max-[639px]:py-10" id="industries" data-artboard-style="ref-86">
     <div data-node-label="Industry Content" className="grid w-full max-w-[1320px] grid-cols-[0.82fr_1.18fr] mx-auto my-0 gap-10 max-[810px]:grid-cols-1 max-[810px]:gap-5" data-artboard-style="ref-87">
       <h2 data-node-label="Industry Display Type" className="w-fit [color:var(--nura-ink)] [font-family:'ABC_Favorit',_Inter,_sans-serif] text-[59px] font-light not-italic [-webkit-font-smoothing:antialiased] leading-[1.055] tracking-[-3.245px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-[38px] max-[639px]:tracking-[-2px]" tabIndex={-1} data-artboard-style="ref-88">Industries</h2>

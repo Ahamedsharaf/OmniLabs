@@ -159,3 +159,42 @@ main:focus,h1:focus,h2:focus { outline:none; }
   html {scroll-behavior:auto;}
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important;}
 }
+
+.home-card-section {
+  padding: clamp(46px, 6vw, 96px) clamp(22px, 4.17vw, 60px);
+  background: var(--nura-white);
+  color: var(--nura-ink);
+}
+.home-card-section + .home-card-section { padding-top: 0; }
+.home-card-container { max-width: 1320px; margin-inline: auto; }
+.home-card-container > h2 {
+  margin: 0 0 clamp(24px, 4vw, 56px);
+  font-family: "ABC Favorit", Inter, sans-serif;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 300;
+  letter-spacing: -.05em;
+  line-height: 1.06;
+}
+.home-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+.home-editorial-card { display: block; min-width: 0; color: inherit; text-decoration: none; }
+.home-card-image { aspect-ratio: 6 / 5; border-radius: 6px; background: var(--omni-paper); }
+.home-card-title {
+  display: block;
+  margin-top: clamp(12px, 1.7vw, 22px);
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.23;
+  letter-spacing: -.035em;
+}
+.home-editorial-card:is(:hover, :focus-visible) .home-card-title {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.home-card-type { display: block; margin-top: 5px; color: var(--omni-muted); font-size: 14px; line-height: 1.4; }
+.workflow-phase, #commercial, #automation-case-studies, #software-case-studies { scroll-margin-top: 100px; }
+.workflow-phase h3:focus:not(:focus-visible) { outline: none; }
+@media (max-width: 1000px) { .home-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } }
+@media (max-width: 620px) { .home-card-grid { grid-template-columns: 1fr; } }
