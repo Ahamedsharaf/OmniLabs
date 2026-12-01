@@ -7,7 +7,7 @@ import { homeHero } from "../site/home-hero.mjs";
 import { SelectedProjects } from "./selected-projects";
 
 function Homepage() {
-  return <>
+  return <div className="homepage" style={{ "--omni-paper": "#ffffff" }}>
   <section data-node-label="Cinematic Hero" aria-labelledby="home-heading" className="home-hero">
     <div data-node-label="Homepage Feature Frame" className="home-hero-frame">
       <header data-node-label="Enterprise Masthead" className="home-hero-header">
@@ -216,7 +216,7 @@ function Homepage() {
   </div>
   <section className="automation-spotlight" aria-labelledby="automation-spotlight-heading">
     <div className="automation-spotlight-frame">
-      <img src="/images/automation-busywork-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+      <img src="/images/automation-calls-landscape.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
       <div className="automation-spotlight-content">
         <h2 id="automation-spotlight-heading">Automate the busywork.<br />Make room for more.</h2>
         <RouteAction to="agents" className="automation-spotlight-link">Explore automation</RouteAction>
@@ -253,6 +253,6 @@ function Homepage() {
 
 
 
-  </>;
+  </div>;
 }
 export { Homepage };
