@@ -501,18 +501,6 @@ main:focus,h1:focus,h2:focus { outline:none; }
   --home-heading-size: clamp(34px, 4vw, 58px);
   background: #fff;
 }
-.home-intro {
-  padding: clamp(28px, 4vw, 52px) var(--home-gutter) 0;
-  color: var(--nura-ink);
-}
-.home-intro [data-node-label="Orsen Labs Brand Statement"] {
-  font-size: clamp(18px, 2vw, 25px);
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.home-challenges {
-  padding: clamp(36px, 4.8vw, 68px) var(--home-gutter) clamp(34px, 4.3vw, 62px);
-}
 .homepage :is([data-node-label="Business Challenges Headline"], .solutions-overview h2, .home-delivery h2, .home-card-container > h2) {
   font-family: Inter, Arial, sans-serif;
   font-size: var(--home-heading-size);

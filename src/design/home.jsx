@@ -39,11 +39,6 @@ function Homepage() {
     </div>
   </section>
   <SelectedProjects title="Selected automation projects" />
-  <div data-node-label="Orsen Labs Introduction" className="home-intro" data-artboard-style="ref-13">
-    <div data-node-label="Brand Statement Layout" className="flex w-full max-w-[1320px] flex-col items-center pt-0 pb-7 [border-top-color:var(--omni-line)] border-b [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 mx-auto my-0" data-artboard-style="ref-14">
-      <span data-node-label="Orsen Labs Brand Statement" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-3xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-1.38px] text-center [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-15">Campaigns that connect. Systems that follow through.</span>
-    </div>
-  </div>
   <div data-node-label="Business Challenge Gallery" className="home-challenges" id="services">
     <div data-node-label="Challenge Gallery Content" className="flex w-full max-w-[1320px] flex-col mx-auto my-0 gap-[25px]" data-artboard-style="ref-16">
       <div data-node-label="Challenge Gallery Heading" className="flex flex-col items-start gap-2" data-artboard-style="ref-17">
