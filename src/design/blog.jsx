@@ -1,6 +1,7 @@
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
-import { ProjectArtwork } from "./selected-projects";
+import { ProjectArtwork, SelectedProjects } from "./selected-projects";
+import { Artwork } from "../components/Artwork";
 import { automationProjects } from "../site/automation-projects.mjs";
 import { bluenetProject } from "../site/software-projects.mjs";
 
@@ -12,24 +13,32 @@ function BlogPage() {
         <header className="journal-header">
           <div>
             <p className="journal-label">Orsen Labs Journal</p>
-            <h1 tabIndex={-1}>Making room for work that matters.</h1>
+            <h1 tabIndex={-1}>Ideas from the work</h1>
           </div>
-          <p className="journal-intro">A simple approach to more thoughtful customer support.</p>
+          <p className="journal-intro">Project stories and practical notes on where creative, automation, and software can help.</p>
         </header>
-
-        <div className="journal-story">
-          <p className="journal-example">Example case study</p>
+        <div className="journal-feature">
+          <Artwork image="industry-business" data-node-label="Journal feature image" className="journal-feature-image"
+            sizes="(max-width: 700px) 93vw, 620px" eager />
+          <div className="journal-feature-copy">
+            <h2>Where to start with an AI support assistant</h2>
+            <p>Start with one question customers ask often, and map what should happen when it needs a person.</p>
+            <a href="#ai-automation" className="text-link">Read the guide <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <SelectedProjects id="journal-projects" title="From the project archive" />
+        <div className="journal-story" aria-label="Where to start with an AI support assistant">
           <section id="ai-automation" className="journal-section">
-            <h2>The challenge</h2>
-            <p>Customer enquiries arrive across different channels. Finding answers and passing requests between teams can take time.</p>
+            <h2>Pick a question you can verify</h2>
+            <p>Start with a request such as order status, appointment availability, or a document checklist. Identify the source that gives staff the current answer and who owns it.</p>
           </section>
           <section className="journal-section">
-            <h2>The approach</h2>
-            <p>Connect an AI assistant to approved information so it can answer common questions and pass complex requests to the team.</p>
+            <h2>Plan the handoff</h2>
+            <p>Decide when the assistant should ask for one more detail and when a person should take over. Send the team the question, what the assistant checked, and what still needs a decision.</p>
           </section>
           <section className="journal-section">
-            <h2>The opportunity</h2>
-            <p>A clearer workflow gives people more time to focus on conversations that need their attention.</p>
+            <h2>Test the difficult cases</h2>
+            <p>Try out-of-date information, ambiguous requests, and missing details. Compare response time, repeat enquiries, and the quality of handoffs before expanding the workflow.</p>
           </section>
           <div className="journal-action">
             <RouteAction to="automation-case-studies" className="pill pill-dark">Explore automation projects</RouteAction>
@@ -59,33 +68,19 @@ function ProjectStoryPage({ pageKey }) {
           <div className="project-story-body">
             <section className="project-story-overview" aria-label="Project overview">
               <p>{project.summary}</p>
-              <p className="project-story-demo-copy"><span>Sample copy</span> Add the background to this project here: the team’s needs, the challenge they wanted to solve, and the opportunity for automation.</p>
             </section>
             <section>
-              <h2>Building it</h2>
+              <h2>Workflow design</h2>
               <p>{project.focus}</p>
-              <p>{project.oversight}</p>
-              <p className="project-story-demo-copy"><span>Sample copy</span> Add details about the tools, integrations and decisions behind this project here. Explain how the workflow was designed and how it fits into the team’s existing process.</p>
             </section>
             <section>
-              <h2>What changed</h2>
-              <p className="project-story-demo-label">Sample results — replace with verified figures</p>
-              <ul>
-                <li>XX% improvement in a key workflow metric.</li>
-                <li>X hours saved across a typical week.</li>
-              </ul>
-              <p className="project-story-demo-copy"><span>Sample copy</span> Describe the project’s outcomes here, including how the workflow supports the team and what improvements were observed after launch.</p>
+              <h2>Where people step in</h2>
+              <p>{project.oversight}</p>
             </section>
-            <div className="project-story-quotes" aria-label="Sample testimonials">
-              <figure>
-                <blockquote>“This is a sample testimonial. Add an approved client quote here describing the experience of working with Orsen Labs and the difference the project made for the team.”</blockquote>
-                <figcaption>Sample testimonial · Replace with client name and role</figcaption>
-              </figure>
-              <figure>
-                <blockquote>“Use this space for another approved quote about the process, collaboration and the results achieved. Replace this sample text with the client’s own words.”</blockquote>
-                <figcaption>Sample testimonial · Replace with client name and role</figcaption>
-              </figure>
-            </div>
+            <section>
+              <h2>How to assess this workflow</h2>
+              <p>{project.measure}</p>
+            </section>
           </div>
           <aside className="project-story-facts" aria-labelledby="project-details-heading">
             <h2 id="project-details-heading">About the project</h2>
@@ -93,15 +88,7 @@ function ProjectStoryPage({ pageKey }) {
               <div><dt>Client</dt><dd>{project.partner}</dd></div>
               <div><dt>Service</dt><dd>AI Agents &amp; Automation</dd></div>
               <div><dt>Use case</dt><dd>{project.headline}</dd></div>
-              <div><dt>Industry</dt><dd>To be added</dd></div>
-              <div><dt>Channels</dt><dd>To be added</dd></div>
             </dl>
-            <div className="project-story-facts-results">
-              <h3>Results</h3>
-              <p className="project-story-demo-label">Sample data</p>
-              <p><strong>XX%</strong><span>Key metric</span></p>
-              <p><strong>X hours</strong><span>Time saved</span></p>
-            </div>
           </aside>
         </div>
         <section className="project-story-related" aria-labelledby="related-projects-heading">

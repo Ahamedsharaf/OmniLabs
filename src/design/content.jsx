@@ -7,8 +7,8 @@ const sitePages = {
   "solutions": {
     "key": "solutions",
     "name": "Solutions",
-    "title": "Creative thinking.\nConnected execution.",
-    "intro": "Campaigns, agents, and applications built around your business.",
+    "title": "What do you want\nto build or improve?",
+    "intro": "Plan a campaign, automate a workflow, or build software for the way your team works.",
     "rows": [["AI Creative & Marketing", "Commercials, campaign strategy, product imagery, and marketing systems.", "creative"], ["AI Agents & Automation", "Customer assistants, connected workflows, and knowledge systems.", "agents"], ["Applications & Business Software", "Websites, mobile applications, and software tailored to your operations.", "software"]]
   },
   "industries": {

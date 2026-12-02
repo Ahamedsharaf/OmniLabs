@@ -4,6 +4,7 @@ import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { homeHero } from "../site/home-hero.mjs";
 import { SelectedProjects } from "./selected-projects";
+import { HomeIndustrySection } from "./industry-cards";
 
 function Homepage() {
   return <div className="homepage" style={{ "--omni-paper": "#ffffff" }}>
@@ -193,23 +194,24 @@ function Homepage() {
         <article className="feature-showcase-card feature-showcase-card--automation">
           <img src="/images/automation-calls-repaired.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
           <div className="feature-showcase-content">
-            <h3>Automate the busywork.<br />Make room for more.</h3>
-            <p>Let AI take care of routine work so your team can focus on what matters.</p>
+            <h3>Give routine requests<br />a clear next step.</h3>
+            <p>Answer common questions, route exceptions, and send your team the context to act.</p>
             <RouteAction to="agents" className="feature-showcase-link">Explore automation</RouteAction>
           </div>
         </article>
         <article className="feature-showcase-card feature-showcase-card--creative">
           <img src="/images/creative-marketing-studio.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
           <div className="feature-showcase-content">
-            <h3>Big ideas.<br />No million-dollar ad budget.</h3>
-            <p>Create standout campaigns without a million-dollar production budget.</p>
+            <h3>Build a campaign<br />around one clear idea.</h3>
+            <p>Develop the story, produce the assets, and adapt them for the channels your customers use.</p>
             <RouteAction to="creative" className="feature-showcase-link">Explore creative marketing</RouteAction>
           </div>
         </article>
       </div>
     </div>
   </section>
-  <SelectedProjects />
+  <SelectedProjects title="Selected automation projects" />
+  <HomeIndustrySection />
   <section className="home-delivery" aria-labelledby="home-delivery-heading">
     <div className="home-delivery-panel">
       <div className="home-delivery-intro">

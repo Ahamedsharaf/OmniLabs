@@ -33,8 +33,12 @@ export function SelectedProjects({ id = "projects", title = "Automation Projects
         {showHeading && <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>}
         <div className="home-card-grid">
           {automationProjects.map(project => (
-            <RouteAction key={project.id} to={project.id} className="home-editorial-card" aria-label={"Read the Orsen Labs and " + project.partner + " project story"}>
+            <RouteAction key={project.id} to={project.id} className="home-editorial-card">
               <ProjectArtwork project={project} />
+              <div className="home-card-copy" data-node-label="Project card copy">
+                <span className="home-card-type">{project.partner}</span>
+                <h3 className="home-card-title">{project.headline}</h3>
+              </div>
             </RouteAction>
           ))}
         </div>

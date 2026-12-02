@@ -1,5 +1,6 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
 import { VideoPreview } from "../components/VideoPreview";
+import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { SelectedProjects } from "./selected-projects";
@@ -81,7 +82,45 @@ const collectionDescriptions = {
   "software-case-studies": "Case studies on the websites and business tools we build.",
 };
 
+const projectCollectionPreviews = [
+  { id: "creative-videos", image: "campaign-window-still", description: "Campaign films, creator ads, and motion design." },
+  { id: "automation-case-studies", image: "agents-studio", description: "Intake, handoffs, and workflows connected across tools." },
+  { id: "software-case-studies", image: "retro-office-restored", description: "Web applications and custom tools for day-to-day operations." },
+];
+
+function ProjectCollections() {
+  return (
+    <div className="industry-page project-collections">
+      <SiteNavigation light />
+      <div className="industry-wrap">
+        <header className="industry-index-heading">
+          <h1 tabIndex={-1}>Projects</h1>
+          <p>Explore the campaigns, AI workflows, and software we design and build.</p>
+        </header>
+        <div className="industry-card-grid">
+          {projectCollectionPreviews.map(({ id, image, description }) => {
+            const collection = portfolioCollections.find(item => item.id === id);
+            return (
+              <RouteAction key={id} to={id} className="industry-card">
+                <Artwork image={image} className="industry-card-image"
+                  sizes="(max-width: 620px) calc(100vw - 44px), (max-width: 920px) 46vw, 420px" />
+                <div className="industry-card-copy">
+                  <h2>{collection.title}</h2>
+                  <p>{description}</p>
+                </div>
+                <span className="industry-card-arrow" aria-hidden="true">→</span>
+              </RouteAction>
+            );
+          })}
+        </div>
+      </div>
+      <SelectedProjects title="Selected automation projects" />
+    </div>
+  );
+}
+
 function PortfolioPage({ pageKey }) {
+  if (pageKey === "portfolio") return <ProjectCollections />;
   const collection = portfolioCollections.find(({ id }) => id === pageKey) ?? creativeCollection;
 
   return (

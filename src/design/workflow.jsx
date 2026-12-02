@@ -42,9 +42,9 @@ function WorkflowPage() {
       <header className="workflow-wrap workflow-heading">
         <div>
           <p className="workflow-page-name">How we work</p>
-          <h1 tabIndex={-1}>From first brief to launch</h1>
+          <h1 tabIndex={-1}>How your project gets built</h1>
         </div>
-        <p className="workflow-lede">Work with one team from the first conversation through to a campaign, automation, or application your team can run.</p>
+        <p className="workflow-lede">See what you’ll review, decide, and receive at each stage of a campaign, automation, or software project.</p>
       </header>
 
       <div className="workflow-wrap">

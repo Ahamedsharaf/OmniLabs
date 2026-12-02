@@ -2,8 +2,11 @@ export const industryPages = {
   retail: {
     name: 'Retail & e‑commerce',
     image: 'industry-retail',
-    title: 'Make every part of retail work together.',
-    intro: 'Connect the customer journey, from the first campaign to the next order.',
+    title: 'Make every order easier to follow.',
+    intro: 'Help shoppers find the right products, check their orders, and get answers across the channels they already use.',
+    measure: 'Track how quickly shoppers get a useful answer and how often staff need to look up the same order.',
+    project: 'project-bluenet',
+    related: ['hospitality', 'growing', 'enterprise'],
     outcomes: [
       ['A clearer customer journey', 'Make it easier to discover products, ask questions, and place orders.'],
       ['Connected operations', 'Bring customer conversations and everyday workflows into one clear process.'],
@@ -28,8 +31,11 @@ export const industryPages = {
   hospitality: {
     name: 'Hospitality & travel',
     image: 'industry-hospitality',
-    title: 'Make every guest feel considered.',
-    intro: 'Bring discovery, enquiries, and guest service together for a more thoughtful experience.',
+    title: 'Give guests a smoother arrival.',
+    intro: 'Turn property enquiries into clearer bookings, answer common guest questions, and keep the front desk in the loop.',
+    measure: 'Track how many arrival questions are answered before check-in and how long exceptions wait for staff.',
+    project: 'project-y5-hut',
+    related: ['retail', 'realestate', 'professional'],
     outcomes: [
       ['A stronger first impression', 'Show guests what makes your destination or experience worth choosing.'],
       ['Helpful conversations', 'Make it easier to answer common questions and support bookings.'],
@@ -54,8 +60,11 @@ export const industryPages = {
   realestate: {
     name: 'Real estate',
     image: 'industry-realestate',
-    title: 'Turn interest into better conversations.',
-    intro: 'Connect property marketing, enquiries, and the people who help clients move forward.',
+    title: 'Turn property interest into viewings.',
+    intro: 'Build better listing experiences, gather the details behind each enquiry, and give agents a clear next step.',
+    measure: 'Track the time from first enquiry to confirmed viewing and how many requests arrive with enough detail to act.',
+    project: 'project-indicard',
+    related: ['hospitality', 'professional', 'growing'],
     outcomes: [
       ['More compelling listings', 'Present properties with clear creative and useful information.'],
       ['Faster follow-through', 'Help prospective clients find answers and reach the right team.'],
@@ -80,8 +89,11 @@ export const industryPages = {
   professional: {
     name: 'Professional services',
     image: 'industry-business',
-    title: 'Give your team more time for clients.',
-    intro: 'Bring client communication, internal knowledge, and delivery into a more connected workflow.',
+    title: 'Get from client brief to action faster.',
+    intro: 'Give clients a clearer way to share what they need, and give your team the context to start work without chasing details.',
+    measure: 'Track how long briefs take to reach an owner and how often the team needs a second round of questions.',
+    project: 'project-imaadpharma',
+    related: ['realestate', 'growing', 'enterprise'],
     outcomes: [
       ['Clearer communication', 'Help clients find information and connect with the right person.'],
       ['Less repetitive work', 'Streamline routine intake and internal handovers.'],
@@ -105,9 +117,12 @@ export const industryPages = {
   },
   growing: {
     name: 'Growing businesses',
-    image: 'industry-business',
-    title: 'Build for the next stage of your business.',
-    intro: 'Start with a focused problem and add the systems that help your team move forward.',
+    image: 'creative-workspace',
+    title: 'Keep up as demand grows.',
+    intro: 'Connect your campaigns, enquiries, and follow-ups so more demand doesn’t mean more manual work.',
+    measure: 'Track response time, the share of enquiries assigned to an owner, and which campaigns generate useful leads.',
+    project: 'project-y5-hut',
+    related: ['retail', 'professional', 'enterprise'],
     outcomes: [
       ['A consistent presence', 'Create marketing that makes your business easier to understand.'],
       ['Time back for your team', 'Reduce the routine work that builds up as demand grows.'],
@@ -131,9 +146,12 @@ export const industryPages = {
   },
   enterprise: {
     name: 'Enterprise teams',
-    image: 'industry-business',
-    title: 'Make AI useful across the work you do.',
-    intro: 'Plan adoption around your objectives, existing systems, and the people using them.',
+    image: 'agents-studio',
+    title: 'Put AI to work across existing systems.',
+    intro: 'Start with a defined workflow, connect approved information, and keep the people responsible for decisions involved.',
+    measure: 'Track time to resolution, how often requests need escalation, and whether answers use approved guidance.',
+    project: 'project-smartx',
+    related: ['professional', 'retail', 'growing'],
     outcomes: [
       ['A focused starting point', 'Choose workflows with a clear purpose and accountable owners.'],
       ['Connected systems', 'Plan integrations around the tools and information teams already use.'],

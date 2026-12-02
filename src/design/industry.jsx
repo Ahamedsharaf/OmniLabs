@@ -2,6 +2,30 @@ import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { industryPages } from "../site/industry-data.mjs";
 import { SiteNavigation } from "./navigation";
+import { IndustryCards } from "./industry-cards";
+import { ProjectArtwork } from "./selected-projects";
+import { automationProjects } from "../site/automation-projects.mjs";
+import { bluenetProject } from "../site/software-projects.mjs";
+
+function IndustryProject({ projectId }) {
+  const software = projectId === bluenetProject.id;
+  const project = software ? bluenetProject : automationProjects.find(item => item.id === projectId);
+  return (
+    <section className="industry-project" aria-labelledby="industry-project-heading">
+      <div className="industry-wrap industry-project-layout">
+        <div className="industry-project-copy">
+          <p className="industry-project-label">{software ? project.name : project.partner} · {software ? "Business software" : "Automation"}</p>
+          <h2 id="industry-project-heading">{project.headline}</h2>
+          <p>{project.summary}</p>
+          <RouteAction to={project.id} className="text-link">Read the project story <span aria-hidden="true">→</span></RouteAction>
+        </div>
+        {software
+          ? <img className="industry-project-image" {...project.image} loading="lazy" decoding="async" />
+          : <ProjectArtwork project={project} />}
+      </div>
+    </section>
+  );
+}
 
 function IndustryIndex() {
   return (
@@ -10,19 +34,12 @@ function IndustryIndex() {
       <div className="industry-wrap">
         <header className="industry-index-heading">
           <h1 tabIndex={-1}>Industries</h1>
-          <p>Find practical ways to use creative, automation, and software in your industry.</p>
+          <p>Explore how campaigns, AI assistants, and custom software can help with the work your team does every day.</p>
         </header>
-        <nav className="industry-directory" aria-label="Explore industries">
-          {Object.entries(industryPages).map(([id, item]) => (
-            <RouteAction key={id} to={id} className="industry-directory-link">
-              <div>
-                <h2>{item.name}</h2>
-                <p>{item.intro}</p>
-              </div>
-              <span aria-hidden="true">→</span>
-            </RouteAction>
-          ))}
-        </nav>
+        <section aria-labelledby="industry-directory-heading">
+          <h2 id="industry-directory-heading" className="industry-directory-heading">Explore by industry</h2>
+          <IndustryCards />
+        </section>
       </div>
     </div>
   );
@@ -36,13 +53,17 @@ function IndustryPage({ pageKey }) {
     <article className="industry-page">
       <section className="industry-hero" aria-labelledby="industry-title">
         <SiteNavigation darkScroll />
-        <Artwork image={industry.image} className="industry-hero-image" sizes="100vw" eager />
+        <Artwork image={industry.image} className="industry-hero-image" data-node-label="Industry hero image" sizes="100vw" eager />
         <div className="industry-wrap industry-hero-copy">
           <RouteAction to="industries" className="industry-return">
             <span aria-hidden="true">←</span> Industries
           </RouteAction>
           <h1 id="industry-title" tabIndex={-1}>{industry.name}</h1>
           <p>{industry.intro}</p>
+          <div className="industry-hero-actions">
+            <a href="#industry-workflow-title" className="pill industry-pill-light">Explore workflows</a>
+            <RouteAction to="contact-page" className="pill industry-pill-outline">Discuss a project</RouteAction>
+          </div>
         </div>
       </section>
 
@@ -59,6 +80,8 @@ function IndustryPage({ pageKey }) {
           </ul>
         </div>
       </section>
+
+      <IndustryProject projectId={industry.project} />
 
       <section className="industry-workflow" aria-labelledby="industry-workflow-title">
         <div className="industry-wrap">
@@ -88,11 +111,28 @@ function IndustryPage({ pageKey }) {
                   </li>
                 ))}
               </ol>
+              <div className="industry-example-measure">
+                <strong>What to measure</strong>
+                <p>{industry.measure}</p>
+              </div>
             </figure>
           </div>
           <div className="industry-next">
-            <RouteAction to="solutions" className="pill pill-dark">Explore our solutions</RouteAction>
+            <div>
+              <h2>Start with one workflow</h2>
+              <p>Bring a bottleneck, a backlog, or a process your team repeats every week. We’ll help you plan where to start.</p>
+            </div>
+            <RouteAction to="contact-page" className="pill pill-dark">Talk through your workflow</RouteAction>
           </div>
+        </div>
+      </section>
+      <section className="industry-related" aria-labelledby="industry-related-heading">
+        <div className="industry-wrap">
+          <div className="industry-section-heading">
+            <h2 id="industry-related-heading">Explore other industries</h2>
+            <RouteAction to="industries" className="text-link">See all industries <span aria-hidden="true">→</span></RouteAction>
+          </div>
+          <IndustryCards ids={industry.related} />
         </div>
       </section>
     </article>

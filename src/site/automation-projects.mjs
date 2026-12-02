@@ -8,6 +8,7 @@ export const automationProjects = [
     summary: 'An automation project for IndiCard. The focus is collecting information consistently and preparing it for review.',
     focus: 'An intake flow can check that required fields are present, organize submissions, and prepare them for the next step.',
     oversight: 'Submissions that need clarification can be sent for review with a clear list of the missing or inconsistent details.',
+    measure: 'Compare how often submissions arrive complete and how long they take to reach a reviewer.',
   },
   {
     id: 'project-imaadpharma',
@@ -18,6 +19,7 @@ export const automationProjects = [
     summary: 'An automation project for imaadPharma. The focus is making routine administrative handoffs easier to track.',
     focus: 'A workflow can capture which items are ready to move forward, assign a next action, and surface items that are still waiting.',
     oversight: 'Tasks that require approval can stay with the responsible team member, with the handoff and decision recorded together.',
+    measure: 'Track how long items sit between handoffs and how often someone has to ask who owns the next step.',
   },
   {
     id: 'project-y5-hut',
@@ -28,6 +30,7 @@ export const automationProjects = [
     summary: 'An automation project for Y5 Hut. The focus is giving incoming requests a clear path from intake to follow-up.',
     focus: 'A useful starting point is a single intake flow that captures the details the team needs and routes each request to the right person.',
     oversight: 'When a request needs judgment or arrives without enough information, it can go to a person for review before the next step.',
+    measure: 'Track how quickly requests reach an owner and how many need clarification before work can start.',
   },
   {
     id: 'project-smartx',
@@ -38,5 +41,6 @@ export const automationProjects = [
     summary: 'An automation project for SmartX. The focus is connecting routine steps across tools and making exceptions easier to see.',
     focus: 'A workflow can pass updates between systems when a status changes, keeping teams from having to enter the same information twice.',
     oversight: 'If an update cannot be completed, the workflow can flag it with the details a team member needs to resolve it.',
+    measure: 'Compare duplicate entry, failed updates, and the time staff spend reconciling records across tools.',
   },
 ];
