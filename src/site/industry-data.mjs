@@ -61,7 +61,7 @@ export const industryPages = {
   },
   enterprise: {
     name: 'Enterprise teams',
-    image: 'agents-studio',
+    image: 'studio-conversation',
     title: 'AI that fits the systems you run.',
     intro: 'Connect approved data and existing tools. Set what the assistant can do, who can approve an exception, and what gets recorded.',
     workflowTitle: 'Where AI can help',
