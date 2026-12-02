@@ -22,6 +22,7 @@ export type PreviewEvent =
   | { type: 'orsen:tree'; nodes: VisualNode[] }
   | { type: 'orsen:select'; id: string }
   | { type: 'orsen:move'; id: string; x: number; y: number }
+  | { type: 'orsen:history'; direction: 'undo' | 'redo' }
   | { type: 'orsen:navigate'; path: string }
   | { type: 'orsen:resize'; id: string; width: number; height: number };
 

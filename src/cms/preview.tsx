@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { textElements, type SiteDocument } from './model';
 import { movePosition } from './position.mjs';
+import { historyShortcut } from './shortcuts.mjs';
 import type { EditorEvent, PreviewEvent, VisualNode } from './preview-types';
 
 function nodeById(id: string) {
@@ -185,7 +186,15 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
       event.preventDefault();
       event.stopPropagation();
     }
+    function onKeyDown(event: KeyboardEvent) {
+      const direction = historyShortcut(event);
+      if (direction === 'undo' || direction === 'redo') {
+        event.preventDefault();
+        send({ type: 'orsen:history', direction });
+      }
+    }
     window.addEventListener('message', receive);
+    window.addEventListener('keydown', onKeyDown);
     document.addEventListener('submit', preventSubmit, true);
     window.addEventListener('scroll', onScroll, true);
     window.addEventListener('resize', onResize);
@@ -211,6 +220,7 @@ export function PreviewBridge({ onDraft }: { onDraft: (site: SiteDocument) => vo
       delete document.body.dataset.cmsTool;
       document.removeEventListener('submit', preventSubmit, true);
       window.removeEventListener('message', receive);
+      window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('scroll', onScroll, true);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('click', onClick, true);

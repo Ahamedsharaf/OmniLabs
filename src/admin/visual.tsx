@@ -94,9 +94,9 @@ function Layers({ nodes, selected, select, reorder }: {
   </section>;
 }
 
-export function VisualEditor({ site, path, pages, changePage, selectPage, onPick }: {
+export function VisualEditor({ site, path, pages, changePage, selectPage, onPick, onHistory }: {
   site: SiteDocument; path: string; pages: PageOption[]; changePage: ChangePage;
-  selectPage: (path: string) => void; onPick: PickImage;
+  selectPage: (path: string) => void; onPick: PickImage; onHistory: (undo: boolean) => void;
 }) {
   const iframe = useRef<HTMLIFrameElement>(null);
   const { target, size } = useFrameSize();
@@ -176,6 +176,7 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
         send({ type: 'orsen:target', id: selectedId });
       } else if (event.data.type === 'orsen:tree') setNodes(event.data.nodes);
       else if (event.data.type === 'orsen:select') setSelectedId(event.data.id);
+      else if (event.data.type === 'orsen:history') onHistory(event.data.direction === 'undo');
       else if (event.data.type === 'orsen:navigate') {
         const path = event.data.path;
         if (pages.some(page => page.path === path) && path !== location.split('?')[0]) selectPage(path);

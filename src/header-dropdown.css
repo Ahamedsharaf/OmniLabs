@@ -3,7 +3,7 @@
 /* Keep fixed navigation above artboard/card stacking contexts on every page. */
 .home-hero-header,[data-node-label="Studio Header"],.relative.z-20:has(> .masthead-alignment) { z-index:1000!important; }
 .masthead-alignment::before { content:""; position:absolute; inset:0; z-index:-1; background:transparent;  pointer-events:none; }
-.masthead-alignment:is([data-scrolled=true], [data-light=true])::before {
+.masthead-alignment[data-light=true]:not([data-scrolled=true])::before {
   background:#fff;
   box-shadow:0 1px 0 #15151512, 0 6px 18px #15151508;
 }
@@ -11,11 +11,12 @@
 .masthead-alignment[data-scrolled=true] .header-contact { color:#fff; background:#171717; }
 .masthead-alignment[data-scrolled=true] [aria-label="Open menu"] { color:#171717; border-color:#b8b8b3; }
 .masthead-alignment[data-scrolled=true] [data-node-label="Omni Labs Brand Lockup"] img { filter:brightness(0) saturate(100%); }
-.masthead-alignment[data-dark-scroll=true][data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true]))::before { background:rgba(8,9,9,.62); box-shadow:none; -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
-.masthead-alignment[data-dark-scroll=true][data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) .header-nav-link { color:#fff; }
-.masthead-alignment[data-dark-scroll=true][data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) .header-contact { color:#151515; background:#fff; }
-.masthead-alignment[data-dark-scroll=true][data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) [aria-label="Open menu"] { color:#fff; border-color:#ddd; }
-.masthead-alignment[data-dark-scroll=true][data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) [data-node-label="Omni Labs Brand Lockup"] img { filter:none; }
+/* A transparent header adapts to light and dark sections as the page scrolls. */
+.masthead-alignment[data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) { mix-blend-mode:difference; }
+.masthead-alignment[data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) .header-nav-link { color:#fff; }
+.masthead-alignment[data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) .header-contact { color:#151515; background:#fff; }
+.masthead-alignment[data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) [aria-label="Open menu"] { color:#fff; border-color:#fff; }
+.masthead-alignment[data-scrolled=true]:not(:has(.header-dropdown-disclosure[data-open=true])) [data-node-label="Omni Labs Brand Lockup"] img { filter:brightness(0) invert(1); }
 .header-dropdown-trigger { position:relative; width:fit-content; white-space:nowrap; font-family:var(--omni-interface-font); font-weight:500; line-height:1; transition:opacity .16s ease; }
 .header-primary { display:flex; align-items:center; gap:28px; }
 .header-nav-link { display:block; padding-block:14px; color:var(--nura-white); font-size:14px; text-underline-offset:4px; }

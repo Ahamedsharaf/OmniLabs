@@ -8,6 +8,7 @@ import { BlockEditor, moveItem } from './blocks';
 import { Dialog, ImageControl, MediaLibrary, type PickImage } from './media';
 import { VisualEditor, type PageOption } from './visual';
 import { NavigationEditor } from './navigation';
+import { historyShortcut } from '../cms/shortcuts.mjs';
 import './studio.css';
 
 type Session = { authenticated: boolean; configured: boolean; setupReady: boolean };
@@ -213,6 +214,7 @@ function Studio({ exit }: { exit: () => void }) {
     setDocument(update(before));
   }
   function step(undo: boolean) {
+    if (busy) return;
     const from = undo ? previous.current : future.current;
     const to = undo ? future.current : previous.current;
     const snapshot = from.pop();
@@ -221,6 +223,18 @@ function Studio({ exit }: { exit: () => void }) {
       setDocument(snapshot);
     }
   }
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (busy) return;
+      const direction = historyShortcut(event);
+      if (direction) {
+        event.preventDefault();
+        step(direction === 'undo');
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [busy]);
   function changePage(pagePath: string, change: (page: PageEdit) => PageEdit) {
     changeSite(site => ({ ...site, pages: { ...site.pages, [pagePath]: change(site.pages[pagePath] ?? emptyPage) } }));
   }
@@ -329,8 +343,8 @@ function Studio({ exit }: { exit: () => void }) {
       <div className="save-status" aria-live="polite"><span data-dirty={dirty || state?.hasDraftChanges} />
         {state ? dirty ? 'Unsaved changes' : state.hasDraftChanges ? 'Draft saved' : state.publishedAt ? 'Published' : 'Ready to edit' : 'Loading website…'}</div>
       <div className="action-buttons">
-        <button type="button" aria-label="Undo change" onClick={() => step(true)} disabled={busy || !previous.current.length}>↶</button>
-        <button type="button" aria-label="Redo change" onClick={() => step(false)} disabled={busy || !future.current.length}>↷</button>
+        <button type="button" aria-label="Undo change" aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl+Z or ⌘Z)" onClick={() => step(true)} disabled={busy || !previous.current.length}>↶</button>
+        <button type="button" aria-label="Redo change" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" title="Redo (Ctrl+Y, Ctrl+Shift+Z or ⌘⇧Z)" onClick={() => step(false)} disabled={busy || !future.current.length}>↷</button>
         <button type="button" disabled={busy || !state || !dirty} onClick={() => void save(false)}>Save draft</button>
         <button type="button" className="primary" disabled={busy || !state || !(dirty || state.hasDraftChanges || !state.publishedAt)}
           onClick={() => void save(true)}>{busy ? 'Working…' : 'Publish'}</button>
@@ -344,7 +358,7 @@ function Studio({ exit }: { exit: () => void }) {
         <button type="button" className="quiet" aria-label="Dismiss notice" onClick={() => setNotice(null)}>×</button>
       </div></div>}
     {content && state ? <>
-      {nav === 'editor' && <VisualEditor key={activePath} site={content} path={activePath} pages={pages} selectPage={setPath} changePage={changePage} onPick={pickImage} />}
+      {nav === 'editor' && <VisualEditor key={activePath} site={content} path={activePath} pages={pages} selectPage={setPath} changePage={changePage} onPick={pickImage} onHistory={step} />}
       {nav === 'content' && <EntryEditor entries={content.entries} selected={selected} select={setSelected} update={updateEntry}
         add={() => setCreate(true)} remove={setRemove} preview={path => { setPath(path); setNav('editor'); }} onPick={pickImage}
         reorder={(from, to) => changeSite(site => ({ ...site, entries: moveItem(site.entries, from, to) }))} />}
