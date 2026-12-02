@@ -66,7 +66,7 @@
 }
 .industry-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .industry-pill-light { background: #fff; color: #171917; }
-.industry-pill-outline { border-color: #ffffff8c; color: #fff; }
+.industry-hero-actions .industry-pill-outline { border-color: #ffffff8c; color: #fff; }
 .industry-value {
   padding-block: clamp(42px, 6vw, 84px) clamp(52px, 7.5vw, 106px);
   background: var(--industry-ink);

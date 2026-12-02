@@ -14,7 +14,7 @@ function SiteNavigation({
     let frame = 0;
     const update = () => {
       frame = 0;
-      const hero = document.querySelector('.home-hero-frame');
+      const hero = document.querySelector('.home-hero-frame, .industry-hero');
       const header = document.querySelector('.masthead-alignment');
       const headerHeight = header?.getBoundingClientRect().height ?? 82;
       const pastHero = hero ? hero.getBoundingClientRect().bottom <= headerHeight + 1 : window.scrollY > 24;
