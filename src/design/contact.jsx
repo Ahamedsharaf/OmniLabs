@@ -21,7 +21,7 @@ function ContactPage() {
           <div className="contact-form-inner">
             {siteConfig.calUrl && (
               <section className="contact-booking" aria-labelledby="contact-booking-heading">
-                <h2 id="contact-booking-heading">Book a discovery call</h2>
+                <h2 id="contact-booking-heading">Let’s talk about your project</h2>
                 <ul className="discovery-prompts">
                   <li><strong>Creative</strong><span>Bring a product or campaign.</span></li>
                   <li><strong>Automation</strong><span>Bring a task your team repeats.</span></li>

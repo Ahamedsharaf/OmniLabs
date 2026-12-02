@@ -7,7 +7,7 @@ import { homeHero } from "../site/home-hero.mjs";
 import { SelectedProjects } from "./selected-projects";
 import { HomeIndustrySection } from "./industry-cards";
 
-const heroHeadline = ["Faster customer support", "for online stores."];
+const heroHeadline = ["Creative, AI agents, and software", "built around your business."];
 
 function Homepage() {
   return <div className="homepage" style={{ "--omni-paper": "#ffffff" }}>
@@ -26,7 +26,7 @@ function Homepage() {
           <span className="hero-line" data-node-label="Hero Second Line"><span>{heroHeadline[1]}</span></span>
         </h1>
         <div data-node-label="Hero Supporting Content" className="flex min-w-0 max-w-[380px] flex-col justify-self-end gap-5" data-artboard-style="ref-6">
-          <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">We connect an AI agent to your order system so shoppers can track deliveries, get answers about returns, and reach your team when they need help.</span>
+          <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">We create campaigns, automate everyday work, and build software that helps your business move forward.</span>
           <div data-node-label="Hero Actions" className="flex flex-wrap items-center gap-2" data-artboard-style="ref-8">
             <RouteAction data-node-label="Hero Contact Button" className="pill home-hero-booking" to="contact-page">
               <span data-node-label="Action Label">{discoveryCallLabel}</span>
@@ -38,7 +38,7 @@ function Homepage() {
 
     </div>
   </section>
-  <SelectedProjects title="Selected automation projects" />
+  <SelectedProjects title="Selected work" showOtherServices />
   <div data-node-label="Business Challenge Gallery" className="home-challenges" id="services">
     <div data-node-label="Challenge Gallery Content" className="flex w-full max-w-[1320px] flex-col mx-auto my-0 gap-[25px]" data-artboard-style="ref-16">
       <div data-node-label="Challenge Gallery Heading" className="flex flex-col items-start gap-2" data-artboard-style="ref-17">

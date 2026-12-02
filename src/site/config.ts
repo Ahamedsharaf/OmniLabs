@@ -9,4 +9,4 @@ export const siteConfig = {
   contactEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(import.meta.env.VITE_CONTACT_EMAIL || '') ? import.meta.env.VITE_CONTACT_EMAIL : undefined,
 };
 
-export const discoveryCallLabel = siteConfig.calUrl ? 'Book a discovery call' : 'Discuss your project';
+export const discoveryCallLabel = 'Let’s talk';
