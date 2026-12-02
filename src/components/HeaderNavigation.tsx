@@ -2,6 +2,8 @@ import { useContext, useEffect, useId, useRef, useState, type KeyboardEvent } fr
 import { RouteAction } from './RouteAction';
 import { SiteContent } from '../cms/context';
 import { primaryNavigation, type NavigationSection } from '../site/primary-navigation';
+import { routeForPath } from '../site/routes.mjs';
+import { useSite } from '../site/runtime';
 
 const contact: NavigationSection = {
   label: 'Let’s talk',
@@ -12,6 +14,7 @@ const contact: NavigationSection = {
 export function HeaderNavigation() {
   const id = useId();
   const { site } = useContext(SiteContent);
+  const currentPage = routeForPath(useSite().pathname)?.id;
   const extra = site.links?.filter(link => link.placement === 'header') ?? [];
   const [active, setActive] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -54,6 +57,7 @@ export function HeaderNavigation() {
     if (!links.length) {
       const isContact = to === contact.to;
       return <RouteAction key={to} to={to} className={isContact ? 'header-dropdown-trigger header-contact' : 'header-dropdown-trigger header-nav-link'}
+        aria-current={currentPage === to ? 'page' : undefined}
         data-node-label={isContact ? 'Masthead Contact Button' : 'Header Navigation Link'} onClick={() => setActive(null)}>
         <span className="header-nav-label">{label}</span>
       </RouteAction>;
@@ -116,7 +120,8 @@ export function HeaderNavigation() {
             setActive(open ? null : to);
           }}><span className="header-nav-label">{label}</span></button>
         ) : (
-          <RouteAction {...triggerProps} to={to} onClick={close}><span className="header-nav-label">{label}</span></RouteAction>
+          <RouteAction {...triggerProps} to={to} aria-current={currentPage === to ? 'page' : undefined}
+            onClick={close}><span className="header-nav-label">{label}</span></RouteAction>
         )}
         <div className="header-dropdown-panel" id={panelId} inert={!open}>
           <div className="header-dropdown-inner">
@@ -124,9 +129,10 @@ export function HeaderNavigation() {
               <div className="header-dropdown-main">
                 <div className="header-dropdown-grid">
                   {links.map(([name, target, description]) => (
-                    <RouteAction key={target} to={target} className="header-dropdown-link" onClick={close}>
+                    <RouteAction key={target} to={target} className="header-dropdown-link"
+                      aria-current={currentPage === target ? 'page' : undefined} onClick={close}>
                       <span className="header-dropdown-name">{name}</span>
-                      <span className="header-dropdown-description">{description}</span>
+                      {description && <span className="header-dropdown-description">{description}</span>}
                     </RouteAction>
                   ))}
 

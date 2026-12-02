@@ -4,22 +4,20 @@ import { industryPages } from "../site/industry-data.mjs";
 
 export function IndustryCards({ ids = Object.keys(industryPages) }) {
   return (
-    <div className="industry-card-grid">
+    <ul className="industry-card-grid industry-directory" role="list">
       {ids.map(id => {
         const industry = industryPages[id];
         return (
-          <RouteAction key={id} to={id} className="industry-card">
-            <Artwork image={industry.image} data-node-label="Industry card image" className="industry-card-image"
-              sizes="(max-width: 620px) calc(100vw - 44px), (max-width: 900px) 46vw, 420px" />
-            <div className="industry-card-copy">
-              <h3>{industry.name}</h3>
-              <p>{industry.title}</p>
-            </div>
-            <span className="industry-card-arrow" aria-hidden="true">→</span>
-          </RouteAction>
+          <li key={id}>
+            <RouteAction to={id} className="industry-directory-link">
+              <Artwork image={industry.image} data-node-label="Industry card image" className="industry-directory-image"
+                sizes="(max-width: 620px) 92vw, (max-width: 920px) 46vw, 440px" />
+              <span>{industry.name}</span>
+            </RouteAction>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
 
@@ -28,8 +26,8 @@ export function HomeIndustrySection() {
     <section className="industry-page industry-home" aria-labelledby="home-industries-heading">
       <div className="industry-wrap">
         <div className="industry-section-heading">
-          <h2 id="home-industries-heading">Find a starting point for your industry</h2>
-          <RouteAction to="industries" className="text-link">Explore all industries <span aria-hidden="true">→</span></RouteAction>
+          <h2 id="home-industries-heading">Industries</h2>
+          <RouteAction to="industries" className="text-link">All industries</RouteAction>
         </div>
         <IndustryCards ids={["retail", "hospitality", "realestate"]} />
       </div>

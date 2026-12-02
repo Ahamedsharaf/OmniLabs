@@ -26,10 +26,7 @@ function Homepage() {
           <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">We produce AI campaigns, build agents for everyday work, and develop software around your operations.</span>
           <div data-node-label="Hero Actions" className="flex flex-wrap items-center gap-2" data-artboard-style="ref-8">
             <RouteAction data-node-label="Explore Solutions Button" className="inline-flex w-fit min-h-[46px] shrink-0 justify-center items-center [background-color:var(--nura-white)] border-t border-b border-l border-r [color:var(--nura-ink)] text-[13px] font-medium leading-none rounded-full px-[17px] py-0 gap-2 border-transparent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="solutions" data-artboard-style="ref-9">
-              <span data-node-label="Action Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-none tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-nowrap" data-artboard-style="ref-10">Explore our solutions</span>
-              <div data-node-label="Action Arrow Icon" className="size-[15px] block aspect-[1] shrink-0" data-wonder-svg-host="true">
-                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><line x1="12" y1="5" x2="12" y2="19" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></line><polyline points="19 12 12 19 5 12" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2px"></polyline></svg>
-              </div>
+              <span data-node-label="Action Label" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-none tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-nowrap" data-artboard-style="ref-10">Our solutions</span>
             </RouteAction><RouteAction data-node-label="Hero Contact Button" className="inline-flex w-fit min-h-[46px] shrink-0 justify-center items-center border-t [border-top-color:var(--omni-light-copy)] border-b [border-bottom-color:var(--omni-light-copy)] border-l [border-left-color:var(--omni-light-copy)] border-r [border-right-color:var(--omni-light-copy)] [color:var(--nura-white)] text-[13px] font-medium leading-none rounded-full px-[17px] py-0 gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)]" to="contact-page" data-artboard-style="ref-11">
               <span data-node-label="Action Label" className="w-fit [color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-[13px] font-medium not-italic [-webkit-font-smoothing:antialiased] leading-none tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-nowrap" data-artboard-style="ref-12">Let’s talk</span>
             </RouteAction>
@@ -196,7 +193,7 @@ function Homepage() {
           <div className="feature-showcase-content">
             <h3>Give routine requests<br />a clear next step.</h3>
             <p>Answer common questions, route exceptions, and send your team the context to act.</p>
-            <RouteAction to="agents" className="feature-showcase-link">Explore automation</RouteAction>
+            <RouteAction to="agents" className="feature-showcase-link">AI agents & automation</RouteAction>
           </div>
         </article>
         <article className="feature-showcase-card feature-showcase-card--creative">
@@ -204,7 +201,7 @@ function Homepage() {
           <div className="feature-showcase-content">
             <h3>Build a campaign<br />around one clear idea.</h3>
             <p>Develop the story, produce the assets, and adapt them for the channels your customers use.</p>
-            <RouteAction to="creative" className="feature-showcase-link">Explore creative marketing</RouteAction>
+            <RouteAction to="creative" className="feature-showcase-link">AI creative & marketing</RouteAction>
           </div>
         </article>
       </div>

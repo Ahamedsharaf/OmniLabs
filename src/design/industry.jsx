@@ -10,13 +10,12 @@ function IndustryIndex() {
       <SiteNavigation light />
       <div className="industry-wrap">
         <header className="industry-index-heading">
-          <h1 tabIndex={-1}>Industries</h1>
-          <p>Explore how campaigns, AI assistants, and custom software can help with the work your team does every day.</p>
+          <h1 id="industry-directory-heading" tabIndex={-1}>Industries</h1>
+          <p>Campaigns, customer support, and business software for the way your industry works.</p>
         </header>
-        <section aria-labelledby="industry-directory-heading">
-          <h2 id="industry-directory-heading" className="industry-directory-heading">Explore by industry</h2>
+        <nav aria-labelledby="industry-directory-heading">
           <IndustryCards />
-        </section>
+        </nav>
       </div>
     </div>
   );
@@ -27,80 +26,48 @@ function IndustryPage({ pageKey }) {
   if (!industry) return <IndustryIndex />;
 
   return (
-    <article className="industry-page">
-      <section className="industry-hero" aria-labelledby="industry-title">
-        <SiteNavigation darkScroll />
-        <Artwork image={industry.image} className="industry-hero-image" data-node-label="Industry hero image" sizes="100vw" eager />
-        <div className="industry-wrap industry-hero-copy">
-          <RouteAction to="industries" className="industry-return">
-            <span aria-hidden="true">←</span> Industries
-          </RouteAction>
-          <h1 id="industry-title" tabIndex={-1}>{industry.name}</h1>
-          <p>{industry.intro}</p>
-          <div className="industry-hero-actions">
-            <a href="#industry-workflow-title" className="pill industry-pill-light">Explore workflows</a>
-            <RouteAction to="contact-page" className="pill industry-pill-outline">Discuss a project</RouteAction>
-          </div>
+    <article className="industry-page industry-detail">
+      <SiteNavigation light />
+      <header className="industry-wrap industry-hero">
+        <div className="industry-hero-copy">
+          <p className="industry-label"><RouteAction to="industries">Industries</RouteAction><span>{industry.name}</span></p>
+          <h1 id="industry-title" tabIndex={-1}>{industry.title}</h1>
+          <p className="industry-hero-intro">{industry.intro}</p>
         </div>
+        <Artwork image={industry.image} className="industry-hero-image" data-node-label="Industry hero image"
+          sizes="(max-width: 760px) 92vw, (max-width: 1440px) 50vw, 700px" eager />
+      </header>
+
+      <section className="industry-wrap industry-workflow" aria-labelledby="industry-workflow-title">
+        <h2 id="industry-workflow-title">{industry.workflowTitle}</h2>
+        <ul className="industry-workflow-rows" role="list">
+          {industry.workflow.map(([title, description]) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="industry-value" aria-labelledby="industry-value-title">
-        <div className="industry-wrap industry-value-layout">
-          <h2 id="industry-value-title">{industry.title}</h2>
-          <ul className="industry-outcomes" role="list">
-            {industry.outcomes.map(([title, description]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="industry-workflow" aria-labelledby="industry-workflow-title">
-        <div className="industry-wrap">
-          <div className="industry-workflow-layout">
+      {industry.example && (
+        <section className="industry-example" aria-labelledby="industry-example-title">
+          <div className="industry-wrap industry-example-layout">
             <div>
-              <h2 id="industry-workflow-title">{industry.workflowTitle}</h2>
-              <p className="industry-workflow-intro">{industry.workflowIntro}</p>
-              <ul className="industry-workflow-rows" role="list">
-                {industry.workflow.map(([title, description]) => (
-                  <li key={title}>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </li>
-                ))}
-              </ul>
+              <p className="industry-example-label">Example</p>
+              <h2 id="industry-example-title">{industry.example.title}</h2>
             </div>
-            <figure className="industry-example">
-              <figcaption>
-                <span>Example workflow</span>
-                <h3>{industry.example.title}</h3>
-              </figcaption>
-              <ol className="industry-example-steps" role="list">
-                {industry.example.steps.map(([label, detail]) => (
-                  <li key={label}>
-                    <strong>{label}</strong>
-                    <p>{detail}</p>
-                  </li>
-                ))}
-              </ol>
-              <div className="industry-example-measure">
-                <strong>What to measure</strong>
-                <p>{industry.measure}</p>
-              </div>
-            </figure>
+            <ol className="industry-example-steps">
+              {industry.example.steps.map(([label, detail]) => (
+                <li key={label}>
+                  <h3>{label}</h3>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="industry-next">
-            <div>
-              <h2>Start with one workflow</h2>
-              <p>Bring a bottleneck, a backlog, or a process your team repeats every week. We’ll help you plan where to start.</p>
-            </div>
-            <RouteAction to="contact-page" className="pill pill-dark">Talk through your workflow</RouteAction>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
     </article>
   );
 }

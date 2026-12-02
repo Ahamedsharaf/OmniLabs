@@ -41,7 +41,7 @@ function BlogPage() {
             <p>Try out-of-date information, ambiguous requests, and missing details. Compare response time, repeat enquiries, and the quality of handoffs before expanding the workflow.</p>
           </section>
           <div className="journal-action">
-            <RouteAction to="automation-case-studies" className="pill pill-dark">Explore automation projects</RouteAction>
+            <RouteAction to="automation-case-studies" className="pill pill-dark">Automation projects</RouteAction>
           </div>
         </div>
       </div>

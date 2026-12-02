@@ -95,7 +95,7 @@ function ProjectCollections() {
       <div className="industry-wrap">
         <header className="industry-index-heading">
           <h1 tabIndex={-1}>Projects</h1>
-          <p>Explore the campaigns, AI workflows, and software we design and build.</p>
+          <p>Campaigns, automation, and software by Orsen Labs.</p>
         </header>
         <div className="industry-card-grid">
           {projectCollectionPreviews.map(({ id, image, description }) => {
@@ -108,7 +108,6 @@ function ProjectCollections() {
                   <h2>{collection.title}</h2>
                   <p>{description}</p>
                 </div>
-                <span className="industry-card-arrow" aria-hidden="true">→</span>
               </RouteAction>
             );
           })}

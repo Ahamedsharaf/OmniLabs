@@ -1,6 +1,7 @@
 import { portfolioCollections } from './portfolio-collections';
+import { industryPages } from './industry-data.mjs';
 
-type MenuLink = readonly [label: string, to: string, description: string];
+type MenuLink = readonly [label: string, to: string, description?: string];
 export type NavigationSection = {
   label: string;
   to: string;
@@ -28,14 +29,7 @@ export const primaryNavigation: readonly NavigationSection[] = [
   {
     label: 'Industries',
     to: 'industries',
-    links: [
-      ['Retail & E-commerce', 'retail', 'Connect product content, customer support, and retail operations.'],
-      ['Hospitality & Travel', 'hospitality', 'Connect discovery, bookings, and service across the guest journey.'],
-      ['Real Estate', 'realestate', 'Give prospects clearer information and teams a connected sales workflow.'],
-      ['Professional Services', 'professional', 'Bring client communication, internal knowledge, and delivery together.'],
-      ['Growing Businesses', 'growing', 'Connect more of your business as your team grows.'],
-      ['Enterprise Teams', 'enterprise', 'Plan AI adoption around business objectives and existing systems.'],
-    ],
+    links: Object.entries(industryPages).map(([id, industry]) => [industry.name, id]),
   },
   {
     label: 'Blog',
