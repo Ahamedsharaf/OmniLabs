@@ -4,7 +4,7 @@ const services = {
   software: 'Applications & Business Software',
 };
 
-export function structuredData(route, origin) {
+export function structuredDataJson(route, origin) {
   if (!route) return '';
   const url = new URL(route.path, origin).href;
   const organizationId = new URL('/#organization', origin).href;
@@ -20,6 +20,10 @@ export function structuredData(route, origin) {
   } else {
     return '';
   }
-  const payload = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
-  return `<script type="application/ld+json">${payload}</script>`;
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
+
+export function structuredData(route, origin) {
+  const payload = structuredDataJson(route, origin);
+  return payload ? `<script id="site-schema" type="application/ld+json">${payload}</script>` : '';
 }

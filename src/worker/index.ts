@@ -81,7 +81,7 @@ async function renderContent(request: Request, url: URL, env: Env, site: SiteDoc
     .on('title', { element: element => { element.setInnerContent(title); } })
     .on('meta[name="description"], meta[property="og:description"]', { element: element => { element.setAttribute('content', description); } })
     .on('meta[property="og:title"]', { element: element => { element.setAttribute('content', title); } })
-    .on('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], script[type="application/ld+json"]', { element: element => { element.remove(); } })
+    .on('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], #site-schema', { element: element => { element.remove(); } })
     .on('head', { element: element => { element.append(info, { html: true }); } });
   if (pathname === '/' && (preview || Object.values(site.pages['/']?.nodes ?? {}).some(node => node.media))) {
     rewriter.on('link[data-home-hero]', { element: element => { element.remove(); } });

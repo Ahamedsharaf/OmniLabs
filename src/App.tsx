@@ -6,6 +6,8 @@ import { RouteAction } from './components/RouteAction';
 import { RuntimeContext, type Overlay } from './site/runtime';
 import { routeForPath } from './site/routes.mjs';
 import { siteConfig } from './site/config';
+import { defaultSocialImage } from './site/social-images.mjs';
+import { structuredDataJson } from './site/structured-data.mjs';
 import { usePageMotion } from './components/usePageMotion';
 import assets from './site/assets.json';
 import { getPreparedView, loadPageView, type PageView } from './site/page-views';
@@ -105,8 +107,19 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
     values.forEach(([selector,value])=>document.querySelector(selector)?.setAttribute('content',value));
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',new URL(route.path,siteConfig.siteUrl).href);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',new URL(route.path,siteConfig.siteUrl).href);
-    const cover = content.pages[route.path]?.socialImage?.src || route.entry?.cover?.src || '/images/business-workspace-1672.webp';
+    const cover = content.pages[route.path]?.socialImage?.src || route.entry?.cover?.src || defaultSocialImage(route.id);
     document.querySelector('meta[property="og:image"]')?.setAttribute('content',new URL(cover,siteConfig.siteUrl).href);
+    const schema = structuredDataJson(route, siteConfig.siteUrl);
+    const schemaNode = document.getElementById('site-schema');
+    if (schema) {
+      const script = schemaNode ?? document.createElement('script');
+      script.id = 'site-schema';
+      script.setAttribute('type', 'application/ld+json');
+      script.textContent = schema;
+      if (!schemaNode) document.head.appendChild(script);
+    } else {
+      schemaNode?.remove();
+    }
     if (lastNavigation.current === navigation) return;
     lastNavigation.current = navigation;
     if (restoreY !== undefined) {
