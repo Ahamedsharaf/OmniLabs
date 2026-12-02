@@ -29,7 +29,7 @@ export const primaryNavigation: readonly NavigationSection[] = [
   {
     label: 'Industries',
     to: 'industries',
-    links: Object.entries(industryPages).map(([id, industry]) => [industry.name, id]),
+    links: Object.entries(industryPages).map(([id, industry]) => [industry.name, id, industry.menuDescription]),
   },
   {
     label: 'Blog',

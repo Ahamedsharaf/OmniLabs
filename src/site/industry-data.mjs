@@ -1,6 +1,7 @@
 export const industryPages = {
   retail: {
     name: 'Retail & e-commerce',
+    menuDescription: 'Connect product content, customer support, and retail operations.',
     image: 'industry-retail',
     title: 'Better support for busy stores.',
     intro: 'Help shoppers choose a product, track a delivery, or start a return. Give your team one place to handle the exceptions.',
@@ -12,6 +13,7 @@ export const industryPages = {
   },
   hospitality: {
     name: 'Hospitality & travel',
+    menuDescription: 'Connect discovery, bookings, and service across the guest journey.',
     image: 'industry-hospitality',
     title: 'Good service before check-in.',
     intro: 'Help guests choose a stay, find their booking details, and get the right arrival instructions.',
@@ -23,6 +25,7 @@ export const industryPages = {
   },
   realestate: {
     name: 'Real estate',
+    menuDescription: 'Give prospects clearer information and teams a connected sales workflow.',
     image: 'industry-realestate',
     title: 'From listing to viewing.',
     intro: 'Give buyers and tenants the information they need and help agents follow up while the property is still available.',
@@ -34,6 +37,7 @@ export const industryPages = {
   },
   professional: {
     name: 'Professional services',
+    menuDescription: 'Bring client communication, internal knowledge, and delivery together.',
     image: 'industry-business',
     title: 'Get a client brief ready to review.',
     intro: 'Collect the requirements and documents your team needs in one place, then send the brief to the right person.',
@@ -45,6 +49,7 @@ export const industryPages = {
   },
   growing: {
     name: 'Growing businesses',
+    menuDescription: 'Connect more of your business as your team grows.',
     image: 'creative-workspace',
     title: 'Handle more enquiries with the team you have.',
     intro: 'Connect the campaigns that bring in leads with the tools your team uses to answer and follow up.',
@@ -56,6 +61,7 @@ export const industryPages = {
   },
   enterprise: {
     name: 'Enterprise teams',
+    menuDescription: 'Plan AI adoption around business objectives and existing systems.',
     image: 'studio-conversation',
     title: 'AI that fits the systems you run.',
     intro: 'Connect approved data and existing tools. Set what the assistant can do, who can approve an exception, and what gets recorded.',
