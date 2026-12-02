@@ -4,17 +4,21 @@
 .home-hero-header,[data-node-label="Studio Header"],.relative.z-20:has(> .masthead-alignment) { z-index:1000!important; }
 .masthead-alignment::before {
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:rgba(8,8,8,.1);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  background:#151515;
   transition:background-color .24s ease;
 }
-.masthead-alignment:is([data-scrolled=true], [data-light=true])::before {
+.masthead-alignment[data-light=true]::before { background:#fafafa; }
+.masthead-alignment:is([data-scroll-state=hero], [data-scroll-state=page])::before {
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.masthead-alignment[data-scroll-state=hero]::before { background:rgba(8,8,8,.1); }
+.masthead-alignment[data-scroll-state=page]::before {
   background:rgba(250,250,250,.84);
 }
-.masthead-alignment[data-scrolled=true] .header-nav-link { color:#171717; }
-.masthead-alignment[data-scrolled=true] .header-contact { color:#fff; background:#171717; }
-.masthead-alignment[data-scrolled=true] [aria-label="Open menu"] { color:#171717; border-color:#b8b8b3; }
-.masthead-alignment[data-scrolled=true] [data-node-label="Omni Labs Brand Lockup"] img { filter:brightness(0) saturate(100%); }
+.masthead-alignment[data-scroll-state=page] .header-nav-link { color:#171717; }
+.masthead-alignment[data-scroll-state=page] .header-contact { color:#fff; background:#171717; }
+.masthead-alignment[data-scroll-state=page] [aria-label="Open menu"] { color:#171717; border-color:#b8b8b3; }
+.masthead-alignment[data-scroll-state=page] [data-node-label="Omni Labs Brand Lockup"] img { filter:brightness(0) saturate(100%); }
 .header-dropdown-trigger { position:relative; width:fit-content; white-space:nowrap; font-family:var(--omni-interface-font); font-weight:500; line-height:1; transition:opacity .16s ease; }
 .header-primary { display:flex; align-items:center; gap:28px; }
 .header-nav-link { display:block; padding-block:14px; color:var(--nura-white); font-size:14px; text-underline-offset:4px; }

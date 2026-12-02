@@ -3,29 +3,6 @@ import { RouteAction } from "../components/RouteAction";
 import { industryPages } from "../site/industry-data.mjs";
 import { SiteNavigation } from "./navigation";
 import { IndustryCards } from "./industry-cards";
-import { ProjectArtwork } from "./selected-projects";
-import { automationProjects } from "../site/automation-projects.mjs";
-import { bluenetProject } from "../site/software-projects.mjs";
-
-function IndustryProject({ projectId }) {
-  const software = projectId === bluenetProject.id;
-  const project = software ? bluenetProject : automationProjects.find(item => item.id === projectId);
-  return (
-    <section className="industry-project" aria-labelledby="industry-project-heading">
-      <div className="industry-wrap industry-project-layout">
-        <div className="industry-project-copy">
-          <p className="industry-project-label">{software ? project.name : project.partner} · {software ? "Business software" : "Automation"}</p>
-          <h2 id="industry-project-heading">{project.headline}</h2>
-          <p>{project.summary}</p>
-          <RouteAction to={project.id} className="text-link">Read the project story <span aria-hidden="true">→</span></RouteAction>
-        </div>
-        {software
-          ? <img className="industry-project-image" {...project.image} loading="lazy" decoding="async" />
-          : <ProjectArtwork project={project} />}
-      </div>
-    </section>
-  );
-}
 
 function IndustryIndex() {
   return (
@@ -81,8 +58,6 @@ function IndustryPage({ pageKey }) {
         </div>
       </section>
 
-      <IndustryProject projectId={industry.project} />
-
       <section className="industry-workflow" aria-labelledby="industry-workflow-title">
         <div className="industry-wrap">
           <div className="industry-workflow-layout">
@@ -124,15 +99,6 @@ function IndustryPage({ pageKey }) {
             </div>
             <RouteAction to="contact-page" className="pill pill-dark">Talk through your workflow</RouteAction>
           </div>
-        </div>
-      </section>
-      <section className="industry-related" aria-labelledby="industry-related-heading">
-        <div className="industry-wrap">
-          <div className="industry-section-heading">
-            <h2 id="industry-related-heading">Explore other industries</h2>
-            <RouteAction to="industries" className="text-link">See all industries <span aria-hidden="true">→</span></RouteAction>
-          </div>
-          <IndustryCards ids={industry.related} />
         </div>
       </section>
     </article>

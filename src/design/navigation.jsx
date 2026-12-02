@@ -8,17 +8,21 @@ function SiteNavigation({
   light = false,
   darkScroll = false
 }) {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrollState, setScrollState] = useState("top");
   const [portalReady, setPortalReady] = useState(false);
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (window.scrollY <= 0) {
+        setScrollState("top");
+        return;
+      }
       const hero = document.querySelector('.home-hero-frame, .industry-hero');
       const header = document.querySelector('.masthead-alignment');
       const headerHeight = header?.getBoundingClientRect().height ?? 82;
-      const pastHero = hero ? hero.getBoundingClientRect().bottom <= headerHeight + 1 : window.scrollY > 24;
-      setScrolled(pastHero);
+      const overHero = hero && hero.getBoundingClientRect().bottom > headerHeight + 1;
+      setScrollState(overHero ? "hero" : "page");
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -31,7 +35,7 @@ function SiteNavigation({
       window.removeEventListener("resize", schedule);
     };
   }, []);
-  const header = <div data-node-label="Masthead Alignment" data-light={light} data-scrolled={scrolled} data-dark-scroll={darkScroll} className="masthead-alignment group/site-nav flex w-full max-w-[1320px] min-h-[77px] justify-between items-center mx-auto my-0 gap-3 max-[1100px]:min-h-[66px]">
+  const header = <div data-node-label="Masthead Alignment" data-light={light} data-scroll-state={scrollState} data-dark-scroll={darkScroll} className="masthead-alignment group/site-nav flex w-full max-w-[1320px] min-h-[77px] justify-between items-center mx-auto my-0 gap-3 max-[1100px]:min-h-[66px]">
           <RouteAction data-node-label="Omni Labs Brand Lockup" className="flex w-fit shrink-0 items-center [color:var(--nura-white)] [font-family:var(--omni-interface-font)] gap-[5px] cursor-pointer transition-opacity hover:opacity-85 active:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--omni-spruce)] group-data-[light=true]/site-nav:[color:var(--nura-ink)]" to="home" aria-label={"Orsen Labs home"}>
             <img data-node-label="Omni Labs Logo" src={light ? "/images/orsen-logo-black-640-v1.webp" : "/images/orsen-logo-white-640-v1.webp"} alt="Orsen Labs" width="640" height="111" fetchPriority="high" className="block h-auto object-contain" />
           </RouteAction>
