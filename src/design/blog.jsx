@@ -117,6 +117,7 @@ function SoftwareStoryPage() {
           <p className="software-story-name">{bluenetProject.name}</p>
           <h1 tabIndex={-1}>{bluenetProject.headline}</h1>
           <p>{bluenetProject.summary}</p>
+          <a className="project-story-back" href={bluenetProject.liveUrl}>Open BlueNet</a>
         </header>
         <figure className="project-story-hero">
           <img {...bluenetProject.image} fetchPriority="high" decoding="async" />
@@ -134,6 +135,10 @@ function SoftwareStoryPage() {
             </section>
             <section>
               <h2>What the app delivers</h2>
+              <figure className="software-case-preview">
+                <img {...bluenetProject.screenshot} loading="lazy" decoding="async" />
+                <figcaption>BlueNet separates the public market from the fisherman’s workspace.</figcaption>
+              </figure>
               <p>Buyers can browse and order in one place. Sellers can track listings and orders from their own workspace, while administrators can verify sellers and moderate listings.</p>
             </section>
           </div>

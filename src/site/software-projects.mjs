@@ -2,6 +2,13 @@ export const bluenetProject = {
   id: 'project-bluenet',
   path: '/portfolio/software/bluenet',
   name: 'Bluenet',
+  liveUrl: 'https://bluenet.ahamedsaraf18.workers.dev/',
+  screenshot: {
+    src: '/images/bluenet-marketplace-preview.webp',
+    width: 1100,
+    height: 720,
+    alt: 'BlueNet homepage with a coastal hero and separate paths for buyers and fishermen',
+  },
   image: {
     src: '/images/bluenet-coastal-fishing.webp',
     width: 1536,

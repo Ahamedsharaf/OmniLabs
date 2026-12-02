@@ -1216,3 +1216,10 @@ small,.subtle {
     white-space: nowrap;
   }
 }
+
+.inquiry-inbox-entry { margin-bottom: 16px; overflow-wrap: anywhere; }
+.inquiry-inbox-entry h2 { margin: 0 0 4px; }
+.inquiry-inbox-entry dl { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.inquiry-inbox-entry dt { font-weight: 600; }
+.inquiry-inbox-entry dd { margin: 0; }
+.inquiry-inbox-message { white-space: pre-wrap; }

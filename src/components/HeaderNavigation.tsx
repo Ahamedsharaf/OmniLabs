@@ -2,7 +2,7 @@ import { useContext, useEffect, useId, useRef, useState, type KeyboardEvent } fr
 import { RouteAction } from './RouteAction';
 import { SiteContent } from '../cms/context';
 import { primaryNavigation, type NavigationSection } from '../site/primary-navigation';
-import { automationCallLabel } from '../site/config';
+import { discoveryCallLabel } from '../site/config';
 import { routeForPath } from '../site/routes.mjs';
 import { useSite } from '../site/runtime';
 
@@ -155,6 +155,6 @@ export function HeaderNavigation() {
           <a key={link.id} className="cms-header-extra-link" href={link.href}>{link.label}</a>)}</div>
       </details>}
     </nav>
-    {renderSection(currentPage === 'home' ? { ...contact, label: automationCallLabel } : contact)}
+    {renderSection(currentPage === 'home' ? { ...contact, label: discoveryCallLabel } : contact)}
   </>;
 }

@@ -1,59 +1,81 @@
-import { useId, useRef, useState, useEffect, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { siteConfig } from '../site/config';
+import { inquiryServices } from '../site/inquiries';
 import { RouteAction } from './RouteAction';
-type Inquiry={name:string;email:string;company:string;service:string;details:string};
-type Props={screen?:string;embedded?:boolean};
-const services:{[key:string]:string}={creative:'AI Creative & Marketing',agents:'AI Agents & Automation',software:'Applications & Business Software'};
-export function ContactForm({screen='home',embedded=false}:Props) {
-  const id=useId(), form=useRef<HTMLFormElement>(null),reviewRef=useRef<HTMLElement>(null);
-  const [review,setReview]=useState<Inquiry|null>(null);
-  const [status,setStatus]=useState<'idle'|'sending'|'sent'|'error'>('idle');
-  useEffect(()=>{if(review)reviewRef.current?.focus();},[review]);
-  function prepare(event:FormEvent<HTMLFormElement>) {
-    event.preventDefault(); const data=new FormData(event.currentTarget);
-    const inquiry = Object.fromEntries(['name','email','company','service','details'].map(k=>[k,String(data.get(k)||'').trim()])) as Inquiry;
-    const emptyField = (['name', 'details'] as const).find(field => !inquiry[field]);
-    if (emptyField) {
-      const field = event.currentTarget.elements.namedItem(emptyField);
-      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
-        field.setCustomValidity(emptyField === 'name' ? 'Enter your name.' : 'Enter your project details.');
-        field.reportValidity();
-      }
-      return;
-    }
-    setReview(inquiry);
-    setStatus('idle');
-  }
-  async function send() {
-    if(!siteConfig.contactEndpoint || !review || status==='sending')return;
+
+type Props = { screen?: string; embedded?: boolean };
+
+export function ContactForm({ screen = 'home', embedded = false }: Props) {
+  const id = useId();
+  const attempt = useRef<string | null>(null);
+  const pending = useRef(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending.current) return;
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+    attempt.current ??= crypto.randomUUID();
+    pending.current = true;
     setStatus('sending');
+    setError('');
     try {
-      const response=await fetch(siteConfig.contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(review),signal:AbortSignal.timeout(15000)});
-      if(!response.ok)throw new Error('Delivery failed');setStatus('sent');
-    } catch {setStatus('error');}
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...values, id: attempt.current }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json() as { received?: unknown; error?: unknown } | null;
+      if (!response.ok || result?.received !== true) {
+        setError(typeof result?.error === 'string' ? result.error : 'Your inquiry could not be sent. Please try again.');
+        setStatus('error');
+        return;
+      }
+      form.reset();
+      attempt.current = null;
+      setStatus('sent');
+    } catch {
+      setError('We couldn’t confirm your inquiry. Try sending again.');
+      setStatus('error');
+    } finally {
+      pending.current = false;
+    }
   }
-  return <form ref={form} className={`inquiry-form ${embedded?'inquiry-embedded':''}`} onSubmit={prepare} onInput={event => {
-    const field = event.target;
-    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity('');
+
+  return <form className={`inquiry-form ${embedded ? 'inquiry-embedded' : ''}`} onSubmit={send} onInput={() => {
+    attempt.current = null;
+    if (status === 'sent' || status === 'error') setStatus('idle');
   }}>
-    {!embedded && <div className="inquiry-head"><h2 id="contact-dialog-title">Start a conversation.</h2><p>Tell us what you’re working on and where you could use our help.</p><RouteAction to="dismiss" className="circle-button inquiry-close" data-dialog-close aria-label="Close contact form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></RouteAction></div>}
-    <div className="inquiry-fields">
+    {!embedded && <div className="inquiry-head">
+      <h2 id="contact-dialog-title">Send a project inquiry</h2>
+      <p>Tell us what you’re working on and where you could use our help.</p>
+      <RouteAction to="dismiss" className="circle-button inquiry-close" data-dialog-close aria-label="Close contact form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </RouteAction>
+    </div>}
+    <fieldset className="inquiry-fields" disabled={status === 'sending'} aria-label="Project inquiry">
       <div className="inquiry-identity">
-        <label htmlFor={`${id}-name`}>Name<input id={`${id}-name`} name="name" placeholder={embedded?'Your name':'Full name'} autoComplete="name" required maxLength={160}/></label>
-        <label htmlFor={`${id}-email`}>Work email<input id={`${id}-email`} name="email" type="email" placeholder={embedded?'you@company.com':'Work email address'} autoComplete="email" required maxLength={254}/></label>
+        <label htmlFor={`${id}-name`}>Name<input id={`${id}-name`} name="name" autoComplete="name" required maxLength={160} /></label>
+        <label htmlFor={`${id}-email`}>Work email<input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       </div>
-      {embedded && <label htmlFor={`${id}-company`}>Company<input id={`${id}-company`} name="company" placeholder="Company name" autoComplete="organization" maxLength={200}/></label>}
-      <label htmlFor={`${id}-service`}>{embedded?'Service':'I’m interested in'}<select id={`${id}-service`} name="service" defaultValue={Object.hasOwn(services,screen)?screen:''}><option value="">{embedded?'Choose a service':'Choose a solution'}</option>{Object.entries(services).map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
-      <label className="inquiry-details" htmlFor={`${id}-details`}>Project details<textarea id={`${id}-details`} name="details" placeholder="What would you like to build or improve?" rows={4} required maxLength={8000}/></label>
+      {embedded && <label htmlFor={`${id}-company`}>Company<input id={`${id}-company`} name="company" autoComplete="organization" maxLength={200} /></label>}
+      <label htmlFor={`${id}-service`}>Service<select id={`${id}-service`} name="service" defaultValue={Object.hasOwn(inquiryServices, screen) ? screen : ''}>
+        <option value="">Help me choose</option>
+        {Object.entries(inquiryServices).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+      </select></label>
+      <label htmlFor={`${id}-budget`}>Budget (optional)<input id={`${id}-budget`} name="budget" placeholder="Range and currency" maxLength={100} /></label>
+      <label htmlFor={`${id}-timeline`}>Timeline (optional)<input id={`${id}-timeline`} name="timeline" placeholder="Target date or timeframe" maxLength={100} /></label>
+      <label className="inquiry-details" htmlFor={`${id}-details`}>Project details<textarea id={`${id}-details`} name="details" placeholder="What would you like to build or improve?" rows={4} required maxLength={4000} /></label>
+      <div hidden><input name="website" tabIndex={-1} autoComplete="off" aria-label="Leave blank" /></div>
+    </fieldset>
+    <div className="inquiry-actions">
+      <button type="submit" className="pill pill-dark" disabled={status === 'sending' || status === 'sent'}>{status === 'sending' ? 'Sending…' : 'Send inquiry'}</button>
+      {siteConfig.contactEmail && <a className="booking-link" href={`mailto:${siteConfig.contactEmail}`}>Email us</a>}
     </div>
-    <div className="inquiry-actions"><button type="submit" className="pill pill-dark" disabled={status==='sending'}>Review inquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>{siteConfig.contactEmail&&<a className="booking-link" href={`mailto:${siteConfig.contactEmail}`}>Email us</a>}</div>
-    {!siteConfig.contactEndpoint && <p className="delivery-note">Online inquiry delivery is not connected yet. You can review your details here.</p>}
-    {review && <section className="inquiry-review" ref={reviewRef} tabIndex={-1} aria-label="Inquiry review"><h3>Review your inquiry</h3><dl>{[['Name',review.name],['Work email',review.email],['Company',review.company],['Service',services[review.service]||'To discuss'],['Project',review.details]].filter(([,v])=>v).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-      <button type="button" className="text-link" disabled={status==='sending'} onClick={()=>{setReview(null);setStatus('idle');form.current?.querySelector<HTMLInputElement>('input')?.focus();}}>Edit details</button>
-      {siteConfig.contactEndpoint && status!=='sent' && <button type="button" className="pill pill-dark" disabled={status==='sending'} onClick={send}>{status==='sending'?'Sending…':'Send inquiry'}</button>}
-      {status==='sent' && <p role="status">Your inquiry was accepted by the connected service.</p>}
-      {status==='error' && <p role="alert">Your inquiry could not be sent. Please try again.</p>}
-      {!siteConfig.contactEndpoint && <p role="status">Nothing has been sent. Your details remain in this page.</p>}
-    </section>}
+    {status === 'sent' && <p className="inquiry-status" role="status">Your inquiry was received. We’ll reply by email.</p>}
+    {status === 'error' && <p className="inquiry-status" role="alert">{error}</p>}
   </form>;
 }

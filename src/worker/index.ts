@@ -3,9 +3,12 @@ import { cmsRoute } from '../cms/content';
 import { emptySite, entryPath, type SiteDocument } from '../cms/model';
 import { ValidationError } from '../cms/validate';
 import { siteConfig } from '../site/config';
-import { routes } from '../site/routes.mjs';
+import { structuredData } from '../site/structured-data.mjs';
+import { defaultSocialImage } from '../site/social-images.mjs';
+import { legacyAutomationRoutes, routes } from '../site/routes.mjs';
 import { authStatus, isAdmin, signIn, signOut } from './auth';
 import { HttpError, json, privateResponse, requireOrigin, type Env } from './http';
+import { listInquiries, submitInquiry } from './inquiries';
 import { listMedia, serveMedia, uploadMedia } from './media';
 import { publicContent, publish, publishedRevision, restore, revisions, saveDraft, state } from './store';
 
@@ -23,6 +26,7 @@ async function adminApi(request: Request, url: URL, env: Env) {
   if (action === 'setup' && request.method === 'POST') return signIn(request, env, true);
   if (action === 'logout' && request.method === 'POST') return signOut(request, env);
   if (!await isAdmin(request, env)) throw new HttpError(401, 'Sign in to edit the site.');
+  if (action === 'inquiries' && request.method === 'GET') return json(await listInquiries(env, url.searchParams.get('after')));
   if (action === 'draft' && request.method === 'GET') return json(await state(env));
   if (action === 'draft' && request.method === 'PUT') return json(await saveDraft(request, env));
   if (action === 'publish' && request.method === 'POST') return json(await publish(request, env));
@@ -54,13 +58,14 @@ async function renderContent(request: Request, url: URL, env: Env, site: SiteDoc
   if (!template.ok) return privateResponse(new Response('The page template is unavailable.', { status: 503 }));
   const page = await render(pathname, site, preview);
   const canonical = new URL(pathname, siteConfig.siteUrl).href;
-  const image = site.pages[pathname]?.socialImage?.src || route?.entry?.cover?.src || '/images/business-workspace-1672.webp';
+  const image = site.pages[pathname]?.socialImage?.src || route?.entry?.cover?.src || defaultSocialImage(route?.id);
   const title = route?.title ?? 'Page not found — Orsen Labs';
   const description = route?.description ?? 'The requested page could not be found.';
   const info = [
     `<link rel="canonical" href="${htmlEscape(canonical)}">`,
     `<meta property="og:url" content="${htmlEscape(canonical)}">`,
     `<meta property="og:image" content="${htmlEscape(new URL(image, siteConfig.siteUrl).href)}">`,
+    structuredData(route, siteConfig.siteUrl),
     `<script type="application/json" id="cms-initial" data-preview="${preview}">${jsonScript(site)}</script>`,
   ].join('');
   const headers = new Headers(template.headers);
@@ -76,7 +81,7 @@ async function renderContent(request: Request, url: URL, env: Env, site: SiteDoc
     .on('title', { element: element => { element.setInnerContent(title); } })
     .on('meta[name="description"], meta[property="og:description"]', { element: element => { element.setAttribute('content', description); } })
     .on('meta[property="og:title"]', { element: element => { element.setAttribute('content', title); } })
-    .on('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"]', { element: element => { element.remove(); } })
+    .on('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], script[type="application/ld+json"]', { element: element => { element.remove(); } })
     .on('head', { element: element => { element.append(info, { html: true }); } });
   if (pathname === '/' && (preview || Object.values(site.pages['/']?.nodes ?? {}).some(node => node.media))) {
     rewriter.on('link[data-home-hero]', { element: element => { element.remove(); } });
@@ -153,6 +158,7 @@ export default {
       return Response.redirect(url, 308);
     }
     try {
+      if (url.pathname === '/api/contact') return await submitInquiry(request, env);
       if (url.pathname.startsWith(adminPrefix)) return await adminApi(request, url, env);
       if (normalized === '/api/admin' || normalized.startsWith('/api/')) {
         return json({ error: 'Endpoint not found.' }, 404);
@@ -165,6 +171,11 @@ export default {
       }
       if (url.pathname.startsWith('/media/')) return await serveMedia(request, url.pathname, env, context);
       if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
+      const newProjectPath = legacyAutomationRoutes.get(normalized);
+      if (newProjectPath) {
+        url.pathname = newProjectPath;
+        return Response.redirect(url, 301);
+      }
       if (normalized !== url.pathname && !url.pathname.endsWith('.html')) {
         url.pathname = normalized;
         return Response.redirect(url, 308);

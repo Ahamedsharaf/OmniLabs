@@ -2,7 +2,7 @@ export const portfolioCollections = [
   {
     id: 'creative-videos',
     title: 'AI Creative & Marketing',
-    format: 'Videos',
+    format: 'Concept films',
     service: 'creative',
   },
   {

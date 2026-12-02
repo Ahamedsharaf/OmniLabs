@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { SiteContent } from '../cms/context';
 import { RouteAction } from './RouteAction';
-import { automationCallLabel } from '../site/config';
+import { discoveryCallLabel } from '../site/config';
 import { useSite } from '../site/runtime';
 import { primaryNavigation } from '../site/primary-navigation';
 export function MobileMenu() {
@@ -35,6 +35,6 @@ export function MobileMenu() {
       {site.links?.filter(link => link.placement === 'header').map(link =>
         <a className="mobile-major mobile-row" href={link.href} key={link.id}><span className="header-nav-label">{link.label}</span></a>)}
     </nav>
-    <RouteAction to="contact" className="pill pill-dark mobile-contact">{pathname === '/' ? automationCallLabel : 'Let’s talk'}</RouteAction>
+    <RouteAction to="contact" className="pill pill-dark mobile-contact">{pathname === '/' ? discoveryCallLabel : 'Let’s talk'}</RouteAction>
   </div>;
 }

@@ -43,18 +43,10 @@ backend is created by this website.
 
 Booking is configurable through `VITE_CAL_BOOKING_URL` or `src/site/config.ts`.
 
-No inquiry delivery endpoint or business email was supplied. The forms validate
-and review details in page memory, explicitly state that nothing was sent, and
-offer the supplied booking link. They do not save inquiries in local storage.
-To enable delivery, configure `VITE_CONTACT_FORM_ENDPOINT` with a tested HTTPS
-JSON endpoint (or a same-origin path). It must accept POST fields `name`, `email`,
-`company`, `service`, `details`, handle abuse/rate limits and CORS where needed,
-and return a non-2xx response if it did not accept the inquiry. The review gains
-an explicit Send inquiry action only when configured. Test real delivery before
-describing messages as delivered. No endpoint or mail credentials are bundled.
-
-Every `VITE_` variable is public build-time configuration. Put server credentials
-in the endpoint's secret store, never in these variables or source files.
+Project inquiries are submitted to the same-origin Worker endpoint and saved
+in D1. The owner reads them under **Inquiries** in `/admin`. Apply
+`migrations/0003_inquiries.sql` before deploying the form. Email notifications
+are a separate integration.
 
 ## Deployment
 

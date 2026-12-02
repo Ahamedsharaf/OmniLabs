@@ -46,9 +46,9 @@ export async function readJson(request: Request, limit = 768 * 1024): Promise<Re
   }
 }
 
-export function requireOrigin(request: Request) {
+export function requireOrigin(request: Request, message = 'Open the admin panel from the same website and try again.') {
   if (request.headers.get('Origin') !== new URL(request.url).origin) {
-    throw new HttpError(403, 'Open the admin panel from the same website and try again.');
+    throw new HttpError(403, message);
   }
 }
 

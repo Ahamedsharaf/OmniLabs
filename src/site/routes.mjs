@@ -2,17 +2,17 @@ import { automationProjects } from './automation-projects.mjs';
 import { bluenetProject } from './software-projects.mjs';
 
 export const routes = [
-  { id:'home', path:'/', title:'Orsen Labs | AI Customer Support for Online Stores', description:'Orsen Labs builds AI support agents that connect to your order system, answer delivery and returns questions, and route exceptions to your team.' },
+  { id:'home', path:'/', title:'Orsen Labs | AI Creative, Agents & Business Software', description:'Orsen Labs produces campaign creative, builds AI agents for support and operations, and develops custom business applications.' },
   { id:'solutions', path:'/solutions', title:'Solutions — Orsen Labs', description:'Creative marketing, AI agents and custom software, built around your business.' },
   { id:'creative', path:'/solutions/creative-marketing', title:'AI Creative & Marketing — Orsen Labs', description:'AI commercials, brand films, product imagery, campaign strategy and marketing systems for your business.' },
   { id:'agents', path:'/solutions/agents-automation', title:'AI Agents & Automation — Orsen Labs', description:'Customer assistants, connected workflows, knowledge retrieval and automation with human oversight.' },
   { id:'software', path:'/solutions/business-software', title:'Applications & Business Software — Orsen Labs', description:'Websites, mobile apps and custom business software tailored to your operations.' },
   { id:'blog', path:'/blog', title:'Blog — Orsen Labs', description:'Ideas and perspectives on AI marketing, automation, and business software.' },
   ...automationProjects.map(({ id, slug, partner, summary }) => ({
-    id, path: '/blog/' + slug, title: 'Orsen Labs × ' + partner + ' | Automation Projects', description: summary,
+    id, path: '/portfolio/automation/' + slug, title: 'Orsen Labs × ' + partner + ' | Automation Projects', description: summary,
   })),
   { id:'portfolio', path:'/portfolio', title:'Projects — Orsen Labs', description:'Explore creative, automation, and business software projects by Orsen Labs.' },
-  { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'Explore demo videos for commercials, creator ads, and motion design.' },
+  { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'View Orsen Labs studio concepts for campaigns, vertical social video, and motion design.' },
   { id:'automation-case-studies', path:'/portfolio/automation', title:'AI Agents & Automation Projects — Orsen Labs', description:'Explore Orsen Labs’ automation projects for IndiCard, imaadPharma, Y5 Hut, and SmartX.' },
   { id:'software-case-studies', path:'/portfolio/software', title:'Business Software Projects — Orsen Labs', description:'Explore applications and business software from Orsen Labs.' },
   { id: bluenetProject.id, path: bluenetProject.path, title: 'Bluenet Case Study — Orsen Labs', description: bluenetProject.summary },
@@ -30,6 +30,11 @@ export const routes = [
   { id:'privacy', path:'/privacy-policy', title:'Privacy Policy — Orsen Labs', description:'How project inquiry information may be used. Draft policy supplied for review.' },
   { id:'terms', path:'/website-terms', title:'Website Terms — Orsen Labs', description:'Website information, project agreements and responsible use. Draft terms supplied for review.' },
 ];
+export const legacyAutomationRoutes = new Map(automationProjects.map(({ slug }) => [
+  '/blog/' + slug,
+  '/portfolio/automation/' + slug,
+]));
+
 export function routeForPath(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   return routes.find(r => r.path === clean);

@@ -1,4 +1,5 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
+import { CreativeWorkPreview } from "./creative-work";
 import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
@@ -56,6 +57,7 @@ function Creative() {
       </div>
     </div>
   </div>
+  <CreativeWorkPreview />
   <div data-node-label="Service Offerings Section" className="block [background-color:var(--omni-paper)] [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] px-[60px] py-0 max-[1000px]:px-9 max-[639px]:px-[22px]">
     <div data-node-label="Offerings Content" className="flex w-full max-w-[1320px] flex-col mx-auto my-0">
       <div data-node-label="Offering Jump Links" className="flex flex-wrap items-center px-0 py-[25px] gap-2 max-[639px]:items-start max-[639px]:py-[19px] max-[700px]:hidden">

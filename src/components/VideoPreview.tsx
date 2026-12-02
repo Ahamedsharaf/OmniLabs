@@ -24,7 +24,7 @@ export function VideoPreview({ item, ...props }: HTMLAttributes<HTMLDivElement> 
         controls={started}
         playsInline
         preload="none"
-        aria-label={`${item.title} demo video`}
+        aria-label={`${item.title} concept clip`}
         onPlay={() => { setStarted(true); setPlaying(true); }}
         onPause={() => setPlaying(false)}
         onError={() => setFailed(true)}
@@ -37,7 +37,7 @@ export function VideoPreview({ item, ...props }: HTMLAttributes<HTMLDivElement> 
         }}
       />
       {!playing && !failed && (
-        <button type="button" className="creative-project-play" aria-label={`Play ${item.title} demo video`} onClick={play}>
+        <button type="button" className="creative-project-play" aria-label={`Play ${item.title} concept clip`} onClick={play}>
           <span aria-hidden="true">▶</span>
         </button>
       )}

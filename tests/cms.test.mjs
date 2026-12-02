@@ -33,7 +33,7 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   }));
   t.after(() => worker.dispose());
   const db = await worker.getD1Database('CMS_DB');
-  for (const path of ['0001_cms.sql', '0002_private_media.sql']) {
+  for (const path of ['0001_cms.sql', '0002_private_media.sql', '0003_inquiries.sql']) {
     const migration = await readFile('migrations/' + path, 'utf8');
     await db.batch(migration.split(';').map(command => command.trim()).filter(Boolean).map(command => db.prepare(command)));
   }
@@ -46,6 +46,12 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   assert.equal(redirect.status, 308);
   assert.equal(redirect.headers.get('location'), origin + '/admin');
   assert.equal((await fetch('/api/admin/draft')).status, 401);
+  assert.equal((await fetch('/api/admin/inquiries')).status, 401);
+  assert.equal((await fetch('/api/contact')).status, 405);
+  const formerProject = await fetch('/blog/indicard-automation?from=site', { redirect: 'manual' });
+  assert.equal(formerProject.status, 301);
+  assert.equal(formerProject.headers.get('location'), origin + '/portfolio/automation/indicard-automation?from=site');
+  assert.equal((await fetch('/portfolio/automation/indicard-automation')).status, 200);
   assert.equal((await fetch('/?cms-preview=1')).status, 401);
   assert.equal((await fetch('/_cms-shell.htm')).status, 404);
   const home = await fetch('/');
@@ -71,6 +77,28 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   const cookie = setup.headers.get('set-cookie')?.split(';')[0];
   assert.ok(cookie);
   const auth = headers({ Cookie: cookie });
+  const inquiry = {
+    id: crypto.randomUUID(), name: 'Sample sender', email: 'sender@example.com',
+    service: 'software', budget: 'USD 2,000', timeline: 'Next month', details: 'A test inquiry for the local Worker.',
+  };
+  const submit = (body, originHeaders = headers()) => fetch('/api/contact', {
+    method: 'POST', headers: originHeaders, body: JSON.stringify(body),
+  });
+  assert.equal((await submit(inquiry, headers({ Origin: 'https://unrelated.example' }))).status, 403);
+  assert.equal((await submit({ ...inquiry, email: 'not-an-email' })).status, 422);
+  assert.equal((await submit({ ...inquiry, website: 'hidden-field' })).status, 202);
+  assert.equal((await submit(inquiry)).status, 202);
+  assert.equal((await submit(inquiry)).status, 202);
+  const inbox = await fetch('/api/admin/inquiries', { headers: auth });
+  assert.equal(inbox.status, 200);
+  assert.equal(inbox.headers.get('Cache-Control'), 'no-store');
+  const { items, next } = await inbox.json();
+  assert.equal(items.length, 1, 'Retries do not create a second inquiry.');
+  assert.equal(next, null);
+  assert.equal(items[0].email, inquiry.email);
+  assert.equal(items[0].budget, inquiry.budget);
+  assert.equal(items[0].timeline, inquiry.timeline);
+  assert.equal(items[0].details, inquiry.details);
   const uploadData = new FormData();
   const bytes = await readFile('public/images/orsen-logo-black-640-v1.webp');
   uploadData.set('width', '640');

@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 import { pageEntry, render } from '../.prerender/entry-server.js';
+import { structuredData } from '../src/site/structured-data.mjs';
+import { defaultSocialImage } from '../src/site/social-images.mjs';
 import { routes } from '../src/site/routes.mjs';
 import { homeHero, homeHeroPreloadMedia } from '../src/site/home-hero.mjs';
 const origin=process.env.VITE_SITE_URL || 'https://orsenlabs.ahamedsaraf18.workers.dev';
@@ -38,7 +40,7 @@ const heroPreloads = [
 
 for(const route of [...routes,{path:'/404',title:'Page Not Found — Omni Labs',description:'The requested page could not be found.'}]) {
   const url=new URL(route.path,origin).href;
-  const head=`<link rel="canonical" href="${url}" /><meta property="og:url" content="${url}" /><meta property="og:image" content="${origin}/images/business-workspace-1672.webp" />${route.path==='/404'?'<meta name="robots" content="noindex" />':''}`;
+  const head=`<link rel="canonical" href="${url}" /><meta property="og:url" content="${url}" /><meta property="og:image" content="${new URL(defaultSocialImage(route.id),origin).href}" />${route.path==='/404'?'<meta name="robots" content="noindex" />':''}`;
   const logo = ['blog', 'contact-page', 'industries', 'workflow'].includes(route.id) ? 'black' : 'white';
   const logoPreload = route.id ? `<link rel="preload" as="image" fetchpriority="high" href="/images/orsen-logo-${logo}-640-v1.webp" />` : '';
   const priority = logoPreload + pagePreloads(route.id) + (route.id === 'home' ? heroPreloads : '');
@@ -48,7 +50,7 @@ for(const route of [...routes,{path:'/404',title:'Page Not Found — Omni Labs',
     .replace(/(<meta property="og:title" content=")[^"]*/,`$1${escape(route.title)}`)
     .replace(/(<meta property="og:description" content=")[^"]*/,`$1${escape(route.description)}`)
     .replace('<title>',priority+'<title>')
-    .replace('</head>',head+'</head>');
+    .replace('</head>',head+structuredData(route, origin)+'</head>');
   const directory=route.path==='/'?'dist':`dist${route.path}`;
   if(route.path==='/404')await fs.writeFile('dist/404.html',html);
   else {await fs.mkdir(directory,{recursive:true});await fs.writeFile(`${directory}/index.html`,html);}

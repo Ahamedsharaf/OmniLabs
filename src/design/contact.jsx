@@ -21,14 +21,18 @@ function ContactPage() {
           <div className="contact-form-inner">
             {siteConfig.calUrl && (
               <section className="contact-booking" aria-labelledby="contact-booking-heading">
-                <h2 id="contact-booking-heading">Book an automation call</h2>
-                <p>Bring one task your team repeats. We’ll discuss which steps can be automated and what your team should review.</p>
+                <h2 id="contact-booking-heading">Book a discovery call</h2>
+                <ul className="discovery-prompts">
+                  <li><strong>Creative</strong><span>Bring a product or campaign.</span></li>
+                  <li><strong>Automation</strong><span>Bring a task your team repeats.</span></li>
+                  <li><strong>Software</strong><span>Bring a process you want in an app.</span></li>
+                </ul>
                 <a className="pill pill-dark" href={siteConfig.calUrl}>Choose a time on Cal.com</a>
               </section>
             )}
             <h2>Send a project inquiry</h2>
             <ContactForm embedded />
-            <p className="contact-privacy">For information about your details, see our <RouteAction to="privacy">Privacy Policy</RouteAction>.</p>
+            <p className="contact-privacy">The Orsen Labs team uses your details to review and reply to your inquiry. See our <RouteAction to="privacy">Privacy Policy</RouteAction>.</p>
           </div>
         </div>
       </div>
