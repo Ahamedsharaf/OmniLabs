@@ -39,7 +39,7 @@ export function SelectedProjects({ id = "projects", title = "Automation Projects
               <div className="home-card-copy"><h3 className="home-card-title">Creative &amp; marketing concepts</h3></div>
             </RouteAction>
           )}
-          {automationProjects.map(project => (
+          {(showOtherServices ? automationProjects.slice(0, 2) : automationProjects).map(project => (
             <RouteAction key={project.id} to={project.id} className="home-editorial-card" aria-label={`${project.partner} — ${project.headline}`}>
               <ProjectArtwork project={project} />
               <div className="home-card-copy" data-node-label="Project card copy">
