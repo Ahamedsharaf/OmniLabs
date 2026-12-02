@@ -1,6 +1,7 @@
 import { Artwork } from "../components/Artwork";
 import { ContactForm } from "../components/ContactForm";
 import { RouteAction } from "../components/RouteAction";
+import { siteConfig } from "../site/config";
 import { SiteNavigation } from "./navigation";
 
 function ContactPage() {
@@ -18,8 +19,14 @@ function ContactPage() {
         </div>
         <div id="inquiry" className="contact-form-panel">
           <div className="contact-form-inner">
-            <h2>Start a conversation</h2>
-            <p>Tell us a little about your project.</p>
+            {siteConfig.calUrl && (
+              <section className="contact-booking" aria-labelledby="contact-booking-heading">
+                <h2 id="contact-booking-heading">Book an automation call</h2>
+                <p>Bring one task your team repeats. We’ll discuss which steps can be automated and what your team should review.</p>
+                <a className="pill pill-dark" href={siteConfig.calUrl}>Choose a time on Cal.com</a>
+              </section>
+            )}
+            <h2>Send a project inquiry</h2>
             <ContactForm embedded />
             <p className="contact-privacy">For information about your details, see our <RouteAction to="privacy">Privacy Policy</RouteAction>.</p>
           </div>

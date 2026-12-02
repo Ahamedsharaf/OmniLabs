@@ -1,9 +1,12 @@
 import { useContext } from 'react';
 import { SiteContent } from '../cms/context';
 import { RouteAction } from './RouteAction';
+import { automationCallLabel } from '../site/config';
+import { useSite } from '../site/runtime';
 import { primaryNavigation } from '../site/primary-navigation';
 export function MobileMenu() {
   const { site } = useContext(SiteContent);
+  const { pathname } = useSite();
   return <div className="mobile-menu">
     <div className="mobile-menu-head">
       <RouteAction to="home" aria-label="Orsen Labs home"><img src="/images/orsen-logo-black-640-v1.webp" width="640" height="111" alt="Orsen Labs"/></RouteAction>
@@ -32,6 +35,6 @@ export function MobileMenu() {
       {site.links?.filter(link => link.placement === 'header').map(link =>
         <a className="mobile-major mobile-row" href={link.href} key={link.id}><span className="header-nav-label">{link.label}</span></a>)}
     </nav>
-    <RouteAction to="contact" className="pill pill-dark mobile-contact">Let’s talk</RouteAction>
+    <RouteAction to="contact" className="pill pill-dark mobile-contact">{pathname === '/' ? automationCallLabel : 'Let’s talk'}</RouteAction>
   </div>;
 }

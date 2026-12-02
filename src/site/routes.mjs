@@ -2,7 +2,7 @@ import { automationProjects } from './automation-projects.mjs';
 import { bluenetProject } from './software-projects.mjs';
 
 export const routes = [
-  { id:'home', path:'/', title:'Orsen Labs | AI Systems for Enterprise', description:'Orsen Labs helps businesses grow and operate better through creative marketing, intelligent AI agents and custom business software.' },
+  { id:'home', path:'/', title:'Orsen Labs | AI Customer Support for Online Stores', description:'Orsen Labs builds AI support agents that connect to your order system, answer delivery and returns questions, and route exceptions to your team.' },
   { id:'solutions', path:'/solutions', title:'Solutions — Orsen Labs', description:'Creative marketing, AI agents and custom software, built around your business.' },
   { id:'creative', path:'/solutions/creative-marketing', title:'AI Creative & Marketing — Orsen Labs', description:'AI commercials, brand films, product imagery, campaign strategy and marketing systems for your business.' },
   { id:'agents', path:'/solutions/agents-automation', title:'AI Agents & Automation — Orsen Labs', description:'Customer assistants, connected workflows, knowledge retrieval and automation with human oversight.' },
