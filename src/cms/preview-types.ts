@@ -13,6 +13,7 @@ export type VisualNode = {
   video: string;
   shared: boolean;
   visible: boolean;
+  needsInlineBlock: boolean;
   depth: number;
 };
 

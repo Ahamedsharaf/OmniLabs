@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
+import { movePosition } from '../src/cms/position.mjs';
 
 const origin = 'https://orsen.example';
 const setupKey = 'local-worker-integration-only-setup-key';
@@ -95,7 +96,8 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   const reversed = [...initialOrder].reverse();
   draft.pages['/'] = {
     nodes: {
-      [heading]: { text: 'New Orsen studio headline', mobile: { 'font-size': '28px' } },
+      [heading]: { text: 'New Orsen studio headline', desktop: { display: 'inline-block', translate: movePosition(undefined, 8, -8) },
+        mobile: { 'font-size': '28px', translate: movePosition('8px -8px', 0, 8) } },
       [frame]: { media: image, alt: 'Test replacement', desktop: { 'object-position': '45% 32%' } },
     },
     orders: { [cards]: reversed },
@@ -123,6 +125,7 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   assert.deepEqual(order(previewHtml), reversed);
   assert.match(previewHtml, /New section after cards/);
   assert.match(previewHtml, /font-size:28px!important/);
+  assert.match(previewHtml, /translate:8px 0px!important/);
   const publish = await fetch('/api/admin/publish', {
     method: 'POST', headers: auth, body: JSON.stringify({ revision: savedState.revision }),
   });
@@ -136,6 +139,8 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   const renderedHeading = liveHtml.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0];
   assert.match(renderedHeading, /aria-label="New Orsen studio headline"/);
   assert.match(renderedHeading, />New Orsen studio headline</);
+  assert.match(renderedHeading, /display:inline-block/);
+  assert.match(renderedHeading, /translate:8px -8px/);
   assert.doesNotMatch(renderedHeading, /and software that grow/);
   assert.ok(live.headers.get('etag'));
   assert.equal((await fetch('/', { headers: { 'If-None-Match': live.headers.get('etag') } })).status, 304);

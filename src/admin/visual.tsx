@@ -3,6 +3,7 @@ import { emptyPage, type NodeEdit, type PageEdit, type SiteDocument } from '../c
 import type { EditorEvent, PreviewEvent, VisualNode } from '../cms/preview-types';
 import { BlockEditor, moveItem, StyleFields } from './blocks';
 import { ImageControl, type PickImage } from './media';
+import { moveNodePosition } from '../cms/position.mjs';
 
 export type PageOption = { path: string; title: string; group: string };
 type ChangePage = (path: string, change: (page: PageEdit) => PageEdit) => void;
@@ -129,10 +130,11 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
     setSelectedId(id);
     send({ type: 'orsen:target', id, scroll });
   }
-  function changeNode(node: VisualNode, values: Partial<NodeEdit>) {
+  function changeNode(node: VisualNode, values: Partial<NodeEdit> | ((current: NodeEdit) => Partial<NodeEdit>)) {
     changePage(node.shared && shared ? '/@shared' : path, current => {
       const nodes = { ...current.nodes };
-      const next = { ...nodes[node.id], ...values };
+      const previous = nodes[node.id] ?? {};
+      const next = { ...previous, ...(typeof values === 'function' ? values(previous) : values) };
       Object.keys(next).forEach(key => {
         const property = key as keyof NodeEdit;
         if (next[property] === undefined) delete next[property];
@@ -160,10 +162,8 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
   }
   function nudge(node: VisualNode, x: number, y: number) {
     const key = device === 'desktop' ? 'desktop' : 'mobile';
-    const current = site.pages[node.shared && shared ? '/@shared' : path]?.nodes[node.id]?.[key] ?? {};
-    const [left = '0', top = '0'] = (current.translate || '').split(' ');
-    const clamp = (value: number) => Math.max(-9999, Math.min(9999, value));
-    changeNode(node, { [key]: { ...current, translate: `${clamp(parseFloat(left) + x)}px ${clamp(parseFloat(top) + y)}px` } });
+    const sharedNode = node.shared && !shared ? site.pages['/@shared']?.nodes[node.id] : undefined;
+    changeNode(node, previous => moveNodePosition(previous, sharedNode, key, node.needsInlineBlock, x, y));
   }
   useEffect(() => {
     function receive(event: MessageEvent<PreviewEvent>) {
@@ -184,8 +184,8 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
         const item = nodes.find(node => node.id === id);
         if (item) {
           const key = device === 'desktop' ? 'desktop' : 'mobile';
-          const style = site.pages[item.shared && shared ? '/@shared' : path]?.nodes[id]?.[key];
-          changeNode(item, { [key]: { ...style, width: width + 'px', height: height + 'px' } });
+          changeNode(item, previous => ({ [key]: { ...previous[key],
+            ...(item.needsInlineBlock ? { display: 'inline-block' } : {}), width: width + 'px', height: height + 'px' } }));
         }
       } else if (event.data.type === 'orsen:move') {
         const { id, x, y } = event.data;
@@ -273,8 +273,8 @@ export function VisualEditor({ site, path, pages, changePage, selectPage, onPick
             <h3>Position</h3>
             <p className="subtle">Use Move or Resize and drag the element in the preview. Use the arrows to move it by 8 pixels.</p>
             <div className="inline-actions">
-              {[[-8, 0, '←'], [0, -8, '↑'], [0, 8, '↓'], [8, 0, '→']].map(([x, y, label]) =>
-                <button type="button" key={label} onClick={() => nudge(picked, Number(x), Number(y))}>{label}</button>)}
+              {[[-8, 0, '←', 'Move left'], [0, -8, '↑', 'Move up'], [0, 8, '↓', 'Move down'], [8, 0, '→', 'Move right']].map(([x, y, label, name]) =>
+                <button type="button" key={label} aria-label={`${name} 8 pixels`} onClick={() => nudge(picked, Number(x), Number(y))}>{label}</button>)}
             </div>
             <h3>Layer order</h3>
             <div className="inline-actions">

@@ -242,8 +242,8 @@ function Studio({ exit }: { exit: () => void }) {
       if (alsoPublish) {
         const published = await api<CmsState>('publish', { method: 'POST', body: JSON.stringify({ revision: saved.revision }) });
         accept(published, saved.draft);
-        setNotice({ text: 'Website published.' });
-      } else setNotice({ text: 'Draft saved.' });
+        setNotice({ text: current.current === published.draft ? 'Website published.' : 'The saved version was published. You have newer unsaved changes.' });
+      } else setNotice({ text: current.current === saved.draft ? 'Draft saved.' : 'The earlier draft was saved. You have newer unsaved changes.' });
     } catch (error) {
       setNotice({ text: errorMessage(error), error: true, conflict: error instanceof ApiError && error.status === 409 });
     } finally { setBusy(false); }
