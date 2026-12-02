@@ -4,11 +4,10 @@ import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
 import { discoveryCallLabel } from "../site/config";
 import { homeHero } from "../site/home-hero.mjs";
-import { SelectedWork } from "./selected-projects";
-import { bluenetProject } from "../site/software-projects.mjs";
+import { SelectedProjects } from "./selected-projects";
 import { HomeIndustrySection } from "./industry-cards";
 
-const heroHeadline = ["Campaigns, AI agents, and software.", "One team to build them."];
+const heroHeadline = ["Faster customer support", "for online stores."];
 
 function Homepage() {
   return <div className="homepage" style={{ "--omni-paper": "#ffffff" }}>
@@ -27,7 +26,7 @@ function Homepage() {
           <span className="hero-line" data-node-label="Hero Second Line"><span>{heroHeadline[1]}</span></span>
         </h1>
         <div data-node-label="Hero Supporting Content" className="flex min-w-0 max-w-[380px] flex-col justify-self-end gap-5" data-artboard-style="ref-6">
-          <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">Launch campaigns with creative you can publish, take repeat requests off your support team, and build software around the way you work.</span>
+          <span data-node-label="Hero Supporting Copy" className="[color:var(--nura-white)] [font-family:var(--omni-interface-font)] text-lg font-normal not-italic [-webkit-font-smoothing:antialiased] leading-[1.51] tracking-[0px] text-left [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal max-[639px]:text-base" data-artboard-style="ref-7">We connect an AI agent to your order system so shoppers can track deliveries, get answers about returns, and reach your team when they need help.</span>
           <div data-node-label="Hero Actions" className="flex flex-wrap items-center gap-2" data-artboard-style="ref-8">
             <RouteAction data-node-label="Hero Contact Button" className="pill home-hero-booking" to="contact-page">
               <span data-node-label="Action Label">{discoveryCallLabel}</span>
@@ -39,7 +38,7 @@ function Homepage() {
 
     </div>
   </section>
-  <SelectedWork />
+  <SelectedProjects title="Selected automation projects" />
   <div data-node-label="Orsen Labs Introduction" className="home-intro" data-artboard-style="ref-13">
     <div data-node-label="Brand Statement Layout" className="flex w-full max-w-[1320px] flex-col items-center pt-0 pb-7 [border-top-color:var(--omni-line)] border-b [border-bottom-color:var(--omni-line)] [border-left-color:var(--omni-line)] [border-right-color:var(--omni-line)] px-0 mx-auto my-0" data-artboard-style="ref-14">
       <span data-node-label="Orsen Labs Brand Statement" className="w-fit [color:var(--nura-ink)] [font-family:var(--omni-interface-font)] text-3xl font-normal not-italic [-webkit-font-smoothing:antialiased] leading-tight tracking-[-1.38px] text-center [direction:ltr] break-normal [overflow-wrap:normal] block whitespace-normal" data-artboard-style="ref-15">Campaigns that connect. Systems that follow through.</span>
@@ -208,16 +207,6 @@ function Homepage() {
           </div>
         </article>
       </div>
-    </div>
-  </section>
-  <section className="home-software" aria-labelledby="home-software-heading">
-    <div className="home-card-container home-software-layout">
-      <div>
-        <h2 id="home-software-heading">Software built around how you work</h2>
-        <p>BlueNet gives seafood buyers a public marketplace and fishermen a workspace to list their catch and manage orders.</p>
-        <RouteAction className="text-link" to={bluenetProject.id}>Read the BlueNet case study</RouteAction>
-      </div>
-      <img {...bluenetProject.screenshot} loading="lazy" decoding="async" />
     </div>
   </section>
   <HomeIndustrySection />

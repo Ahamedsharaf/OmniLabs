@@ -868,9 +868,6 @@ main:focus,h1:focus,h2:focus { outline:none; }
 
 /* Homepage projects and delivery */
 .home-delivery { padding-inline: var(--home-gutter); }
-.homepage .selected-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.selected-work-software img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 620px) { .homepage .selected-work-grid { grid-template-columns: minmax(0, 1fr); } }
 .home-delivery-panel { max-width: 1320px; margin-inline: auto; }
 .homepage > .home-card-section {
   padding: clamp(36px, 4.5vw, 64px) var(--home-gutter) clamp(32px, 4.2vw, 56px);
@@ -938,11 +935,6 @@ main:focus,h1:focus,h2:focus { outline:none; }
   .home-delivery-steps { padding-left: 2rem; }
 }
 
-.home-software { padding: clamp(42px, 7vw, 108px) clamp(22px, 4.17vw, 60px); }
-.home-software-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(25px, 6vw, 96px); }
-.home-software h2 { margin: 0; font: 300 clamp(32px, 4.5vw, 60px)/1.05 var(--omni-interface-font); letter-spacing: -.05em; text-wrap: balance; }
-.home-software p { max-width: 39ch; margin: 18px 0 8px; color: #535b53; line-height: 1.55; }
-.home-software img, .software-case-preview img { display: block; height: auto; width: 100%; border-radius: 8px; border: 1px solid #848e8540; }
 .software-case-preview { margin: 14px 0 18px; }
+.software-case-preview img { display: block; height: auto; width: 100%; border-radius: 8px; border: 1px solid #848e8540; }
 .software-case-preview figcaption { margin-top: 7px; color: #c5ccc6; font-size: 14px; }
-@media (max-width: 760px) { .home-software-layout { grid-template-columns: minmax(0, 1fr); } }
