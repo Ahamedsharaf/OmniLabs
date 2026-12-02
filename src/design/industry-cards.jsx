@@ -2,17 +2,20 @@ import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { industryPages } from "../site/industry-data.mjs";
 
-export function IndustryCards({ ids = Object.keys(industryPages) }) {
+export function IndustryCards({ ids = Object.keys(industryPages), heading: CardHeading = "h2" }) {
   return (
     <ul className="industry-card-grid industry-directory" role="list">
       {ids.map(id => {
         const industry = industryPages[id];
         return (
           <li key={id}>
-            <RouteAction to={id} className="industry-directory-link">
-              <Artwork image={industry.image} data-node-label="Industry card image" className="industry-directory-image"
+            <RouteAction to={id} className="industry-card">
+              <Artwork image={industry.image} data-node-label="Industry card image" className="industry-card-image"
                 sizes="(max-width: 620px) 92vw, (max-width: 920px) 46vw, 440px" />
-              <span>{industry.name}</span>
+              <div className="industry-card-copy">
+                <CardHeading>{industry.name}</CardHeading>
+                <p>{industry.title}</p>
+              </div>
             </RouteAction>
           </li>
         );
@@ -29,7 +32,7 @@ export function HomeIndustrySection() {
           <h2 id="home-industries-heading">Industries</h2>
           <RouteAction to="industries" className="text-link">All industries</RouteAction>
         </div>
-        <IndustryCards ids={["retail", "hospitality", "realestate"]} />
+        <IndustryCards ids={["retail", "hospitality", "realestate"]} heading="h3" />
       </div>
     </section>
   );

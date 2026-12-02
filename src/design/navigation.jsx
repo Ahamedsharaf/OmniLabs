@@ -18,7 +18,7 @@ function SiteNavigation({
         setScrollState("top");
         return;
       }
-      const hero = document.querySelector('.home-hero-frame');
+      const hero = document.querySelector('.home-hero-frame, .industry-hero');
       const header = document.querySelector('.masthead-alignment');
       const headerHeight = header?.getBoundingClientRect().height ?? 82;
       const overHero = hero && hero.getBoundingClientRect().bottom > headerHeight + 1;

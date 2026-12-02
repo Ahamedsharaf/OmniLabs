@@ -27,27 +27,29 @@ function IndustryPage({ pageKey }) {
 
   return (
     <article className="industry-page industry-detail">
-      <SiteNavigation light />
-      <header className="industry-wrap industry-hero">
-        <div className="industry-hero-copy">
-          <p className="industry-label"><RouteAction to="industries">Industries</RouteAction><span>{industry.name}</span></p>
-          <h1 id="industry-title" tabIndex={-1}>{industry.title}</h1>
+      <SiteNavigation />
+      <header className="industry-hero" aria-labelledby="industry-title">
+        <Artwork image={industry.image} className="industry-hero-image" data-node-label="Industry hero image"
+          sizes="100vw" eager />
+        <div className="industry-wrap industry-hero-copy">
+          <RouteAction to="industries" className="industry-return">Industries</RouteAction>
+          <h1 id="industry-title" tabIndex={-1}>{industry.name}</h1>
           <p className="industry-hero-intro">{industry.intro}</p>
         </div>
-        <Artwork image={industry.image} className="industry-hero-image" data-node-label="Industry hero image"
-          sizes="(max-width: 760px) 92vw, (max-width: 1440px) 50vw, 700px" eager />
       </header>
 
-      <section className="industry-wrap industry-workflow" aria-labelledby="industry-workflow-title">
-        <h2 id="industry-workflow-title">{industry.workflowTitle}</h2>
-        <ul className="industry-workflow-rows" role="list">
-          {industry.workflow.map(([title, description]) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ul>
+      <section className="industry-workflow" aria-labelledby="industry-workflow-title">
+        <div className="industry-wrap industry-workflow-layout">
+          <h2 id="industry-workflow-title">{industry.title}</h2>
+          <ul className="industry-workflow-rows" role="list">
+            {industry.workflow.map(([title, description]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {industry.example && (
