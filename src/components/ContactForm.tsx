@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { siteConfig } from '../site/config';
 import { inquiryServices } from '../site/inquiries';
 import { RouteAction } from './RouteAction';
@@ -7,6 +7,9 @@ type Props = { screen?: string; embedded?: boolean };
 
 export function ContactForm({ screen = 'home', embedded = false }: Props) {
   const id = useId();
+  const preset = Object.hasOwn(inquiryServices, screen) ? screen : '';
+  const [service, setService] = useState('');
+  useEffect(() => setService(preset), [preset]);
   const attempt = useRef<string | null>(null);
   const pending = useRef(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -35,6 +38,7 @@ export function ContactForm({ screen = 'home', embedded = false }: Props) {
         return;
       }
       form.reset();
+      setService(preset);
       attempt.current = null;
       setStatus('sent');
     } catch {
@@ -61,8 +65,8 @@ export function ContactForm({ screen = 'home', embedded = false }: Props) {
         <label htmlFor={`${id}-name`}>Name<input id={`${id}-name`} name="name" autoComplete="name" required maxLength={160} /></label>
         <label htmlFor={`${id}-email`}>Work email<input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       </div>
-      {embedded && <label htmlFor={`${id}-company`}>Company<input id={`${id}-company`} name="company" autoComplete="organization" maxLength={200} /></label>}
-      <label htmlFor={`${id}-service`}>Service<select id={`${id}-service`} name="service" defaultValue={Object.hasOwn(inquiryServices, screen) ? screen : ''}>
+      {embedded && <label htmlFor={`${id}-company`}>Company (optional)<input id={`${id}-company`} name="company" autoComplete="organization" maxLength={200} /></label>}
+      <label htmlFor={`${id}-service`}>Service<select id={`${id}-service`} name="service" value={service} onChange={event => setService(event.target.value)}>
         <option value="">Help me choose</option>
         {Object.entries(inquiryServices).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
       </select></label>

@@ -4,7 +4,7 @@ import { ContactForm } from './components/ContactForm';
 import { MobileMenu } from './components/MobileMenu';
 import { RouteAction } from './components/RouteAction';
 import { RuntimeContext, type Overlay } from './site/runtime';
-import { routeForPath } from './site/routes.mjs';
+import { pagePath, routeForPath } from './site/routes.mjs';
 import { siteConfig } from './site/config';
 import { defaultSocialImage } from './site/social-images.mjs';
 import { structuredDataJson } from './site/structured-data.mjs';
@@ -29,7 +29,7 @@ function fragmentTarget(path: string) {
 }
 
 function prefetchPage(url: string) {
-  const route = routeForPath(url.split('#')[0]);
+  const route = routeForPath(pagePath(url));
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (route && !connection?.saveData) void loadPageView(route.id).catch(() => {});
 }
@@ -48,14 +48,15 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
   const scrollPositions = useRef(new Map<string, number>());
   const lastNavigation = useRef(-1);
   const requestNumber=useRef(0);
-  const pathname=location.split('#')[0];
+  const pathname = pagePath(location);
+  const search = location.split('#', 1)[0].slice(pathname.length);
   const route=cmsRoute(pathname, content);
   usePageMotion(route?.id||'404');
   function close(){setOverlay(null);}
 
   const navigate = useCallback((url: string, push = true) => {
     const request = ++requestNumber.current;
-    const next = cmsRoute(url.split('#')[0], content);
+    const next = cmsRoute(pagePath(url), content);
     scrollPositions.current.set(currentLocation.current, window.scrollY);
 
     const commit = (view: PageView | null) => {
@@ -91,7 +92,7 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
   }, [content]);
 
   useEffect(()=>{
-    const pop=()=>navigate(window.location.pathname+window.location.hash,false);
+    const pop=()=>navigate(window.location.pathname+window.location.search+window.location.hash,false);
     const previous = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     window.addEventListener('popstate',pop);
@@ -148,7 +149,7 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
     return()=>document.body.classList.remove('has-dialog');
   },[overlay]);
   return <SiteContent.Provider value={{ site: content, path: pathname.replace(/\/+$/, '') || '/' }}>
-  <RuntimeContext.Provider value={{pathname,navigate,prefetch:prefetchPage,open:(next,element)=>{
+  <RuntimeContext.Provider value={{pathname,search,navigate,prefetch:prefetchPage,open:(next,element)=>{
     if (!dialog.current?.open) trigger.current=element;
     setOverlay(next);
   },close}}>

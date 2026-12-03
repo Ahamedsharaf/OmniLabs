@@ -44,7 +44,7 @@ function SiteFooter({
   const { site } = useContext(SiteContent);
   const extra = site.links?.filter(link => link.placement === "footer") ?? [];
   const servicePage = screen === "creative" || screen === "agents" || screen === "software";
-  const contactTarget = servicePage ? "contact" : screen === "contact-page" ? "contact-page:inquiry" : "contact-page";
+  const contactTarget = servicePage ? "contact" : screen === "contact-page" ? "offer:inquiry" : "contact-page";
   return <footer data-node-label="Essential Site Footer" className="premium-footer flex w-full min-w-0 flex-col [background-color:var(--omni-footer-ink)] [color:var(--nura-white)] [font-family:var(--omni-interface-font)] overflow-clip">
       <div data-node-label="Footer Contact Banner" className="relative flex w-full min-h-[384px] flex-col items-center pt-[58px] overflow-clip max-[1100px]:min-h-[346px] max-[1100px]:pt-[46px] max-[700px]:min-h-[306px] max-[700px]:pt-10">
         <Artwork data-node-label="Studio Conversation Artwork" aria-hidden="true" className="absolute inset-0 block size-full bg-cover bg-no-repeat [background-position-x:50%] [background-position-y:84%]" image="studio-conversation" positionId="art-10" sizes="max(100vw, 920px)" />

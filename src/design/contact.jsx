@@ -2,9 +2,21 @@ import { Artwork } from "../components/Artwork";
 import { ContactForm } from "../components/ContactForm";
 import { RouteAction } from "../components/RouteAction";
 import { siteConfig } from "../site/config";
+import { useSite } from "../site/runtime";
 import { SiteNavigation } from "./navigation";
 
+function ContactActions({ mobile = false }) {
+  return (
+    <div className={`contact-choice ${mobile ? "contact-choice-mobile" : "contact-choice-desktop"}`}>
+      <RouteAction to="offer:inquiry" className={`pill ${mobile ? "pill-light" : "pill-dark"}`}>Send a project inquiry</RouteAction>
+      {siteConfig.calUrl && <a className="contact-booking-link" href={siteConfig.calUrl}>Book a 30-minute project call</a>}
+    </div>
+  );
+}
+
 function ContactPage() {
+  const { search } = useSite();
+  const service = new URLSearchParams(search).get("service") || "";
   return (
     <div className="contact-page">
       <SiteNavigation light />
@@ -15,9 +27,10 @@ function ContactPage() {
           <div className="contact-image-copy">
             <h1 tabIndex={-1}>Let’s make something work.</h1>
             <p>Creative ideas, intelligent automation, and software built around your business.</p>
+            <ContactActions mobile />
           </div>
         </div>
-        <div id="inquiry" className="contact-form-panel">
+        <div className="contact-form-panel">
           <div className="contact-form-inner">
             {siteConfig.calUrl && (
               <section className="contact-booking" aria-labelledby="contact-booking-heading">
@@ -27,11 +40,12 @@ function ContactPage() {
                   <li><strong>Automation</strong><span>Bring a task your team repeats.</span></li>
                   <li><strong>Software</strong><span>Bring a process you want in an app.</span></li>
                 </ul>
-                <a className="pill pill-dark" href={siteConfig.calUrl}>Choose a time on Cal.com</a>
+                <ContactActions />
               </section>
             )}
-            <h2>Send a project inquiry</h2>
-            <ContactForm embedded />
+            <h2 id="inquiry" tabIndex={-1}>Send a project inquiry</h2>
+            <p className="contact-next-step">Tell us what you need. We’ll follow up by email about your project.</p>
+            <ContactForm embedded screen={service} />
             <p className="contact-privacy">The Orsen Labs team uses your details to review and reply to your inquiry. See our <RouteAction to="privacy">Privacy Policy</RouteAction>.</p>
           </div>
         </div>

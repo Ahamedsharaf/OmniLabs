@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {routes,routeHref,routeForPath} from '../src/site/routes.mjs';
+import {routes,routeHref,routeForPath,pagePath,inquiryHref} from '../src/site/routes.mjs';
 test('all source pages have unique, resolvable public URLs',()=>{
   assert.equal(new Set(routes.map(x=>x.path)).size,routes.length);
   for(const route of routes){assert.equal(routeHref(route.id),route.path);assert.equal(routeForPath(route.path+'/')?.id,route.id);}
@@ -25,10 +25,10 @@ test('pre-rendered pages have real headings, metadata and only working local lin
     assert.deepEqual(navLabels, ['Solutions', 'Projects', 'Industries', 'Blog'], route.path);
     for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"#]*)(?:#[^"]*)?"/g)) {
       const decoded=url.replaceAll('&amp;','&');
-      assert.ok(routeForPath(decoded)||fs.existsSync('dist'+decoded),`${route.path}: missing ${decoded}`);
+      assert.ok(routeForPath(pagePath(decoded))||fs.existsSync('dist'+pagePath(decoded)),`${route.path}: missing ${decoded}`);
     }
     for (const [, path, hash] of html.matchAll(/\bhref="(\/[^"#]*)?#([^"]+)"/g)) {
-      const targetPath = path || route.path;
+      const targetPath = path ? pagePath(path.replaceAll('&amp;', '&')) : route.path;
       const target = pages.get(targetPath);
       assert.ok(target?.includes(` id="${decodeURIComponent(hash)}"`),
         `${route.path}: missing section ${targetPath}#${hash}`);
@@ -42,4 +42,19 @@ test('pre-rendered pages have real headings, metadata and only working local lin
     assert.ok(!html.includes('cdn.wonder.so'),`${route.path}: no remote Wonder dependency`);
     assert.ok(!html.includes('data-go='),`${route.path}: all prototype destinations converted`);
   }
+});
+
+test('service inquiry links preserve context and point at the accessible form heading', () => {
+  for (const id of ['creative', 'agents', 'software']) {
+    const path = routeHref(id);
+    const href = `/contact?service=${id}#inquiry`;
+    assert.equal(inquiryHref(id), href);
+    assert.equal(pagePath(href), '/contact');
+    assert.ok(fs.readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="${href}"`));
+  }
+  assert.equal(inquiryHref('home'), undefined);
+  const contact = fs.readFileSync('dist/contact/index.html', 'utf8');
+  assert.match(contact, /<h2\b[^>]*\bid="inquiry"[^>]*\btabindex="-1"[^>]*>Send a project inquiry/);
+  assert.match(contact, /Book a 30-minute project call/);
+  assert.match(contact, /Company \(optional\)/);
 });

@@ -467,6 +467,14 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .discovery-prompts strong { font-weight: 500; }
 .discovery-prompts span { color: #535b53; }
 .contact-form-inner > h2 { margin: 0 0 18px; font-size: clamp(30px, 2.8vw, 40px); font-weight: 400; line-height: 1.15; letter-spacing: -.04em; }
+.contact-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.contact-choice-mobile { display: none; }
+.contact-booking-link { display: inline-flex; min-height: 44px; align-items: center; color: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.contact-choice-mobile .pill-light { background: #fff; color: #171717; }
+.contact-choice a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#inquiry { scroll-margin-top: calc(var(--masthead-height) + 18px); }
+.contact-form-inner > #inquiry { margin-bottom: 8px; }
+.contact-next-step { margin: 0 0 18px; color: #535b53; font-size: 15px; line-height: 1.5; }
 .contact-form-panel .inquiry-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .contact-form-panel .inquiry-identity { display: contents; }
 .contact-form-panel .inquiry-details { grid-column: 1 / -1; }
@@ -488,7 +496,10 @@ main:focus,h1:focus,h2:focus { outline:none; }
 @media (max-width: 800px) {
   .contact-layout { grid-template-columns: 1fr; }
   .contact-image-panel { min-height: 380px; }
-  .contact-image-copy, .contact-form-panel { padding: 40px 22px; }
+  .contact-image-copy, .contact-form-panel { padding: 32px 22px; }
+  .contact-choice-desktop { display: none; }
+  .contact-choice-mobile { display: flex; margin-top: 20px; }
+  .contact-image-shade { background: linear-gradient(180deg, #000b, #0008); }
 }
 @media (max-width: 480px) {
   .contact-form-panel .inquiry-fields { grid-template-columns: 1fr; }

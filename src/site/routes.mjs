@@ -35,6 +35,14 @@ export const legacyAutomationRoutes = new Map(automationProjects.map(({ slug }) 
   '/portfolio/automation/' + slug,
 ]));
 
+export const pagePath = location => location.split(/[?#]/, 1)[0];
+
+export function inquiryHref(service) {
+  return ['creative', 'agents', 'software'].includes(service)
+    ? `/contact?service=${service}#inquiry`
+    : undefined;
+}
+
 export function routeForPath(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   return routes.find(r => r.path === clean);

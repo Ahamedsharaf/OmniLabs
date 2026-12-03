@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode, MouseEvent } from 'react';
-import { routeHref } from '../site/routes.mjs';
+import { inquiryHref, routeForPath, routeHref } from '../site/routes.mjs';
 import { useSite, type Overlay } from '../site/runtime';
 type Props = HTMLAttributes<HTMLElement> & { to:string; children?:ReactNode; 'data-node-label'?:string };
 const overlays = new Set(['menu']);
@@ -11,7 +11,8 @@ export function RouteAction({to,children,onClick,onPointerEnter,...props}:Props)
     onClick?.(event); if(event.defaultPrevented)return;
     if(to==='dismiss')site.close(); else site.open({kind:to} as Overlay,event.currentTarget);
   }}>{children}</button>;
-  const href=routeHref(to,site.pathname);
+  const contextualInquiry = to === 'contact-page' && inquiryHref(routeForPath(site.pathname)?.id);
+  const href = contextualInquiry || routeHref(to, to === "offer:inquiry" ? site.pathname + site.search : site.pathname);
   if(!href)throw new Error(`Unmapped Wonder destination: ${to}`);
   const click=(event:MouseEvent<HTMLAnchorElement>)=>{
     onClick?.(event);
