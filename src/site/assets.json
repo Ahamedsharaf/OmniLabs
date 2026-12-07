@@ -439,22 +439,22 @@
   ],
   "industry-retail": [
     {
-      "src": "/images/industry-retail-480.webp",
+      "src": "/images/industry-retail-shopping-v2-480.webp",
       "width": 480,
-      "height": 270,
-      "bytes": 21346
+      "height": 274,
+      "bytes": 32406
     },
     {
-      "src": "/images/industry-retail-960.webp",
+      "src": "/images/industry-retail-shopping-v2-960.webp",
       "width": 960,
-      "height": 540,
-      "bytes": 54016
+      "height": 549,
+      "bytes": 80402
     },
     {
-      "src": "/images/industry-retail-1600.webp",
+      "src": "/images/industry-retail-shopping-v2-1600.webp",
       "width": 1600,
-      "height": 900,
-      "bytes": 99476
+      "height": 914,
+      "bytes": 154804
     }
   ],
   "industry-hospitality": [
