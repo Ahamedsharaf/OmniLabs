@@ -920,6 +920,9 @@ main:focus,h1:focus,h2:focus { outline:none; }
   background: #f0f4ff66;
 }
 .selected-work-marker-row:nth-child(even) .selected-work-marker { background: #f0f4ffad; }
+@media (min-width: 701px) {
+  .selected-work-marker-row:nth-child(2) .selected-work-marker:nth-child(-n+3) { visibility: hidden; }
+}
 .selected-work-marker.is-lit::before,
 .selected-work-marker.is-lit::after {
   position: absolute;
@@ -1008,7 +1011,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   padding: 14px 18px;
   overflow: hidden;
   border: 1px solid rgba(234, 239, 246, .38);
-  background: rgba(12, 16, 21, .69);
+  background: rgba(12, 16, 21, .75);
   color: #f7f7f5;
   text-decoration: none;
   transition: border-color .2s ease, background-color .2s ease;
