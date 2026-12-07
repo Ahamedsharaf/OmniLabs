@@ -86,6 +86,9 @@ async function renderContent(request: Request, url: URL, env: Env, site: SiteDoc
   if (pathname === '/' && (preview || Object.values(site.pages['/']?.nodes ?? {}).some(node => node.media))) {
     rewriter.on('link[data-home-hero]', { element: element => { element.remove(); } });
   }
+  if (preview || Object.values(site.pages[pathname]?.nodes ?? {}).some(node => node.media)) {
+    rewriter.on('link[data-page-hero]', { element: element => { element.remove(); } });
+  }
   const html = rewriter.transform(response);
   const output = request.method === 'HEAD' ? new Response(null, { headers: html.headers, status: html.status }) : html;
   return preview ? privateResponse(output) : output;

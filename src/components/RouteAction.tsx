@@ -4,10 +4,10 @@ import { useSite, type Overlay } from '../site/runtime';
 type Props = HTMLAttributes<HTMLElement> & { to:string; children?:ReactNode; 'data-node-label'?:string };
 const overlays = new Set(['menu']);
 
-export function RouteAction({to,children,onClick,onPointerEnter,...props}:Props) {
+export function RouteAction({to,children,onClick,onPointerEnter,onPointerDown,onFocus,...props}:Props) {
   const site = useSite();
   if (to === 'contact') to = 'contact-page';
-  if(to==='dismiss' || overlays.has(to)) return <button {...props} type="button" onPointerEnter={onPointerEnter} onClick={event=>{
+  if(to==='dismiss' || overlays.has(to)) return <button {...props} type="button" onPointerEnter={onPointerEnter} onPointerDown={onPointerDown} onFocus={onFocus} onClick={event=>{
     onClick?.(event); if(event.defaultPrevented)return;
     if(to==='dismiss')site.close(); else site.open({kind:to} as Overlay,event.currentTarget);
   }}>{children}</button>;
@@ -22,5 +22,11 @@ export function RouteAction({to,children,onClick,onPointerEnter,...props}:Props)
   return <a {...props} href={href} onClick={click} onPointerEnter={event=>{
     onPointerEnter?.(event);
     if (event.pointerType === 'mouse' && !event.defaultPrevented) site.prefetch(href);
+  }} onPointerDown={event=>{
+    onPointerDown?.(event);
+    if (!event.defaultPrevented) site.prefetch(href);
+  }} onFocus={event=>{
+    onFocus?.(event);
+    if (!event.defaultPrevented) site.prefetch(href);
   }}>{children}</a>;
 }

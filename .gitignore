@@ -4,6 +4,7 @@ dist/
 .deploy/
 .qa/
 .cloudflare/
+/public/assets/optimized-v1/
 .env
 .env.local
 .env.*.local

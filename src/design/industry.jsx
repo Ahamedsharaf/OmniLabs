@@ -14,7 +14,7 @@ function IndustryIndex() {
           <p>Campaigns, customer support, and business software for the way your industry works.</p>
         </header>
         <nav aria-labelledby="industry-directory-heading">
-          <IndustryCards />
+          <IndustryCards prioritize />
         </nav>
       </div>
     </div>

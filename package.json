@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/optimize-images.mjs",
     "dev": "vite --host 127.0.0.1",
-    "build": "npm run check && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs && vite build --mode worker --ssr src/worker/index.ts --outDir .cloudflare/bundle",
+    "build": "node scripts/optimize-images.mjs && npm run check && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs && vite build --mode worker --ssr src/worker/index.ts --outDir .cloudflare/bundle",
     "preview": "vite preview --host 0.0.0.0",
     "check": "node scripts/worker-types.mjs && tsc -b",
     "test": "node --test tests/*.test.mjs",
@@ -28,6 +29,7 @@
     "@vitejs/plugin-react": "^5.1.0",
     "cf": "^1.0.0-rc.4",
     "miniflare": "5.20261119.0-beta",
+    "sharp": "0.35.5",
     "typescript": "~5.9.3",
     "vite": "^7.2.0"
   }

@@ -149,6 +149,7 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   assert.equal(preview.status, 200, await preview.clone().text());
   assert.match(preview.headers.get('cache-control'), /no-store/);
   const previewHtml = await preview.text();
+  assert.doesNotMatch(previewHtml, /data-home-hero/, 'A custom hero does not preload the old image.');
   assert.match(previewHtml, /New Orsen studio headline/);
   assert.deepEqual(order(previewHtml), reversed);
   assert.match(previewHtml, /New section after cards/);
@@ -164,6 +165,7 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   assert.match(publicImage.headers.get('cache-control'), /immutable/);
   const live = await fetch('/');
   const liveHtml = await live.text();
+  assert.doesNotMatch(liveHtml, /data-home-hero/, 'Published custom heroes do not preload the old image.');
   const renderedHeading = liveHtml.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0];
   assert.match(renderedHeading, /aria-label="New Orsen studio headline"/);
   assert.match(renderedHeading, />New Orsen studio headline</);

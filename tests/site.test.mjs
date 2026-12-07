@@ -58,3 +58,19 @@ test('service inquiry links preserve context and point at the accessible form he
   assert.match(contact, /Book a 30-minute project call/);
   assert.match(contact, /Company \(optional\)/);
 });
+
+test('industry and service heroes preload the same optimized image they display', () => {
+  for (const path of ['/industries/professional-services', '/industries/hospitality-travel', '/solutions/creative-marketing']) {
+    const html = fs.readFileSync(`dist${path}/index.html`, 'utf8');
+    const preload = html.match(/<link\b[^>]*data-page-hero[^>]*>/)?.[0];
+    const source = html.match(/<source\b[^>]*type="image\/avif"[^>]*>/)?.[0];
+    assert.ok(preload && source, `${path}: optimized hero and preload are present`);
+    const preloadCandidates = /imagesrcset="([^"]+)"/i.exec(preload)?.[1];
+    const displayedCandidates = /srcset="([^"]+)"/i.exec(source)?.[1];
+    assert.equal(preloadCandidates, displayedCandidates, `${path}: the preload must not download a different image`);
+    assert.match(html, /<img\b[^>]*src="\/images\/[^\"]+\.webp"/, `${path}: WebP fallback is available`);
+    for (const candidate of preloadCandidates.split(',')) {
+      assert.ok(fs.existsSync('dist' + candidate.trim().split(/\s+/)[0]), `${path}: missing optimized image`);
+    }
+  }
+});

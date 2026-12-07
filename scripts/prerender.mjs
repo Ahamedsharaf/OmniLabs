@@ -4,10 +4,12 @@ import { structuredData } from '../src/site/structured-data.mjs';
 import { defaultSocialImage } from '../src/site/social-images.mjs';
 import { routes } from '../src/site/routes.mjs';
 import { homeHero, homeHeroPreloadMedia } from '../src/site/home-hero.mjs';
+import { routeHeroImages } from '../src/site/route-heroes.mjs';
 const origin=process.env.VITE_SITE_URL || 'https://orsenlabs.com';
 const template=await fs.readFile('dist/index.html','utf8');
 const manifest=JSON.parse(await fs.readFile('dist/.vite/manifest.json','utf8'));
 const assets=JSON.parse(await fs.readFile('src/site/assets.json','utf8'));
+const optimized=JSON.parse(await fs.readFile('src/site/optimized-images.json','utf8'));
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function collectModules(key, files) {
@@ -34,16 +36,24 @@ const heroPreloads = [
   ...homeHero.sources,
   { image: homeHero.image, media: homeHeroPreloadMedia, sizes: homeHero.sizes },
 ].map(({ image, media, sizes }) => {
-  const srcset = assets[image].map(({ src, width }) => `${src} ${width}w`).join(', ');
-  return `<link rel="preload" as="image" data-home-hero fetchpriority="high" media="${escape(media)}" imagesrcset="${srcset}" imagesizes="${sizes}" />`;
+  const srcset = (optimized[image] || assets[image]).map(({ src, width }) => `${src} ${width}w`).join(', ');
+  const type = optimized[image] ? ' type="image/avif"' : '';
+  return `<link rel="preload" as="image"${type} data-home-hero fetchpriority="high" media="${escape(media)}" imagesrcset="${srcset}" imagesizes="${sizes}" />`;
 }).join('');
+
+function pageHeroPreload(id) {
+  const hero = routeHeroImages[id];
+  if (!hero || !optimized[hero.image]) return '';
+  const srcset = optimized[hero.image].map(({ src, width }) => `${src} ${width}w`).join(', ');
+  return `<link rel="preload" as="image" type="image/avif" data-page-hero fetchpriority="high" imagesrcset="${srcset}" imagesizes="${escape(hero.sizes)}" />`;
+}
 
 for(const route of [...routes,{path:'/404',title:'Page Not Found — Omni Labs',description:'The requested page could not be found.'}]) {
   const url=new URL(route.path,origin).href;
   const head=`<link rel="canonical" href="${url}" /><meta property="og:url" content="${url}" /><meta property="og:image" content="${new URL(defaultSocialImage(route.id),origin).href}" />${route.path==='/404'?'<meta name="robots" content="noindex" />':''}`;
   const logo = ['blog', 'contact-page', 'industries', 'workflow'].includes(route.id) ? 'black' : 'white';
   const logoPreload = route.id ? `<link rel="preload" as="image" fetchpriority="high" href="/images/orsen-logo-${logo}-640-v1.webp" />` : '';
-  const priority = logoPreload + pagePreloads(route.id) + (route.id === 'home' ? heroPreloads : '');
+  const priority = logoPreload + pagePreloads(route.id) + (route.id === 'home' ? heroPreloads : pageHeroPreload(route.id));
   const html=template.replace('<!--app-html-->',await render(route.path))
     .replace(/<title>.*?<\/title>/,`<title>${escape(route.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/,`$1${escape(route.description)}`)

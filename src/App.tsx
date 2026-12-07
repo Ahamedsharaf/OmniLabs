@@ -11,6 +11,7 @@ import { structuredDataJson } from './site/structured-data.mjs';
 import { usePageMotion } from './components/usePageMotion';
 import assets from './site/assets.json';
 import { getPreparedView, loadPageView, type PageView } from './site/page-views';
+import { prefetchHero } from './site/prefetch-hero';
 import { CmsShared, SiteContent } from './cms/context';
 import { CmsEntryView, CmsResponsiveStyles, PageAdditions, cmsRoute } from './cms/content';
 import { emptySite, type SiteDocument } from './cms/model';
@@ -28,10 +29,17 @@ function fragmentTarget(path: string) {
   }
 }
 
-function prefetchPage(url: string) {
+function connectionAllowsPrefetch() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return !connection?.saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+}
+
+function prefetchPage(url: string, site: SiteDocument) {
   const route = routeForPath(pagePath(url));
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (route && !connection?.saveData) void loadPageView(route.id).catch(() => {});
+  if (!route || !connectionAllowsPrefetch()) return;
+  void loadPageView(route.id).catch(() => {});
+  const edits = site.pages[route.path]?.nodes ?? {};
+  if (!Object.values(edits).some(node => node.media)) prefetchHero(route.id);
 }
 
 export function App({ initialPath, initialView, initialSite = emptySite, preview = false }: {
@@ -53,6 +61,31 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
   const route=cmsRoute(pathname, content);
   usePageMotion(route?.id||'404');
   function close(){setOverlay(null);}
+
+  useEffect(() => {
+    if (preview || !connectionAllowsPrefetch()) return;
+    let timer = 0;
+    let idle = 0;
+    const prepare = () => {
+      timer = window.setTimeout(() => {
+        const warm = () => {
+          if (document.visibilityState !== 'visible') return;
+          for (const id of ['solutions', 'creative', 'industries', 'portfolio', 'blog', 'contact-page']) {
+            void loadPageView(id).catch(() => {});
+          }
+        };
+        if ('requestIdleCallback' in window) idle = window.requestIdleCallback(warm, { timeout: 4000 });
+        else warm();
+      }, 1200);
+    };
+    if (document.readyState === 'complete') prepare();
+    else window.addEventListener('load', prepare, { once: true });
+    return () => {
+      window.removeEventListener('load', prepare);
+      window.clearTimeout(timer);
+      if (idle && 'cancelIdleCallback' in window) window.cancelIdleCallback(idle);
+    };
+  }, [preview]);
 
   const navigate = useCallback((url: string, push = true) => {
     const request = ++requestNumber.current;
@@ -149,7 +182,7 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
     return()=>document.body.classList.remove('has-dialog');
   },[overlay]);
   return <SiteContent.Provider value={{ site: content, path: pathname.replace(/\/+$/, '') || '/' }}>
-  <RuntimeContext.Provider value={{pathname,search,navigate,prefetch:prefetchPage,open:(next,element)=>{
+  <RuntimeContext.Provider value={{pathname,search,navigate,prefetch:url=>prefetchPage(url, content),open:(next,element)=>{
     if (!dialog.current?.open) trigger.current=element;
     setOverlay(next);
   },close}}>

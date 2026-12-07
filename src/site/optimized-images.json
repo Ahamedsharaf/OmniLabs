@@ -1,0 +1,405 @@
+{
+  "business-workspace": [
+    {
+      "src": "/assets/optimized-v1/business-workspace-480-80f4c358e0c5.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-960-ba418dbc1453.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-1600-8946534d091f.avif",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-1672-7f3bf72f6be7.avif",
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "business-workspace-phone": [
+    {
+      "src": "/assets/optimized-v1/business-workspace-phone-540-031ada8433bc.avif",
+      "width": 540,
+      "height": 565
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-phone-900-f109a795d5c7.avif",
+      "width": 900,
+      "height": 941
+    }
+  ],
+  "business-workspace-4k": [
+    {
+      "src": "/assets/optimized-v1/business-workspace-1920-171142f0d713.avif",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-2560-2b44822cafcf.avif",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-3072-7cfaedbb998f.avif",
+      "width": 3072,
+      "height": 1728
+    },
+    {
+      "src": "/assets/optimized-v1/business-workspace-3840-c659d9c67f9e.avif",
+      "width": 3840,
+      "height": 2160
+    }
+  ],
+  "industry-retail": [
+    {
+      "src": "/assets/optimized-v1/industry-retail-supplied-dec7-480-3367731c9a35.avif",
+      "width": 480,
+      "height": 274
+    },
+    {
+      "src": "/assets/optimized-v1/industry-retail-supplied-dec7-960-b9764d198dc2.avif",
+      "width": 960,
+      "height": 549
+    },
+    {
+      "src": "/assets/optimized-v1/industry-retail-supplied-dec7-1659-46c1fdc9ebb5.avif",
+      "width": 1659,
+      "height": 948
+    },
+    {
+      "src": "/assets/optimized-v1/industry-retail-consistent-2560-154412d9505a.avif",
+      "width": 2560,
+      "height": 1463
+    },
+    {
+      "src": "/assets/optimized-v1/industry-retail-consistent-3840-95c241bc222f.avif",
+      "width": 3840,
+      "height": 2194
+    }
+  ],
+  "industry-hospitality": [
+    {
+      "src": "/assets/optimized-v1/industry-hospitality-supplied-dec7-480-35e6fe31faed.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/industry-hospitality-supplied-dec7-960-d19292aa3d8f.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/industry-hospitality-supplied-dec7-1672-1cb66ff5221c.avif",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/assets/optimized-v1/industry-hospitality-consistent-2560-c3e96975f292.avif",
+      "width": 2560,
+      "height": 1441
+    },
+    {
+      "src": "/assets/optimized-v1/industry-hospitality-consistent-3840-d03e2dca13bc.avif",
+      "width": 3840,
+      "height": 2161
+    }
+  ],
+  "industry-realestate": [
+    {
+      "src": "/assets/optimized-v1/industry-realestate-supplied-dec7-480-fcbdbdcd8349.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/industry-realestate-supplied-dec7-960-e758bf5dbe40.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/industry-realestate-supplied-dec7-1672-e61d4879a696.avif",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/assets/optimized-v1/industry-realestate-consistent-2560-1172a686656c.avif",
+      "width": 2560,
+      "height": 1441
+    },
+    {
+      "src": "/assets/optimized-v1/industry-realestate-consistent-3840-5a9e7337ae3f.avif",
+      "width": 3840,
+      "height": 2161
+    }
+  ],
+  "industry-professional": [
+    {
+      "src": "/assets/optimized-v1/industry-professional-consistent-480-0ccf941127e7.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/industry-professional-consistent-960-0d5b20557338.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/industry-professional-consistent-1672-71856f4ed196.avif",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/assets/optimized-v1/industry-professional-consistent-2560-6e88d85cba5f.avif",
+      "width": 2560,
+      "height": 1441
+    },
+    {
+      "src": "/assets/optimized-v1/industry-professional-consistent-3840-a28551dbccff.avif",
+      "width": 3840,
+      "height": 2161
+    }
+  ],
+  "industry-growing": [
+    {
+      "src": "/assets/optimized-v1/industry-growing-supplied-dec7-480-f772e837e734.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/industry-growing-supplied-dec7-960-a534ee804935.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/industry-growing-supplied-dec7-1672-074de0315949.avif",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/assets/optimized-v1/industry-growing-consistent-2560-792db136d02d.avif",
+      "width": 2560,
+      "height": 1441
+    },
+    {
+      "src": "/assets/optimized-v1/industry-growing-consistent-3840-f015783c443e.avif",
+      "width": 3840,
+      "height": 2161
+    }
+  ],
+  "industry-enterprise": [
+    {
+      "src": "/assets/optimized-v1/industry-enterprise-supplied-dec7-480-1aa3801ef5ab.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/industry-enterprise-supplied-dec7-960-9aa730e18abf.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/industry-enterprise-supplied-dec7-1672-03206663aa69.avif",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/assets/optimized-v1/industry-enterprise-consistent-2560-4a87f11dd74a.avif",
+      "width": 2560,
+      "height": 1441
+    },
+    {
+      "src": "/assets/optimized-v1/industry-enterprise-consistent-3840-f535ad39dc52.avif",
+      "width": 3840,
+      "height": 2161
+    }
+  ],
+  "campaign-window-still": [
+    {
+      "src": "/assets/optimized-v1/campaign-window-still-480-f93f2be0a3ed.avif",
+      "width": 480,
+      "height": 320
+    },
+    {
+      "src": "/assets/optimized-v1/campaign-window-still-960-53bdbf2f5631.avif",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "src": "/assets/optimized-v1/campaign-window-still-1440-fcb6f3946efe.avif",
+      "width": 1440,
+      "height": 960
+    }
+  ],
+  "agents-film": [
+    {
+      "src": "/assets/optimized-v1/agents-film-480-4359647f56c7.avif",
+      "width": 480,
+      "height": 361
+    },
+    {
+      "src": "/assets/optimized-v1/agents-film-735-505073ac9936.avif",
+      "width": 735,
+      "height": 553
+    }
+  ],
+  "retro-office-restored": [
+    {
+      "src": "/assets/optimized-v1/retro-office-restored-720-1cc920610702.avif",
+      "width": 720,
+      "height": 499
+    },
+    {
+      "src": "/assets/optimized-v1/retro-office-restored-1440-5a43f24e49de.avif",
+      "width": 1440,
+      "height": 998
+    },
+    {
+      "src": "/assets/optimized-v1/retro-office-restored-3840-abd0a60fd74e.avif",
+      "width": 3840,
+      "height": 2662
+    },
+    {
+      "src": "/assets/optimized-v1/retro-office-restored-7680-1c3f033341fe.avif",
+      "width": 7680,
+      "height": 5324
+    }
+  ],
+  "creative-film-still": [
+    {
+      "src": "/assets/optimized-v1/creative-film-still-720-44498e6e2927.avif",
+      "width": 720,
+      "height": 550
+    },
+    {
+      "src": "/assets/optimized-v1/creative-film-still-1440-f0ed5844005d.avif",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "src": "/assets/optimized-v1/creative-film-still-3840-d4aa3e4b4436.avif",
+      "width": 3840,
+      "height": 2933
+    },
+    {
+      "src": "/assets/optimized-v1/creative-film-still-7680-1bea8c8262fe.avif",
+      "width": 7680,
+      "height": 5867
+    }
+  ],
+  "agents-studio": [
+    {
+      "src": "/assets/optimized-v1/agents-studio-768-831e229b9b7f.avif",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "src": "/assets/optimized-v1/agents-studio-1024-5c602d80114c.avif",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "studio-conversation": [
+    {
+      "src": "/assets/optimized-v1/studio-conversation-480-661cfc8fdf8a.avif",
+      "width": 480,
+      "height": 160
+    },
+    {
+      "src": "/assets/optimized-v1/studio-conversation-960-a268fd361336.avif",
+      "width": 960,
+      "height": 320
+    },
+    {
+      "src": "/assets/optimized-v1/studio-conversation-1600-f9d6958f2b5e.avif",
+      "width": 1600,
+      "height": 533
+    },
+    {
+      "src": "/assets/optimized-v1/studio-conversation-2048-5e4ce3684902.avif",
+      "width": 2048,
+      "height": 682
+    }
+  ],
+  "film-production": [
+    {
+      "src": "/assets/optimized-v1/film-production-480-b96c11308a0b.avif",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "src": "/assets/optimized-v1/film-production-736-62204e41d90d.avif",
+      "width": 736,
+      "height": 736
+    },
+    {
+      "src": "/assets/optimized-v1/film-production-1200-60d7af14d074.avif",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "src": "/assets/optimized-v1/film-production-1600-2a39cac993ed.avif",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "src": "/assets/optimized-v1/film-production-2208-3440e8ca8e1a.avif",
+      "width": 2208,
+      "height": 2208
+    }
+  ],
+  "industry-business": [
+    {
+      "src": "/assets/optimized-v1/industry-business-480-382897e9ee47.avif",
+      "width": 480,
+      "height": 270
+    },
+    {
+      "src": "/assets/optimized-v1/industry-business-960-6c3ee5725412.avif",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "src": "/assets/optimized-v1/industry-business-1600-65b77edee3e1.avif",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "slate-light": [
+    {
+      "src": "/assets/optimized-v1/slate-light-480-4ff2bc20c4f2.avif",
+      "width": 480,
+      "height": 274
+    },
+    {
+      "src": "/assets/optimized-v1/slate-light-960-127a49b7b59e.avif",
+      "width": 960,
+      "height": 549
+    },
+    {
+      "src": "/assets/optimized-v1/slate-light-1600-de456c9c0e51.avif",
+      "width": 1600,
+      "height": 914
+    }
+  ],
+  "monochrome-motion": [
+    {
+      "src": "/assets/optimized-v1/monochrome-motion-480-584e74c6a2cb.avif",
+      "width": 480,
+      "height": 274
+    },
+    {
+      "src": "/assets/optimized-v1/monochrome-motion-960-25b58d7f7147.avif",
+      "width": 960,
+      "height": 549
+    },
+    {
+      "src": "/assets/optimized-v1/monochrome-motion-1600-ae5e6879971c.avif",
+      "width": 1600,
+      "height": 914
+    }
+  ]
+}

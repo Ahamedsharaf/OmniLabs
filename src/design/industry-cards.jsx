@@ -2,15 +2,16 @@ import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { industryPages } from "../site/industry-data.mjs";
 
-export function IndustryCards({ ids = Object.keys(industryPages), heading: CardHeading = "h2" }) {
+export function IndustryCards({ ids = Object.keys(industryPages), heading: CardHeading = "h2", prioritize = false }) {
   return (
     <ul className="industry-card-grid industry-directory" role="list">
-      {ids.map(id => {
+      {ids.map((id, index) => {
         const industry = industryPages[id];
         return (
           <li key={id}>
             <RouteAction to={id} className="industry-card">
               <Artwork image={industry.image} data-node-label="Industry card image" className="industry-card-image"
+                eager={prioritize && index < 3} priority="auto"
                 sizes="(max-width: 620px) 92vw, (max-width: 920px) 46vw, 440px" />
               <div className="industry-card-copy">
                 <CardHeading>{industry.name}</CardHeading>
