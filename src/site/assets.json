@@ -459,22 +459,22 @@
   ],
   "industry-hospitality": [
     {
-      "src": "/images/industry-hospitality-480.webp",
+      "src": "/images/industry-hospitality-original-v3-480.webp",
       "width": 480,
       "height": 270,
-      "bytes": 21256
+      "bytes": 20176
     },
     {
-      "src": "/images/industry-hospitality-960.webp",
+      "src": "/images/industry-hospitality-original-v3-960.webp",
       "width": 960,
       "height": 540,
-      "bytes": 58404
+      "bytes": 44470
     },
     {
-      "src": "/images/industry-hospitality-1600.webp",
+      "src": "/images/industry-hospitality-original-v3-1600.webp",
       "width": 1600,
       "height": 900,
-      "bytes": 112360
+      "bytes": 77830
     }
   ],
   "industry-realestate": [
