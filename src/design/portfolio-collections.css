@@ -97,6 +97,7 @@
 @media (max-width: 480px) {
   .creative-project-grid { grid-template-columns: 1fr; }
   .creative-project-grid[data-portrait=true] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-page .home-card-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 .creative-project figcaption strong { display: block; margin-top: 10px; font-weight: 500; }
