@@ -457,10 +457,16 @@
       "bytes": 102404
     },
     {
-      "src": "/images/industry-retail-8k.webp",
-      "width": 7680,
-      "height": 4320,
-      "bytes": 561254
+      "src": "/images/industry-retail-consistent-2560.webp",
+      "width": 2560,
+      "height": 1463,
+      "bytes": 298654
+    },
+    {
+      "src": "/images/industry-retail-consistent-3840.webp",
+      "width": 3840,
+      "height": 2194,
+      "bytes": 481284
     }
   ],
   "industry-hospitality": [
@@ -483,10 +489,16 @@
       "bytes": 210332
     },
     {
-      "src": "/images/industry-hospitality-8k.webp",
-      "width": 7680,
-      "height": 4320,
-      "bytes": 392326
+      "src": "/images/industry-hospitality-consistent-2560.webp",
+      "width": 2560,
+      "height": 1441,
+      "bytes": 594390
+    },
+    {
+      "src": "/images/industry-hospitality-consistent-3840.webp",
+      "width": 3840,
+      "height": 2161,
+      "bytes": 911332
     }
   ],
   "industry-realestate": [
@@ -509,36 +521,48 @@
       "bytes": 127910
     },
     {
-      "src": "/images/industry-realestate-8k.webp",
-      "width": 7680,
-      "height": 4320,
-      "bytes": 369500
+      "src": "/images/industry-realestate-consistent-2560.webp",
+      "width": 2560,
+      "height": 1441,
+      "bytes": 381676
+    },
+    {
+      "src": "/images/industry-realestate-consistent-3840.webp",
+      "width": 3840,
+      "height": 2161,
+      "bytes": 604808
     }
   ],
   "industry-professional": [
     {
-      "src": "/images/industry-professional-supplied-dec7-480.webp",
+      "src": "/images/industry-professional-consistent-480.webp",
       "width": 480,
       "height": 270,
-      "bytes": 15056
+      "bytes": 18506
     },
     {
-      "src": "/images/industry-professional-supplied-dec7-960.webp",
+      "src": "/images/industry-professional-consistent-960.webp",
       "width": 960,
       "height": 540,
-      "bytes": 48430
+      "bytes": 65438
     },
     {
-      "src": "/images/industry-professional-supplied-dec7-1672.webp",
+      "src": "/images/industry-professional-consistent-1672.webp",
       "width": 1672,
       "height": 941,
-      "bytes": 67862
+      "bytes": 174892
     },
     {
-      "src": "/images/industry-professional-8k.webp",
-      "width": 7680,
-      "height": 4320,
-      "bytes": 459796
+      "src": "/images/industry-professional-consistent-2560.webp",
+      "width": 2560,
+      "height": 1441,
+      "bytes": 291674
+    },
+    {
+      "src": "/images/industry-professional-consistent-3840.webp",
+      "width": 3840,
+      "height": 2161,
+      "bytes": 488658
     }
   ],
   "industry-growing": [
@@ -561,10 +585,16 @@
       "bytes": 119752
     },
     {
-      "src": "/images/industry-growing-8k.webp",
-      "width": 7680,
-      "height": 4320,
-      "bytes": 643412
+      "src": "/images/industry-growing-consistent-2560.webp",
+      "width": 2560,
+      "height": 1441,
+      "bytes": 354202
+    },
+    {
+      "src": "/images/industry-growing-consistent-3840.webp",
+      "width": 3840,
+      "height": 2161,
+      "bytes": 553790
     }
   ],
   "industry-enterprise": [
@@ -587,10 +617,16 @@
       "bytes": 137788
     },
     {
-      "src": "/images/industry-enterprise-8k.webp",
-      "width": 7680,
-      "height": 4320,
-      "bytes": 692428
+      "src": "/images/industry-enterprise-consistent-2560.webp",
+      "width": 2560,
+      "height": 1441,
+      "bytes": 402226
+    },
+    {
+      "src": "/images/industry-enterprise-consistent-3840.webp",
+      "width": 3840,
+      "height": 2161,
+      "bytes": 626182
     }
   ],
   "industry-business": [
