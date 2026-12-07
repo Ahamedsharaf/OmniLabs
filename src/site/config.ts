@@ -5,7 +5,7 @@ function httpsUrl(value: string | undefined): string | undefined {
 }
 export const siteConfig = {
   calUrl: httpsUrl(import.meta.env.VITE_CAL_BOOKING_URL || 'https://cal.com/ahamedsharaf/30min'),
-  siteUrl: httpsUrl(import.meta.env.VITE_SITE_URL || 'https://orsenlabs.ahamedsaraf18.workers.dev')!,
+  siteUrl: httpsUrl(import.meta.env.VITE_SITE_URL || 'https://orsenlabs.com')!,
   contactEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(import.meta.env.VITE_CONTACT_EMAIL || '') ? import.meta.env.VITE_CONTACT_EMAIL : undefined,
 };
 
