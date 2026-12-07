@@ -879,6 +879,69 @@ main:focus,h1:focus,h2:focus { outline:none; }
   border-color: #00000016;
   border-radius: 8px;
 }
+.homepage > .selected-work {
+  padding-block: clamp(48px, 5.5vw, 76px);
+  background: #202022;
+  color: #fff;
+}
+.selected-work-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+}
+.selected-work-column { min-width: 0; }
+.selected-work-column h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.selected-work-column ul { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.selected-work-card {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 88px;
+  overflow: hidden;
+  border: 1px solid #a5a5a5;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.selected-work-card:is(:hover, :focus-visible) { border-color: #fff; background: #303032; }
+.selected-work-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.selected-work-card .selected-work-image,
+.selected-work-card .project-artwork {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  flex: 0 0 100px;
+  width: 100px;
+  min-height: 88px;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #303032;
+}
+.selected-work-image > img:not(.artwork-image) { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.selected-work-card .project-lockup { width: 68%; }
+.selected-work-card-copy { display: grid; gap: 5px; min-width: 0; padding: 12px 14px; }
+.selected-work-card-title { font-size: 15px; font-weight: 500; line-height: 1.25; }
+.selected-work-card-detail { color: #c5c5c5; font-size: 12px; line-height: 1.3; }
+.selected-work-card-arrow { margin-left: auto; padding: 0 14px 0 0; color: #d5d5d5; font-size: 17px; }
+@media (max-width: 900px) {
+  .selected-work-card .selected-work-image,
+  .selected-work-card .project-artwork { flex-basis: 72px; width: 72px; }
+  .selected-work-card-copy { padding-inline: 10px; }
+  .selected-work-card-arrow { padding-right: 10px; }
+}
+@media (max-width: 700px) {
+  .selected-work-columns { grid-template-columns: 1fr; gap: 28px; }
+  .selected-work-card .selected-work-image,
+  .selected-work-card .project-artwork { flex-basis: 96px; width: 96px; }
+}
 @media (max-width: 620px) {
   .homepage .home-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
