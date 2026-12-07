@@ -8,9 +8,13 @@ const original = JSON.parse(await readFile('src/site/assets.json', 'utf8'));
 const outputDirectory = 'public/assets/optimized-v1';
 await mkdir(outputDirectory, { recursive: true });
 const optimized = {};
+const placeholders = {};
 const jobs = [];
 for (const key of optimizedImageKeys) {
   if (!original[key]) throw new Error(`Missing artwork: ${key}`);
+  const thumbnail = await sharp(path.join('public', original[key][0].src))
+    .resize({ width: 32 }).blur(1).webp({ quality: 30 }).toBuffer();
+  placeholders[key] = `data:image/webp;base64,${thumbnail.toString('base64')}`;
   optimized[key] = [];
   for (const image of original[key]) {
     const input = path.join('public', image.src);
@@ -39,4 +43,5 @@ async function convert() {
 }
 await Promise.all([convert(), convert()]);
 await writeFile('src/site/optimized-images.json', JSON.stringify(optimized, null, 2) + '\n');
+await writeFile('src/site/image-placeholders.json', JSON.stringify(placeholders, null, 2) + '\n');
 console.log(`Prepared ${jobs.length} AVIF variants: ${(before / 1e6).toFixed(2)} MB → ${(after / 1e6).toFixed(2)} MB (WebP fallback retained).`);

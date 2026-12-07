@@ -74,3 +74,10 @@ test('industry and service heroes preload the same optimized image they display'
     }
   }
 });
+
+test('industry cards have an inline preview while their full images load', () => {
+  const html = fs.readFileSync('dist/industries/index.html', 'utf8');
+  const cards = [...html.matchAll(/<div\b[^>]*data-node-label="Industry card image"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(cards.length, 6);
+  for (const card of cards) assert.match(card, /background-image:url\(&quot;data:image\/webp;base64,/);
+});

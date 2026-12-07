@@ -166,6 +166,9 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   const live = await fetch('/');
   const liveHtml = await live.text();
   assert.doesNotMatch(liveHtml, /data-home-hero/, 'Published custom heroes do not preload the old image.');
+  const editedHeroFrame = liveHtml.match(/<div\b[^>]*data-node-label="Window-side Hero Photograph"[^>]*>/)?.[0];
+  assert.ok(editedHeroFrame);
+  assert.doesNotMatch(editedHeroFrame, /data:image\/webp;base64/, 'A replacement image must not flash the original preview.');
   const renderedHeading = liveHtml.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0];
   assert.match(renderedHeading, /aria-label="New Orsen studio headline"/);
   assert.match(renderedHeading, />New Orsen studio headline</);

@@ -11,7 +11,7 @@ import { structuredDataJson } from './site/structured-data.mjs';
 import { usePageMotion } from './components/usePageMotion';
 import assets from './site/assets.json';
 import { getPreparedView, loadPageView, type PageView } from './site/page-views';
-import { prefetchHero } from './site/prefetch-hero';
+import { prefetchHero, prefetchIndustryCards } from './site/prefetch-hero';
 import { CmsShared, SiteContent } from './cms/context';
 import { CmsEntryView, CmsResponsiveStyles, PageAdditions, cmsRoute } from './cms/content';
 import { emptySite, type SiteDocument } from './cms/model';
@@ -39,7 +39,10 @@ function prefetchPage(url: string, site: SiteDocument) {
   if (!route || !connectionAllowsPrefetch()) return;
   void loadPageView(route.id).catch(() => {});
   const edits = site.pages[route.path]?.nodes ?? {};
-  if (!Object.values(edits).some(node => node.media)) prefetchHero(route.id);
+  if (!Object.values(edits).some(node => node.media)) {
+    prefetchHero(route.id);
+    if (route.id === 'industries') prefetchIndustryCards();
+  }
 }
 
 export function App({ initialPath, initialView, initialSite = emptySite, preview = false }: {
@@ -73,6 +76,7 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
           for (const id of ['solutions', 'creative', 'industries', 'portfolio', 'blog', 'contact-page']) {
             void loadPageView(id).catch(() => {});
           }
+          if (!Object.values(content.pages['/industries']?.nodes ?? {}).some(node => node.media)) prefetchIndustryCards();
         };
         if ('requestIdleCallback' in window) idle = window.requestIdleCallback(warm, { timeout: 4000 });
         else warm();
@@ -85,7 +89,7 @@ export function App({ initialPath, initialView, initialSite = emptySite, preview
       window.clearTimeout(timer);
       if (idle && 'cancelIdleCallback' in window) window.cancelIdleCallback(idle);
     };
-  }, [preview]);
+  }, [preview, content]);
 
   const navigate = useCallback((url: string, push = true) => {
     const request = ++requestNumber.current;
