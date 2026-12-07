@@ -523,13 +523,18 @@ main:focus,h1:focus,h2:focus { outline:none; }
   .home-challenges .artwork-image { transition: transform .45s var(--entrance-ease); }
   .home-challenges a:hover .artwork-image { transform: scale(1.025); }
 }
+.homepage > .home-challenges {
+  padding: clamp(64px, 6.5vw, 96px) var(--home-gutter) clamp(48px, 5vw, 76px);
+  background: linear-gradient(180deg, #e8ebf1 0%, #f6f7f9 35%, #fff 100%);
+}
 /* Image-led challenge cards */
 [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] {
   min-height: 0;
   aspect-ratio: 1.05;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   isolation: isolate;
+  outline-offset: 4px;
 }
 [data-node-label="Business Challenge Gallery"] [data-node-label="Creative Film Still"] > .artwork-image {
   transform: scale(1.18);
@@ -539,22 +544,42 @@ main:focus,h1:focus,h2:focus { outline:none; }
   .home-challenges a:hover [data-node-label="Creative Film Still"] > .artwork-image { transform: scale(1.21); }
 }
 [data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Photograph Contrast"] {
-  background-image: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.16) 54%, rgba(0,0,0,.78) 100%);
+  background-image: linear-gradient(180deg, rgba(12,16,24,.04) 28%, rgba(12,16,24,.15) 55%, rgba(9,12,19,.82) 100%);
 }
 [data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Header"] {
   position: absolute;
   inset: auto 0 0;
   padding: clamp(20px, 2vw, 32px);
+  align-items: end;
+  gap: 16px;
   z-index: 2;
 }
 [data-node-label="Business Challenge Gallery"] [data-node-label="Challenge Concept Title"] {
-  max-width: 100%;
+  max-width: calc(100% - 52px);
   font-size: clamp(24px, 2.2vw, 34px);
   line-height: 1.14;
   letter-spacing: -.04em;
   text-wrap: balance;
 }
-[data-node-label="Business Challenge Gallery"] [data-node-label="Concept Link Control"] { display: none; }
+[data-node-label="Business Challenge Gallery"] [data-node-label="Concept Link Control"] {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.55);
+  background: rgba(15,19,26,.24);
+}
+[data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"]:focus-visible {
+  outline: 3px solid #243f54;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-node-label="Business Challenge Gallery"] [data-node-label="Concept Link Control"] {
+    transition: background-color .25s ease, transform .25s ease;
+  }
+  [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"]:hover [data-node-label="Concept Link Control"] {
+    background: rgba(255,255,255,.18);
+    transform: translate(2px, -2px);
+  }
+}
 
 @media (max-width: 639px) {
   [data-node-label="Business Challenge Gallery"] [data-node-label="Business Challenge Concept"] { aspect-ratio: 1.08; }
@@ -884,7 +909,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   isolation: isolate;
   overflow: hidden;
   padding-block: clamp(48px, 5vw, 72px);
-  background: linear-gradient(155deg, #656d78, #252c37);
+  background: linear-gradient(155deg, #707685, #1a202c);
   color: #fff;
 }
 .selected-work-scene {
@@ -901,7 +926,9 @@ main:focus,h1:focus,h2:focus { outline:none; }
   inset: -4%;
   content: "";
   background:
-    linear-gradient(180deg, #161b2440, #161b2450 44%, #161b241a),
+    linear-gradient(180deg, rgba(20,24,37,.25) 0%, rgba(20,24,37,.27) 48%, rgba(14,18,29,.7) 100%),
+    radial-gradient(ellipse at 18% 0%, rgba(137,153,195,.38), transparent 55%),
+    radial-gradient(ellipse at 82% 32%, rgba(145,115,154,.23), transparent 52%),
     url("/images/work-atmosphere-silver.webp") center 52% / cover no-repeat;
 }
 .selected-work-lattice {
@@ -1010,13 +1037,15 @@ main:focus,h1:focus,h2:focus { outline:none; }
   min-height: 78px;
   padding: 14px 18px;
   overflow: hidden;
-  border: 1px solid rgba(234, 239, 246, .38);
-  background: rgba(12, 16, 21, .75);
+  border: 1px solid rgba(235, 239, 250, .3);
+  border-radius: 4px;
+  background: linear-gradient(125deg, rgba(32, 37, 52, .88), rgba(14, 18, 29, .86));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
   color: #f7f7f5;
   text-decoration: none;
   transition: border-color .2s ease, background-color .2s ease;
 }
-.selected-work-card:is(:hover, :focus-visible) { border-color: #f2f4f6; background: rgba(12, 16, 21, .72); }
+.selected-work-card:is(:hover, :focus-visible) { border-color: rgba(255,255,255,.8); background: linear-gradient(125deg, rgba(50, 56, 76, .95), rgba(20, 25, 39, .94)); }
 .selected-work-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .selected-work-card-copy { display: grid; gap: 4px; min-width: 0; }
 .selected-work-card-title { font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
@@ -1028,7 +1057,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   .selected-work-marker-row:nth-child(even) { padding-inline: 12.5%; }
   .selected-work-marker-row:nth-child(odd) .selected-work-marker:nth-child(n+6),
   .selected-work-marker-row:nth-child(even) .selected-work-marker:nth-child(n+5) { display: none; }
-  .selected-work-atmosphere::before { background-position: center, 42% center; }
+  .selected-work-atmosphere::before { background-position: center, center, center, 42% center; }
 }
 @media (max-width: 620px) {
   .homepage .home-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
