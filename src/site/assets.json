@@ -455,6 +455,12 @@
       "width": 1659,
       "height": 948,
       "bytes": 102404
+    },
+    {
+      "src": "/images/industry-retail-8k.webp",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 561254
     }
   ],
   "industry-hospitality": [
@@ -475,6 +481,12 @@
       "width": 1672,
       "height": 941,
       "bytes": 210332
+    },
+    {
+      "src": "/images/industry-hospitality-8k.webp",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 392326
     }
   ],
   "industry-realestate": [
@@ -495,6 +507,12 @@
       "width": 1672,
       "height": 941,
       "bytes": 127910
+    },
+    {
+      "src": "/images/industry-realestate-8k.webp",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 369500
     }
   ],
   "industry-professional": [
@@ -515,6 +533,12 @@
       "width": 1672,
       "height": 941,
       "bytes": 67862
+    },
+    {
+      "src": "/images/industry-professional-8k.webp",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 459796
     }
   ],
   "industry-growing": [
@@ -535,6 +559,12 @@
       "width": 1672,
       "height": 941,
       "bytes": 119752
+    },
+    {
+      "src": "/images/industry-growing-8k.webp",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 643412
     }
   ],
   "industry-enterprise": [
@@ -555,6 +585,12 @@
       "width": 1672,
       "height": 941,
       "bytes": 137788
+    },
+    {
+      "src": "/images/industry-enterprise-8k.webp",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 692428
     }
   ],
   "industry-business": [
