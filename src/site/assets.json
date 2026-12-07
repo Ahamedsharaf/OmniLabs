@@ -497,26 +497,6 @@
       "bytes": 54778
     }
   ],
-  "industry-business": [
-    {
-      "src": "/images/industry-business-480.webp",
-      "width": 480,
-      "height": 270,
-      "bytes": 15006
-    },
-    {
-      "src": "/images/industry-business-960.webp",
-      "width": 960,
-      "height": 540,
-      "bytes": 37844
-    },
-    {
-      "src": "/images/industry-business-1600.webp",
-      "width": 1600,
-      "height": 900,
-      "bytes": 73948
-    }
-  ],
   "industry-professional": [
     {
       "src": "/images/industry-professional-original-v3-480.webp",
@@ -535,6 +515,66 @@
       "width": 1600,
       "height": 900,
       "bytes": 76676
+    }
+  ],
+  "industry-growing": [
+    {
+      "src": "/images/industry-growing-original-v3-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 29036
+    },
+    {
+      "src": "/images/industry-growing-original-v3-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 76024
+    },
+    {
+      "src": "/images/industry-growing-original-v3-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 140006
+    }
+  ],
+  "industry-enterprise": [
+    {
+      "src": "/images/industry-enterprise-original-v3-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 27212
+    },
+    {
+      "src": "/images/industry-enterprise-original-v3-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 81168
+    },
+    {
+      "src": "/images/industry-enterprise-original-v3-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 146256
+    }
+  ],
+  "industry-business": [
+    {
+      "src": "/images/industry-business-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 15006
+    },
+    {
+      "src": "/images/industry-business-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 37844
+    },
+    {
+      "src": "/images/industry-business-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 73948
     }
   ]
 }

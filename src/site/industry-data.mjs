@@ -38,7 +38,7 @@ export const industryPages = {
   professional: {
     name: 'Professional services',
     menuDescription: 'Bring client communication, internal knowledge, and delivery together.',
-    image: 'industry-business',
+    image: 'industry-professional',
     title: 'Get a client brief ready to review.',
     intro: 'Collect the requirements and documents your team needs in one place, then send the brief to the right person.',
     workflow: [
@@ -50,7 +50,7 @@ export const industryPages = {
   growing: {
     name: 'Growing businesses',
     menuDescription: 'Connect more of your business as your team grows.',
-    image: 'creative-workspace',
+    image: 'industry-growing',
     title: 'Handle more enquiries with the team you have.',
     intro: 'Connect the campaigns that bring in leads with the tools your team uses to answer and follow up.',
     workflow: [
@@ -62,7 +62,7 @@ export const industryPages = {
   enterprise: {
     name: 'Enterprise teams',
     menuDescription: 'Plan AI adoption around business objectives and existing systems.',
-    image: 'studio-conversation',
+    image: 'industry-enterprise',
     title: 'AI that fits the systems you run.',
     intro: 'Connect approved data and existing tools. Set what the assistant can do, who can approve an exception, and what gets recorded.',
     workflow: [
