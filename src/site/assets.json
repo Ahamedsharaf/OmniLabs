@@ -439,22 +439,22 @@
   ],
   "industry-retail": [
     {
-      "src": "/images/industry-retail-shopping-v2-480.webp",
+      "src": "/images/industry-retail-original-v3-480.webp",
       "width": 480,
-      "height": 274,
-      "bytes": 32406
+      "height": 270,
+      "bytes": 24842
     },
     {
-      "src": "/images/industry-retail-shopping-v2-960.webp",
+      "src": "/images/industry-retail-original-v3-960.webp",
       "width": 960,
-      "height": 549,
-      "bytes": 80402
+      "height": 540,
+      "bytes": 55064
     },
     {
-      "src": "/images/industry-retail-shopping-v2-1600.webp",
+      "src": "/images/industry-retail-original-v3-1600.webp",
       "width": 1600,
-      "height": 914,
-      "bytes": 154804
+      "height": 900,
+      "bytes": 95358
     }
   ],
   "industry-hospitality": [
@@ -479,22 +479,22 @@
   ],
   "industry-realestate": [
     {
-      "src": "/images/industry-realestate-480.webp",
+      "src": "/images/industry-realestate-original-v3-480.webp",
       "width": 480,
       "height": 270,
-      "bytes": 21488
+      "bytes": 12078
     },
     {
-      "src": "/images/industry-realestate-960.webp",
+      "src": "/images/industry-realestate-original-v3-960.webp",
       "width": 960,
       "height": 540,
-      "bytes": 59500
+      "bytes": 29288
     },
     {
-      "src": "/images/industry-realestate-1600.webp",
+      "src": "/images/industry-realestate-original-v3-1600.webp",
       "width": 1600,
       "height": 900,
-      "bytes": 114258
+      "bytes": 54778
     }
   ],
   "industry-business": [
@@ -515,6 +515,26 @@
       "width": 1600,
       "height": 900,
       "bytes": 73948
+    }
+  ],
+  "industry-professional": [
+    {
+      "src": "/images/industry-professional-original-v3-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 19328
+    },
+    {
+      "src": "/images/industry-professional-original-v3-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 43850
+    },
+    {
+      "src": "/images/industry-professional-original-v3-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 76676
     }
   ]
 }
