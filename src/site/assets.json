@@ -499,22 +499,22 @@
   ],
   "industry-professional": [
     {
-      "src": "/images/industry-professional-original-v3-480.webp",
+      "src": "/images/industry-professional-supplied-dec7-480.webp",
       "width": 480,
       "height": 270,
-      "bytes": 19328
+      "bytes": 15056
     },
     {
-      "src": "/images/industry-professional-original-v3-960.webp",
+      "src": "/images/industry-professional-supplied-dec7-960.webp",
       "width": 960,
       "height": 540,
-      "bytes": 43850
+      "bytes": 48430
     },
     {
-      "src": "/images/industry-professional-original-v3-1600.webp",
-      "width": 1600,
-      "height": 900,
-      "bytes": 76676
+      "src": "/images/industry-professional-supplied-dec7-1672.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 67862
     }
   ],
   "industry-growing": [
