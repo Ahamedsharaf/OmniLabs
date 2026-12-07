@@ -181,7 +181,6 @@ function Homepage() {
       </div>
     </div>
   </section>
-  <SelectedProjects title="Work in focus" showOtherServices />
   <section className="feature-showcase" aria-label="Automation and creative marketing">
     <div className="feature-showcase-stage">
       <div className="feature-showcase-grid">
@@ -204,6 +203,7 @@ function Homepage() {
       </div>
     </div>
   </section>
+  <SelectedProjects title="Work in focus" showOtherServices />
   <HomeIndustrySection />
   <section className="home-delivery" aria-labelledby="home-delivery-heading">
     <div className="home-delivery-panel">
