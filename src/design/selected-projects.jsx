@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { RouteAction } from "../components/RouteAction";
 import { automationProjects } from "../site/automation-projects.mjs";
 
@@ -56,11 +57,47 @@ function WorkCard({ item, project }) {
   );
 }
 
+const activeMarkers = [
+  [1, 4, 8],
+  [0, 3, 7],
+  [2, 5, 9],
+  [0, 4, 8],
+  [1, 3, 7],
+];
+
 function HomeSelectedWork({ id, title }) {
+  const sectionRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id={id} className="home-card-section selected-work" aria-labelledby={`${id}-heading`}>
+    <section ref={sectionRef} id={id} className="home-card-section selected-work" aria-labelledby={`${id}-heading`}>
+      <div className="selected-work-scene" aria-hidden="true" data-moving={inView && !paused}>
+        <div className="selected-work-lattice">
+          {activeMarkers.map((active, row) => (
+            <div className="selected-work-marker-row" key={row}>
+              {Array.from({ length: row % 2 ? 10 : 11 }, (_, column) => (
+                <span key={column} className={active.includes(column) ? "selected-work-marker is-lit" : "selected-work-marker"}
+                  style={{ "--marker-delay": `${-((row * 11 + column * 7) % 23) * .6}s` }} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="home-card-container">
-        <h2 id={`${id}-heading`} tabIndex={-1}>{title}</h2>
+        <div className="selected-work-heading">
+          <h2 id={`${id}-heading`} tabIndex={-1}>{title}</h2>
+          <button type="button" className="selected-work-motion" onClick={() => setPaused(value => !value)}>
+            {paused ? "Play motion" : "Pause motion"}
+          </button>
+        </div>
         <div className="selected-work-columns">
           <div className="selected-work-column">
             <h3>AI Ads &amp; Creative</h3>
