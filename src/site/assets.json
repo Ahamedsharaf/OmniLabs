@@ -519,42 +519,42 @@
   ],
   "industry-growing": [
     {
-      "src": "/images/industry-growing-original-v3-480.webp",
+      "src": "/images/industry-growing-supplied-dec7-480.webp",
       "width": 480,
       "height": 270,
-      "bytes": 29036
+      "bytes": 32092
     },
     {
-      "src": "/images/industry-growing-original-v3-960.webp",
+      "src": "/images/industry-growing-supplied-dec7-960.webp",
       "width": 960,
       "height": 540,
-      "bytes": 76024
+      "bytes": 88140
     },
     {
-      "src": "/images/industry-growing-original-v3-1600.webp",
-      "width": 1600,
-      "height": 900,
-      "bytes": 140006
+      "src": "/images/industry-growing-supplied-dec7-1672.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 119752
     }
   ],
   "industry-enterprise": [
     {
-      "src": "/images/industry-enterprise-original-v3-480.webp",
+      "src": "/images/industry-enterprise-supplied-dec7-480.webp",
       "width": 480,
       "height": 270,
-      "bytes": 27212
+      "bytes": 29026
     },
     {
-      "src": "/images/industry-enterprise-original-v3-960.webp",
+      "src": "/images/industry-enterprise-supplied-dec7-960.webp",
       "width": 960,
       "height": 540,
-      "bytes": 81168
+      "bytes": 96318
     },
     {
-      "src": "/images/industry-enterprise-original-v3-1600.webp",
-      "width": 1600,
-      "height": 900,
-      "bytes": 146256
+      "src": "/images/industry-enterprise-supplied-dec7-1672.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 137788
     }
   ],
   "industry-business": [
