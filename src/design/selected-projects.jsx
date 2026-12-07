@@ -1,4 +1,3 @@
-import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { automationProjects } from "../site/automation-projects.mjs";
 
@@ -28,15 +27,15 @@ export function ProjectArtwork({ project }) {
 }
 
 const creativeWork = [
-  { title: "Commercial ads", detail: "Campaign films", image: "orange-motion", to: "creative-videos:commercial" },
-  { title: "UGC ads", detail: "Creator-style stories", image: "forest-portrait", to: "creative-videos:ugc" },
-  { title: "Motion design", detail: "Brand and product motion", image: "monochrome-motion", to: "creative-videos:motion" },
+  { title: "AI commercials", detail: "Concept films and campaigns", to: "creative-videos:commercial" },
+  { title: "Creator-style ads", detail: "Concepts for social feeds", to: "creative-videos:ugc" },
+  { title: "Motion design", detail: "Brand and product motion", to: "creative-videos:motion" },
 ];
 
 const softwareWork = [
-  { title: "BlueNet", detail: "Seafood marketplace", src: "/images/bluenet-coastal-fishing.webp", to: "project-bluenet" },
-  { title: "Software projects", detail: "Explore our work", src: "/images/bluenet-marketplace-preview.webp", to: "software-case-studies" },
-  { title: "Business software", detail: "Explore our solutions", image: "retro-office-restored", to: "software" },
+  { title: "BlueNet", detail: "Seafood marketplace", to: "project-bluenet" },
+  { title: "Software projects", detail: "Explore our work", to: "software-case-studies" },
+  { title: "Business software", detail: "Explore our solutions", to: "software" },
 ];
 
 function WorkCard({ item, project }) {
@@ -47,11 +46,6 @@ function WorkCard({ item, project }) {
   return (
     <li>
       <RouteAction to={to} className="selected-work-card">
-        {project ? <ProjectArtwork project={project} /> : item.image ? (
-          <Artwork image={item.image} className="selected-work-image" sizes="120px" />
-        ) : (
-          <div className="selected-work-image" aria-hidden="true"><img src={item.src} alt="" loading="lazy" decoding="async" /></div>
-        )}
         <span className="selected-work-card-copy">
           <span className="selected-work-card-title">{title}</span>
           <span className="selected-work-card-detail">{detail}</span>
@@ -69,15 +63,15 @@ function HomeSelectedWork({ id, title }) {
         <h2 id={`${id}-heading`} tabIndex={-1}>{title}</h2>
         <div className="selected-work-columns">
           <div className="selected-work-column">
-            <h3>AI Ads</h3>
+            <h3>AI Ads &amp; Creative</h3>
             <ul>{creativeWork.map(item => <WorkCard key={item.to} item={item} />)}</ul>
           </div>
           <div className="selected-work-column">
-            <h3>Automation</h3>
+            <h3>AI &amp; Automation</h3>
             <ul>{automationProjects.slice(0, 3).map(project => <WorkCard key={project.id} project={project} />)}</ul>
           </div>
           <div className="selected-work-column">
-            <h3>Software</h3>
+            <h3>Apps &amp; Software</h3>
             <ul>{softwareWork.map(item => <WorkCard key={item.to} item={item} />)}</ul>
           </div>
         </div>

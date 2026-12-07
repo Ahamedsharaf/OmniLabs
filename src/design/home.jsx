@@ -38,7 +38,7 @@ function Homepage() {
 
     </div>
   </section>
-  <SelectedProjects title="Selected work" showOtherServices />
+  <SelectedProjects title="Work in focus" showOtherServices />
   <div data-node-label="Business Challenge Gallery" className="home-challenges" id="services">
     <div data-node-label="Challenge Gallery Content" className="flex w-full max-w-[1320px] flex-col mx-auto my-0 gap-[25px]" data-artboard-style="ref-16">
       <div data-node-label="Challenge Gallery Heading" className="flex flex-col items-start gap-2" data-artboard-style="ref-17">
