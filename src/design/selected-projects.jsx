@@ -58,46 +58,51 @@ function WorkCard({ item, project }) {
 }
 
 const activeMarkers = [
-  [1, 4, 8],
-  [0, 3, 7],
-  [2, 5, 9],
-  [0, 4, 8],
-  [1, 3, 7],
+  [1, 6],
+  [0, 4],
+  [2, 8],
+  [1, 5],
+  [3, 7],
+  [0, 6],
+  [1, 5],
+  [2, 7],
+  [0, 4],
 ];
 
 function HomeSelectedWork({ id, title }) {
   const sectionRef = useRef(null);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    if (!sectionRef.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setHasEntered(true);
+      observer.disconnect();
+    }, { rootMargin: "0px 0px -40px 0px" });
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
     <section ref={sectionRef} id={id} className="home-card-section selected-work" aria-labelledby={`${id}-heading`}>
-      <div className="selected-work-scene" aria-hidden="true" data-moving={inView && !paused}>
+      <div className="selected-work-scene" aria-hidden="true" data-entered={hasEntered}>
+        <div className="selected-work-atmosphere" />
         <div className="selected-work-lattice">
           {activeMarkers.map((active, row) => (
             <div className="selected-work-marker-row" key={row}>
-              {Array.from({ length: row % 2 ? 10 : 11 }, (_, column) => (
-                <span key={column} className={active.includes(column) ? "selected-work-marker is-lit" : "selected-work-marker"}
-                  style={{ "--marker-delay": `${-((row * 11 + column * 7) % 23) * .6}s` }} />
-              ))}
+              {Array.from({ length: row % 2 ? 8 : 9 }, (_, column) => {
+                const lit = active.includes(column);
+                const delay = ((row * 3 + column * 2) % 11) * 260;
+                return <span key={column} className={lit ? "selected-work-marker is-lit" : "selected-work-marker"}
+                  style={lit ? { "--marker-delay": `${delay}ms` } : undefined} />;
+              })}
             </div>
           ))}
         </div>
       </div>
       <div className="home-card-container">
-        <div className="selected-work-heading">
-          <h2 id={`${id}-heading`} tabIndex={-1}>{title}</h2>
-          <button type="button" className="selected-work-motion" onClick={() => setPaused(value => !value)}>
-            {paused ? "Play motion" : "Pause motion"}
-          </button>
-        </div>
+        <h2 id={`${id}-heading`} tabIndex={-1}>{title}</h2>
         <div className="selected-work-columns">
           <div className="selected-work-column">
             <h3>AI Ads &amp; Creative</h3>
