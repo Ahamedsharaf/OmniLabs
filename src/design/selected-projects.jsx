@@ -34,9 +34,15 @@ const creativeWork = [
 ];
 
 const softwareWork = [
-  { title: "BlueNet", detail: "Seafood marketplace", to: "project-bluenet" },
-  { title: "Software projects", detail: "Explore our work", to: "software-case-studies" },
-  { title: "Business software", detail: "Explore our solutions", to: "software" },
+  { title: "GedGO", detail: "Application project", to: "software-case-studies" },
+  { title: "Aftermagic", detail: "AI application", to: "software-case-studies" },
+  { title: "Bluenet", detail: "Seafood marketplace", to: "project-bluenet" },
+];
+
+const homeAutomationWork = [
+  { title: "Y5 Hut", detail: "Automation project", to: "project-y5-hut" },
+  { title: "Vengmo", detail: "Automation project", to: "automation-case-studies" },
+  { title: "IndiCard", detail: "Automation project", to: "project-indicard" },
 ];
 
 function WorkCard({ item, project }) {
@@ -110,11 +116,11 @@ function HomeSelectedWork({ id, title }) {
           </div>
           <div className="selected-work-column">
             <h3>AI &amp; Automation</h3>
-            <ul>{automationProjects.slice(0, 3).map(project => <WorkCard key={project.id} project={project} />)}</ul>
+            <ul>{homeAutomationWork.map(item => <WorkCard key={item.title} item={item} />)}</ul>
           </div>
           <div className="selected-work-column">
             <h3>Apps &amp; Software</h3>
-            <ul>{softwareWork.map(item => <WorkCard key={item.to} item={item} />)}</ul>
+            <ul>{softwareWork.map(item => <WorkCard key={item.title} item={item} />)}</ul>
           </div>
         </div>
       </div>
