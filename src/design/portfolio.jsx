@@ -79,9 +79,33 @@ function CreativePortfolio() {
 }
 
 const collectionDescriptions = {
-  "automation-case-studies": "See how Orsen Labs approaches intake, handoffs, and connected workflows.",
+  "automation-case-studies": "AI agents and connected workflows for customer conversations and everyday business operations.",
   "software-case-studies": "Case studies on the websites and business tools we build.",
 };
+
+
+const automationPortfolioProjects = [
+  { name: "Y5 Hut", brand: "y5", logo: "/images/partner-logos/y5-wordmark.png", to: "project-y5-hut" },
+  { name: "Vengmo", brand: "vengmo", to: "project-vengmo" },
+  { name: "IndiCard", brand: "indicard", logo: "/images/partner-logos/indicard-wordmark.png", to: "project-indicard" },
+];
+
+function AutomationBrandGrid() {
+  return <div className="software-project-grid automation-project-grid">
+    {automationPortfolioProjects.map(project => (
+      <RouteAction key={project.name}
+        className={`software-project-card automation-project-card automation-project-card--${project.brand}`}
+        to={project.to}
+        aria-label={`View the ${project.name} AI automation case study`}>
+        <div className={`software-brand-mark automation-brand-mark automation-brand-mark--${project.brand}`} aria-hidden="true">
+          {project.logo
+            ? <img src={project.logo} alt="" width="520" height="160" loading="lazy" decoding="async" />
+            : <span>{project.name}</span>}
+        </div>
+      </RouteAction>
+    ))}
+  </div>;
+}
 
 const projectCollectionPreviews = [
   { id: "creative-videos", image: "campaign-window-still", description: "Campaign films, creator ads, and motion design." },
@@ -126,12 +150,12 @@ function PortfolioPage({ pageKey }) {
   return (
     <div className="portfolio-page">
       <SiteNavigation darkScroll />
-      <div className={`portfolio-shell${collection.service === "software" ? " portfolio-shell--software" : ""}`}>
+      <div className={`portfolio-shell${collection.service === "software" ? " portfolio-shell--software" : collection === automationCollection ? " portfolio-shell--automation" : ""}`}>
         <h1 tabIndex={-1}>{collection.title}</h1>
           <>
             {collectionDescriptions[collection.id] && <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>}
             {collection === creativeCollection && <CreativePortfolio />}
-            {collection === automationCollection && <SelectedProjects showHeading={false} />}
+            {collection === automationCollection && <AutomationBrandGrid />}
             {collection.service === "software" && <div className="software-project-grid">
               <RouteAction className="software-project-card software-project-card--gedgo" to="project-gedgo" aria-label="View the GedGO case study">
                 <SoftwareBrand brand="gedgo" />
