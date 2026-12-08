@@ -34,15 +34,15 @@ const creativeWork = [
 ];
 
 const softwareWork = [
-  { title: "GedGO", detail: "Application project", to: "software-case-studies" },
+  { title: "GedGO", detail: "E-commerce platform", to: "software-case-studies" },
+  { title: "imaad Pharma", detail: "POS system", to: "software-case-studies" },
   { title: "Aftermagic", detail: "AI application", to: "software-case-studies" },
-  { title: "Bluenet", detail: "Seafood marketplace", to: "project-bluenet" },
 ];
 
 const homeAutomationWork = [
-  { title: "Y5 Hut", detail: "Automation project", to: "project-y5-hut" },
-  { title: "Vengmo", detail: "Automation project", to: "automation-case-studies" },
-  { title: "IndiCard", detail: "Automation project", to: "project-indicard" },
+  { title: "Y5 Hut", detail: "Automated customer calls", to: "project-y5-hut" },
+  { title: "Vengmo", detail: "Connecting machines in one CRM", to: "automation-case-studies" },
+  { title: "IndiCard", detail: "Automated marketing", to: "project-indicard" },
 ];
 
 function WorkCard({ item, project }) {
