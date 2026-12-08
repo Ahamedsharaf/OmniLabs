@@ -2,7 +2,7 @@ export const bluenetProject = {
   id: 'project-bluenet',
   path: '/portfolio/software/bluenet',
   name: 'Bluenet',
-  liveUrl: 'https://bluenet.ahamedsaraf18.workers.dev/',
+  liveUrl: 'https://bluenets.org/',
   screenshot: {
     src: '/images/bluenet-marketplace-preview.webp',
     width: 1100,

@@ -239,6 +239,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
   background: #edf0eb;
 }
 .journal-feature-image { min-height: clamp(250px, 30vw, 440px); }
+img.journal-feature-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .journal-feature-copy { display: grid; align-content: center; padding: clamp(22px, 5vw, 64px); }
 .journal-feature-copy h2 {
   margin: 0;
@@ -251,7 +252,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .journal-feature-copy p { max-width: 36ch; margin: 16px 0 10px; color: #4e574f; line-height: 1.55; }
 .journal-feature-copy a { width: fit-content; }
 .journal-lead .home-card-section { padding-inline: 0; }
-.journal-story { max-width: 1050px; }
+.journal-story { max-width: 1050px; margin-top: clamp(60px, 7vw, 100px); }
 .journal-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -262,6 +263,7 @@ main:focus,h1:focus,h2:focus { outline:none; }
 }
 .journal-section h2 { margin: 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; font-weight: 400; letter-spacing: -.035em; }
 .journal-section p { max-width: 46ch; margin: 0; color: #585858; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; }
+.journal-section p + p { margin-top: 18px; }
 .journal-action { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 8vw, 120px); padding-top: 10px; }
 .journal-action .pill { grid-column: 2; width: fit-content; }
 @media (max-width: 700px) {
@@ -1151,3 +1153,25 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .aftermagic-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; background: #17191b; }
 .aftermagic-gallery figcaption { color: #bfc8c4; font-size: 13px; margin-top: 10px; }
 @media (max-width: 600px) { .aftermagic-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; } .aftermagic-capabilities div { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Software projects: a quiet, centered brand on each gradient. */
+.portfolio-shell--software { max-width: 1120px; }
+.software-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin: clamp(32px, 5vw, 64px) 0 clamp(64px, 7vw, 96px); }
+.software-project-card, .software-brand-hero { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.09); border-radius: 18px; color: #fff; }
+.software-project-card { aspect-ratio: 1.16; padding: 30px; text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
+.software-project-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.3); }
+.software-project-card:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.software-project-card--gedgo { background: radial-gradient(ellipse at 72% 20%, rgba(255,122,70,.68), transparent 52%), radial-gradient(ellipse at 20% 90%, rgba(221,68,38,.38), transparent 55%), linear-gradient(145deg, #41312f, #1b1d25 74%); }
+.software-project-card--aftermagic { background: radial-gradient(ellipse at 25% 20%, rgba(198,178,224,.60), transparent 52%), radial-gradient(ellipse at 85% 88%, rgba(141,171,213,.50), transparent 55%), linear-gradient(135deg, #454052, #202737 75%); }
+.software-project-card--bluenet { background: radial-gradient(ellipse at 75% 18%, rgba(63,181,204,.65), transparent 53%), radial-gradient(ellipse at 18% 85%, rgba(24,109,169,.65), transparent 56%), linear-gradient(145deg, #113b51, #0a1d34 80%); }
+.software-brand-mark { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.3vw, 16px); color: #fff; white-space: nowrap; }
+.software-brand-mark img, .software-brand-mark svg { width: clamp(38px, 4vw, 55px); height: clamp(38px, 4vw, 55px); object-fit: contain; flex: none; }
+.software-brand-mark span { color: inherit; font-size: clamp(25px, 2.5vw, 36px); font-weight: 650; line-height: 1; letter-spacing: -.055em; }
+.software-brand-mark--aftermagic span { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.05em; }
+.software-brand-mark--bluenet span { letter-spacing: -.04em; font-weight: 600; }
+.software-brand-hero { width: 100%; min-height: clamp(190px, 25vw, 280px); padding: 30px; margin-bottom: clamp(32px, 4vw, 48px); }
+.software-brand-hero .software-brand-mark span { font-size: clamp(34px, 4vw, 48px); }
+.software-brand-hero .software-brand-mark img, .software-brand-hero .software-brand-mark svg { width: clamp(44px, 5vw, 64px); height: clamp(44px, 5vw, 64px); }
+.project-story-heading .project-story-back { margin-top: 22px; }
+@media (max-width: 760px) { .software-project-grid { grid-template-columns: 1fr; gap: 14px; } .software-project-card { aspect-ratio: 1.75; } .software-brand-mark span { font-size: clamp(30px, 8vw, 40px); } .software-brand-mark img, .software-brand-mark svg { width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .software-project-card { transition: none; } }

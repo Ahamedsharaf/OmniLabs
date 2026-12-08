@@ -1,9 +1,9 @@
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
-import { ProjectArtwork, SelectedProjects } from "./selected-projects";
-import { Artwork } from "../components/Artwork";
+import { ProjectArtwork } from "./selected-projects";
 import { automationProjects } from "../site/automation-projects.mjs";
 import { bluenetProject } from "../site/software-projects.mjs";
+import { SoftwareBrand } from "./software-brand";
 
 function BlogPage() {
   return (
@@ -15,30 +15,36 @@ function BlogPage() {
             <p className="journal-label">Orsen Labs Journal</p>
             <h1 tabIndex={-1}>Ideas from the work</h1>
           </div>
-          <p className="journal-intro">Project stories and practical notes on where creative, automation, and software can help.</p>
+          <p className="journal-intro">Practical ideas for using AI, automation and software to make everyday work better.</p>
         </header>
         <div className="journal-feature">
-          <Artwork image="industry-business" data-node-label="Journal feature image" className="journal-feature-image"
-            sizes="(max-width: 700px) 93vw, 620px" eager />
+          <img src="/images/blog-ai-support-conversation.webp" alt="Two people talking in a bright, comfortable room" className="journal-feature-image" width="736" height="487" fetchPriority="high" decoding="async" />
           <div className="journal-feature-copy">
             <h2>Where to start with an AI support assistant</h2>
-            <p>Start with one question customers ask often, and map what should happen when it needs a person.</p>
+            <p>A practical guide to choosing the right first task, preparing useful answers, and keeping people in the loop.</p>
             <a href="#ai-automation" className="text-link">Read the guide <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <SelectedProjects id="journal-projects" title="From the project archive" />
         <div className="journal-story" aria-label="Where to start with an AI support assistant">
           <section id="ai-automation" className="journal-section">
-            <h2>Pick a question you can verify</h2>
-            <p>Start with a request such as order status, appointment availability, or a document checklist. Identify the source that gives staff the current answer and who owns it.</p>
+            <h2>Start with a real customer question</h2>
+            <div><p>Look at the questions your team answers every day. Delivery information, opening hours and appointment availability are useful places to start because the answer can be checked against a reliable source.</p><p>Choose one clear task first. Define what a helpful answer looks like and what the assistant should do when it does not have enough information.</p></div>
           </section>
           <section className="journal-section">
-            <h2>Plan the handoff</h2>
-            <p>Decide when the assistant should ask for one more detail and when a person should take over. Send the team the question, what the assistant checked, and what still needs a decision.</p>
+            <h2>Give it dependable information</h2>
+            <div><p>Bring together the information your team already trusts, such as product details, delivery policies or booking guidelines. Give someone ownership of keeping it current.</p><p>When an answer depends on live information, connect the assistant to the right system rather than relying on an old document. If it cannot verify an answer, it should say so and offer a next step.</p></div>
           </section>
           <section className="journal-section">
-            <h2>Test the difficult cases</h2>
-            <p>Try out-of-date information, ambiguous requests, and missing details. Compare response time, repeat enquiries, and the quality of handoffs before expanding the workflow.</p>
+            <h2>Make the handoff feel natural</h2>
+            <div><p>Some conversations need a person. Decide when the assistant should ask a follow-up question and when it should pass the customer to your team, including when a request is unclear or requires a decision.</p><p>A useful handoff gives the team the customer’s question and relevant context, so the customer does not have to start again.</p></div>
+          </section>
+          <section className="journal-section">
+            <h2>Try it with real scenarios</h2>
+            <div><p>Before expanding, work through common questions alongside more difficult cases: missing details, outdated information and unexpected requests. Review the answers and handoffs with the people who support customers every day.</p><p>Start with a small group, learn from their feedback and improve the experience before introducing more tasks.</p></div>
+          </section>
+          <section className="journal-section">
+            <h2>Measure what matters</h2>
+            <div><p>Track whether customers receive useful answers, how quickly they reach the right person and which questions still need attention. Review repeat enquiries and team feedback alongside response times.</p><p>A good assistant gives customers a clear path forward and gives your team more time for conversations that need a human touch.</p></div>
           </section>
           <div className="journal-action">
             <RouteAction to="automation-case-studies" className="pill pill-dark">Automation projects</RouteAction>
@@ -200,7 +206,7 @@ function GedGOStoryPage() {
   const metrics = [["Reduction in loading time","75%"],["Improvement in user experience","85%"],["Faster product discovery","80%"],["Reduction in checkout complexity","65%"],["Mobile browsing performance improvement","85%"]];
   const captions = ["GedGO homepage", "Browsing phones on GedGO", "A GedGO product page", "GedGO checkout"];
   return <article className="project-story"><SiteNavigation darkScroll /><div className="project-story-inner">
-    <header className="project-story-heading"><p className="software-story-name">GedGO</p><h1 tabIndex={-1}>GedGO: Redefining the Digital Shopping Experience</h1><p>Creating an intuitive, accessible, and high performance e-commerce experience for modern consumers.</p><a className="project-story-back" href="https://gedgo.lk/">Visit gedgo.lk ↗</a></header>
+    <header className="project-story-heading"><div className="software-brand-hero software-project-card--gedgo"><SoftwareBrand brand="gedgo" /></div><h1 tabIndex={-1}>GedGO: Redefining the Digital Shopping Experience</h1><p>Creating an intuitive, accessible, and high performance e-commerce experience for modern consumers.</p><a className="project-story-back" href="https://gedgo.lk/">Visit gedgo.lk ↗</a></header>
     <div className="project-story-layout"><div className="project-story-body">
       <section><h2>About the business</h2><p>GedGO is a Sri Lankan e-commerce platform offering mobile phones, electronics, and technology accessories, with a focus on making online shopping convenient and accessible across the country.</p></section>
       <section className="y5-impact"><h2>Projected impact</h2><dl className="y5-impact-grid">{metrics.map(([name,value])=><div className="y5-impact-stat" key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p className="y5-impact-note"><em>Performance figures represent projected improvements rather than measured results.</em></p></section>
@@ -218,7 +224,7 @@ function AftermagicStoryPage() {
   const capabilities = [["Large Language Models","Access multiple AI models"],["Generative AI","Image, video and content generation"],["Voice AI","Natural voice interactions"],["AI Agents","Intelligent task assistance"],["Unified Workspace","Multiple AI tools in one environment"],["Model Selection","Flexible access to different AI capabilities"]];
   const screens = ["New chat","Sign in","Account setup","Navigation","Apps and skills","Skill builder","Study session","Research report","Image generation","Document chat","Voice conversation","Saved library"];
   return <article className="project-story aftermagic-story"><SiteNavigation darkScroll /><div className="project-story-inner">
-    <header className="project-story-heading"><p className="software-story-name">Aftermagic AI</p><h1 tabIndex={-1}>Aftermagic AI: One Platform for Every AI Experience</h1><p>Bringing advanced language models, generative AI, and voice intelligence together in one seamless digital experience.</p><a className="project-story-back" href="https://aftermagicai.com/">Visit aftermagicai.com ↗</a></header>
+    <header className="project-story-heading"><div className="software-brand-hero software-project-card--aftermagic"><SoftwareBrand brand="aftermagic" /></div><h1 tabIndex={-1}>Aftermagic AI: One Platform for Every AI Experience</h1><p>Bringing advanced language models, generative AI, and voice intelligence together in one seamless digital experience.</p><a className="project-story-back" href="https://aftermagicai.com/">Visit aftermagicai.com ↗</a></header>
     <div className="project-story-layout"><div className="project-story-body">
       <section><h2>About the platform</h2><p>Aftermagic AI is a unified artificial intelligence platform designed to bring multiple AI technologies into a single, accessible workspace.</p><p>From advanced language models and intelligent conversations to image generation, video creation, and voice interactions, the platform simplifies how individuals, creators, and businesses access artificial intelligence.</p></section>
       <section><h2>Core capabilities</h2><dl className="aftermagic-capabilities">{capabilities.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></section>
@@ -237,7 +243,7 @@ function SoftwareStoryPage() {
       <SiteNavigation darkScroll />
       <div className="project-story-inner">
         <header className="project-story-heading">
-          <p className="software-story-name">{bluenetProject.name}</p>
+          <div className="software-brand-hero software-project-card--bluenet"><SoftwareBrand brand="bluenet" /></div>
           <h1 tabIndex={-1}>{bluenetProject.headline}</h1>
           <p>{bluenetProject.summary}</p>
           <a className="project-story-back" href={bluenetProject.liveUrl}>Open BlueNet</a>
@@ -248,21 +254,22 @@ function SoftwareStoryPage() {
         <div className="project-story-layout">
           <div className="project-story-body">
             <section>
-              <h2>The challenge</h2>
-              <p>Seafood buyers need to see what local sellers have available. Sellers need a way to list their catch and manage orders. Bluenet brings both tasks into one web app.</p>
+              <h2>Connecting the coast</h2>
+              <p>Bluenet brings local fishermen and seafood buyers together in one digital marketplace. Customers can discover available fish from local sellers, while sellers have a dedicated place to manage their listings and orders.</p>
+              <p>The goal is a clearer, more convenient experience that makes it easier for customers to find local seafood and connect with the people who sell it.</p>
             </section>
             <section>
-              <h2>Building it</h2>
-              <p>The public market lets buyers browse catches by seller and choose weight and preparation options when ordering. A separate portal lets sellers update listings, add photos, and manage orders.</p>
-              <p>The price comparison page uses dated reports from the Central Bank of Sri Lanka. Each comparison shows its source and date so readers can put market changes in context.</p>
+              <h2>Designed around everyday needs</h2>
+              <p>The public market lets buyers browse catches by seller, choose a weight and preparation option, and place an order. A separate workspace helps sellers update their listings, add photos, and manage orders.</p>
+              <p>Customers can also explore coastal stories, local information and marine weather in an experience designed to work across desktop and mobile.</p>
             </section>
             <section>
-              <h2>What the app delivers</h2>
+              <h2>A more connected marketplace</h2>
               <figure className="software-case-preview">
                 <img {...bluenetProject.screenshot} loading="lazy" decoding="async" />
                 <figcaption>BlueNet separates the public market from the fisherman’s workspace.</figcaption>
               </figure>
-              <p>Buyers can browse and order in one place. Sellers can track listings and orders from their own workspace, while administrators can verify sellers and moderate listings.</p>
+              <p>Buyers can browse and order in one place. Sellers can track listings and orders from their own workspace, while administrators can verify sellers and moderate listings. The result is a practical digital home for the local seafood community.</p>
             </section>
           </div>
           <aside className="project-story-facts" aria-labelledby="software-project-details">

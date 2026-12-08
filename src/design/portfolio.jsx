@@ -6,6 +6,7 @@ import { SiteNavigation } from "./navigation";
 import { SelectedProjects } from "./selected-projects";
 import { portfolioCollections } from "../site/portfolio-collections";
 import { bluenetProject } from "../site/software-projects.mjs";
+import { SoftwareBrand } from "./software-brand";
 
 const [creativeCollection, automationCollection] = portfolioCollections;
 const portfolioVideoData = [
@@ -125,32 +126,23 @@ function PortfolioPage({ pageKey }) {
   return (
     <div className="portfolio-page">
       <SiteNavigation darkScroll />
-      <div className="portfolio-shell">
+      <div className={`portfolio-shell${collection.service === "software" ? " portfolio-shell--software" : ""}`}>
         <h1 tabIndex={-1}>{collection.title}</h1>
           <>
             {collectionDescriptions[collection.id] && <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>}
             {collection === creativeCollection && <CreativePortfolio />}
             {collection === automationCollection && <SelectedProjects showHeading={false} />}
-            {collection.service === "software" && <>
-              <RouteAction className="portfolio-case-link" to="project-gedgo">
-                <img className="portfolio-case-image" src="/images/gedgo-case-1.svg" alt="" loading="lazy" decoding="async" />
-                <h2>GedGO</h2>
-                <p>A customer-focused e-commerce experience for phones, electronics, and accessories.</p>
-                <span>Read the case study</span>
+            {collection.service === "software" && <div className="software-project-grid">
+              <RouteAction className="software-project-card software-project-card--gedgo" to="project-gedgo" aria-label="View the GedGO case study">
+                <SoftwareBrand brand="gedgo" />
               </RouteAction>
-              <RouteAction className="portfolio-case-link" to="project-aftermagic">
-                <img className="portfolio-case-image" src="/images/aftermagic-case-01.webp" alt="" loading="lazy" decoding="async" />
-                <h2>Aftermagic AI</h2>
-                <p>A unified workspace for AI models, creative tools and voice.</p>
-                <span>Read the case study</span>
+              <RouteAction className="software-project-card software-project-card--aftermagic" to="project-aftermagic" aria-label="View the Aftermagic AI case study">
+                <SoftwareBrand brand="aftermagic" />
               </RouteAction>
-              <RouteAction className="portfolio-case-link" to={bluenetProject.id}>
-                <img className="portfolio-case-image" {...bluenetProject.image} alt="" decoding="async" />
-                <h2>{bluenetProject.name}</h2>
-                <p>{bluenetProject.summary}</p>
-                <span>Read the case study</span>
+              <RouteAction className="software-project-card software-project-card--bluenet" to={bluenetProject.id} aria-label="View the Bluenet case study">
+                <SoftwareBrand brand="bluenet" />
               </RouteAction>
-            </>}
+            </div>}
             <nav className="portfolio-text-nav portfolio-more" aria-label="Other project collections">
               {portfolioCollections.filter(item => item.id !== collection.id).map(({ id, title }) => (
                 <RouteAction key={id} to={id}>{title}</RouteAction>
