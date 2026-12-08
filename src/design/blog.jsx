@@ -60,7 +60,7 @@ function Y5StoryPage() {
         <h1 tabIndex={-1}>Y5 Hut: Transforming Retail Through Intelligent Automation</h1>
         <p>Helping a growing retail business simplify operations, strengthen customer relationships, and scale across international markets.</p>
       </header>
-      <figure className="project-story-hero" data-project-theme="y5"><img src="/images/project-partners/y5.webp" alt="" fetchPriority="high" /></figure>
+      
       <div className="project-story-layout">
         <div className="project-story-body">
           <section><h2>About the business</h2><p>Y5 Hut is a growing mobile phone and electronics retailer with more than six branches across Sri Lanka and the UAE. With an expanding customer base and increasing operational demands, the business needed a smarter way to manage customer communication, employee attendance, and everyday operations.</p><p>Orsen Labs designed an intelligent automation ecosystem to support these requirements while creating a strong foundation for future growth.</p></section>
