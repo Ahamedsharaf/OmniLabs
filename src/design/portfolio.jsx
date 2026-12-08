@@ -131,14 +131,20 @@ function PortfolioPage({ pageKey }) {
             {collectionDescriptions[collection.id] && <p className="portfolio-intro">{collectionDescriptions[collection.id]}</p>}
             {collection === creativeCollection && <CreativePortfolio />}
             {collection === automationCollection && <SelectedProjects showHeading={false} />}
-            {collection.service === "software" && (
+            {collection.service === "software" && <>
+              <RouteAction className="portfolio-case-link" to="project-gedgo">
+                <img className="portfolio-case-image" src="/images/gedgo-case-1.svg" alt="" loading="lazy" decoding="async" />
+                <h2>GedGO</h2>
+                <p>A customer-focused e-commerce experience for phones, electronics, and accessories.</p>
+                <span>Read the case study</span>
+              </RouteAction>
               <RouteAction className="portfolio-case-link" to={bluenetProject.id}>
                 <img className="portfolio-case-image" {...bluenetProject.image} alt="" decoding="async" />
                 <h2>{bluenetProject.name}</h2>
                 <p>{bluenetProject.summary}</p>
                 <span>Read the case study</span>
               </RouteAction>
-            )}
+            </>}
             <nav className="portfolio-text-nav portfolio-more" aria-label="Other project collections">
               {portfolioCollections.filter(item => item.id !== collection.id).map(({ id, title }) => (
                 <RouteAction key={id} to={id}>{title}</RouteAction>
