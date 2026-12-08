@@ -1131,3 +1131,12 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .y5-impact-stat dd { margin: 0; color: #a8d9ff; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
 .project-story-body .y5-impact-note { color: #c9d4dc; font-size: 13px; line-height: 1.5; margin: 24px 0 0; }
 @media (max-width: 480px) { .y5-impact-stat { padding: 18px 14px; } .y5-impact-stat dd { font-size: 2rem; } }
+
+/* Y5 Hut solution list */
+.project-story-body .y5-solutions > h2 { margin-bottom: 24px; }
+.y5-solutions-list { border-top: 1px solid #d5dbdf; }
+.y5-solution { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 18px; padding: 25px 0; border-bottom: 1px solid #d5dbdf; }
+.y5-solution-number { color: #637b8a; font-size: 13px; font-weight: 600; letter-spacing: .06em; padding-top: 4px; }
+.project-story-body .y5-solution h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.25; }
+.project-story-body .y5-solution p { margin: 0; line-height: 1.6; }
+@media (max-width: 480px) { .y5-solution { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 20px 0; } }
