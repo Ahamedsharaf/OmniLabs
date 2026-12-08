@@ -49,7 +49,42 @@ function BlogPage() {
   );
 }
 
+function Y5StoryPage() {
+  const facts = [["Client", "Y5 Hut"], ["Industry", "Growing Businesses"], ["Markets", "Sri Lanka and UAE"], ["Business Scale", "6+ Retail Branches"], ["Services", "AI Agents & Automation"], ["Focus", "Business Growth and Operational Efficiency"]];
+  const metrics = [["Automated customer replies per month", "22,000+"], ["AI handled customer calls per month", "3,500+"], ["Monthly working hours saved", "350+"], ["Customer enquiry automation", "85%"], ["Faster customer response times", "95%"], ["Reduction in manual administrative work", "80%"], ["Voice call automation", "75%"], ["Customer support availability", "24/7"]];
+  return <article className="project-story">
+    <SiteNavigation darkScroll />
+    <div className="project-story-inner">
+      <header className="project-story-heading">
+        <img className="project-story-partner" src="/images/partner-logos/y5-wordmark.png" alt="Y5 Hut" width="520" height="160" />
+        <h1 tabIndex={-1}>Y5 Hut: Transforming Retail Through Intelligent Automation</h1>
+        <p>Helping a growing retail business simplify operations, strengthen customer relationships, and scale across international markets.</p>
+      </header>
+      <figure className="project-story-hero" data-project-theme="y5"><img src="/images/project-partners/y5.webp" alt="" fetchPriority="high" /></figure>
+      <div className="project-story-layout">
+        <div className="project-story-body">
+          <section><h2>About the business</h2><p>Y5 Hut is a growing mobile phone and electronics retailer with more than six branches across Sri Lanka and the UAE. With an expanding customer base and increasing operational demands, the business needed a smarter way to manage customer communication, employee attendance, and everyday operations.</p><p>Orsen Labs designed an intelligent automation ecosystem to support these requirements while creating a strong foundation for future growth.</p></section>
+          <section><h2>Projected impact at a glance</h2><dl>{metrics.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p><em>Performance figures represent estimated automation capacity and projected business outcomes rather than verified historical results.</em></p></section>
+          <section><h2>The challenge</h2><p>As Y5 Hut expanded across multiple locations, managing thousands of customer enquiries, incoming calls, employee attendance records, and daily administrative tasks became increasingly demanding.</p><p>The business needed a solution that could handle growing operational requirements while maintaining consistent customer service and allowing employees to focus on meaningful business activities.</p></section>
+          <section><h2>Our solution</h2>
+            <h3>01. Intelligent Customer Communication</h3><p>AI powered messaging systems designed to handle thousands of customer enquiries, provide product information, answer frequently asked questions, and deliver timely, personalized responses.</p>
+            <h3>02. Conversational AI Voice Agents</h3><p>Intelligent voice agents designed to manage incoming customer calls, communicate naturally, assist with product enquiries, and connect customers with the appropriate team when necessary.</p>
+            <h3>03. Automated Workforce Management</h3><p>A streamlined attendance management system that automates employee attendance tracking, record management, and daily reporting across multiple retail branches.</p>
+            <h3>04. Business Process Automation</h3><p>Intelligent workflows that simplify repetitive administrative tasks, reduce manual intervention, and improve consistency throughout daily business operations.</p>
+            <h3>05. Connected Retail Operations</h3><p>A centralized automation approach that improves operational visibility and supports efficient business management across Sri Lanka and the UAE.</p>
+          </section>
+          <section><h2>Supporting business growth</h2><p>For Y5 Hut, automation is about more than saving time. It creates opportunities to serve more customers, improve employee productivity, and expand operations without significantly increasing administrative workloads.</p><p>With a projected capacity to manage over 22,000 customer replies and 3,500 customer calls every month, the business can respond to increasing demand while allowing its employees to focus on sales, customer relationships, and strategic growth.</p><p>The solution also creates opportunities to improve customer retention, reduce missed sales enquiries, optimize operational costs, and deliver a more consistent customer experience across every branch.</p></section>
+          <section><h2>A foundation for future growth</h2><p>Orsen Labs helps Y5 Hut build a more connected, efficient, and scalable retail environment where intelligent technology supports people, simplifies operations, and creates new opportunities for business growth.</p><p><em>Performance figures represent estimated automation capacity and projected business outcomes rather than verified historical results.</em></p></section>
+        </div>
+        <aside className="project-story-facts" aria-labelledby="y5-project-details"><h2 id="y5-project-details">Project overview</h2><dl>{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></aside>
+      </div>
+      <div className="software-story-return"><RouteAction to="automation-case-studies" className="project-story-back">All automation projects</RouteAction></div>
+    </div>
+  </article>;
+}
+
 function ProjectStoryPage({ pageKey }) {
+  if (pageKey === "project-y5-hut") return <Y5StoryPage />;
   const project = automationProjects.find(({ id }) => id === pageKey);
   const related = automationProjects.filter(({ id }) => id !== pageKey);
   return (
