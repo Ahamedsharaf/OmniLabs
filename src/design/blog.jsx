@@ -195,6 +195,23 @@ function ProjectStoryPage({ pageKey }) {
   );
 }
 
+function GedGOStoryPage() {
+  const facts = [["Client","GedGO"],["Industry","Retail & E-commerce"],["Market","Sri Lanka"],["Services","Applications & Business Software"],["Focus","Customer Experience, UI/UX and Software Engineering"],["Project Status","Launched"],["Website","gedgo.lk"]];
+  const metrics = [["Reduction in loading time","75%"],["Improvement in user experience","85%"],["Faster product discovery","80%"],["Reduction in checkout complexity","65%"],["Mobile browsing performance improvement","85%"]];
+  const captions = ["GedGO homepage", "Browsing phones on GedGO", "A GedGO product page", "GedGO checkout"];
+  return <article className="project-story"><SiteNavigation darkScroll /><div className="project-story-inner">
+    <header className="project-story-heading"><p className="software-story-name">GedGO</p><h1 tabIndex={-1}>GedGO: Redefining the Digital Shopping Experience</h1><p>Creating an intuitive, accessible, and high performance e-commerce experience for modern consumers.</p><a className="project-story-back" href="https://gedgo.lk/">Visit gedgo.lk ↗</a></header>
+    <div className="project-story-layout"><div className="project-story-body">
+      <section><h2>About the business</h2><p>GedGO is a Sri Lankan e-commerce platform offering mobile phones, electronics, and technology accessories, with a focus on making online shopping convenient and accessible across the country.</p></section>
+      <section className="y5-impact"><h2>Projected impact</h2><dl className="y5-impact-grid">{metrics.map(([name,value])=><div className="y5-impact-stat" key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p className="y5-impact-note"><em>Performance figures represent projected improvements rather than measured results.</em></p></section>
+      <section><h2>Our approach</h2><p>Orsen Labs developed a modern e-commerce application with customer experience at the centre of every design decision.</p><p>From intuitive navigation and refined product layouts to seamless checkout and responsive mobile interfaces, every interaction is designed to make shopping effortless.</p><p>The platform simplifies product discovery, reduces unnecessary steps, and delivers a consistent digital experience across devices.</p></section>
+      <section><h2>The shopping experience</h2>{captions.map((caption,i)=><figure className="software-case-preview" key={caption}><img src={`/images/gedgo-case-${i+1}.svg`} alt={caption} loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>)}</section>
+      <section><h2>Creating meaningful customer experiences</h2><p>By combining creative UI/UX design with modern software engineering, GedGO provides a shopping experience that feels natural, reliable, and accessible.</p><p>The platform establishes a strong foundation for customer engagement, brand trust, and sustainable business growth.</p><p><em>Performance figures represent projected improvements rather than measured results.</em></p></section>
+    </div><aside className="project-story-facts"><h2>Project overview</h2><dl>{facts.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{name === "Website" ? <a href="https://gedgo.lk/">gedgo.lk ↗</a> : value}</dd></div>)}</dl></aside></div>
+    <div className="software-story-return"><RouteAction to="software-case-studies" className="project-story-back">All software projects</RouteAction></div>
+  </div></article>;
+}
+
 function SoftwareStoryPage() {
   return (
     <article className="project-story project-story--software">
@@ -246,4 +263,4 @@ function SoftwareStoryPage() {
   );
 }
 
-export { BlogPage, ProjectStoryPage, SoftwareStoryPage };
+export { BlogPage, ProjectStoryPage, SoftwareStoryPage, GedGOStoryPage };
