@@ -91,7 +91,32 @@ function Y5StoryPage() {
   </article>;
 }
 
+function VengmoStoryPage() {
+  const facts = [["Client","Vengmo"],["Industry","Retail & E-commerce"],["Market","Sri Lanka"],["Services","AI Agents, Automation & Business Software"],["Sector","Smart Retail Technology"],["Project Status","Launched"],["Focus","Digital Experience, Automation and Performance"]];
+  const metrics = [["Reduction in manual workload","50%"],["Business process automation","85%"],["Improvement in digital loading speed","70%"],["Reduction in repetitive administrative tasks","80%"],["Operational efficiency improvement","65%"],["Automated customer enquiry handling","90%"],["Digital service availability","24/7"]];
+  const solutions = [
+    ["Creative Digital Experience","A premium digital experience designed to communicate Vengmo's technology through engaging visuals, thoughtful interactions, and modern product storytelling."],
+    ["Intelligent Business Automation","Automated workflows designed to reduce repetitive workloads, simplify business processes, and improve operational efficiency."],
+    ["High Performance Technology","Optimized digital systems focused on faster loading, seamless navigation, responsive interactions, and consistent performance across devices."],
+    ["Customer Experience Automation","Intelligent customer communication designed to simplify enquiries, improve accessibility, and help potential customers and business partners receive relevant information more efficiently."],
+    ["Scalable Business Infrastructure","A flexible digital foundation designed to support increasing customer demand, future vending locations, business partnerships, and long term expansion."]
+  ];
+  return <article className="project-story"><SiteNavigation darkScroll /><div className="project-story-inner">
+    <header className="project-story-heading"><p className="software-story-name">Vengmo</p><h1 tabIndex={-1}>Vengmo: Bringing Intelligent Retail to Life</h1><p>Combining creative digital experiences, intelligent automation, and high performance technology to shape the future of retail in Sri Lanka.</p></header>
+    <div className="project-story-layout"><div className="project-story-body">
+      <section><h2>About the business</h2><p>Vengmo is an innovative smart vending technology business introducing a more convenient, accessible, and intelligent retail experience in Sri Lanka.</p><p>By combining connected vending machines, digital payments, and automated retail operations, Vengmo aims to make everyday purchasing easier while creating new business opportunities for entrepreneurs and commercial establishments.</p></section>
+      <section className="y5-impact"><h2>Projected impact at a glance</h2><dl className="y5-impact-grid">{metrics.map(([name,value]) => <div className="y5-impact-stat" key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p className="y5-impact-note"><em>Performance figures represent projected improvements rather than independently verified operational results.</em></p></section>
+      <section><h2>The challenge</h2><p>Introducing an innovative retail product requires more than advanced hardware. It requires a strong digital presence, efficient business processes, and an engaging customer experience that makes sophisticated technology easy to understand and use.</p><p>Vengmo needed a creative and scalable digital foundation that could support its launch, simplify operations, and communicate the value of intelligent retail technology to a wider audience.</p></section>
+      <section className="y5-solutions"><h2>Our solution</h2><div className="y5-solutions-list">{solutions.map(([title,description],i)=><div className="y5-solution" key={title}><span className="y5-solution-number">{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div></section>
+      <section><h2>Creating value beyond technology</h2><p>The objective was not simply to introduce another digital platform. It was to create an experience that delivers genuine value to customers, business owners, and commercial partners.</p><p>By reducing manual workloads by a projected 50%, intelligent automation allows teams to spend more time on meaningful business activities, customer relationships, and growth.</p><p>Vengmo's retail model also creates opportunities for entrepreneurs to explore automated retail businesses while providing consumers with convenient access to everyday products.</p></section>
+      <section><h2>Designed for the next generation of retail</h2><p>Through creativity, intelligent automation, and high quality software, Orsen Labs helps Vengmo establish a scalable digital foundation that connects technology with real business needs.</p><p>The result is a vision for smarter retail where convenience, efficiency, and innovation come together to create lasting value.</p><p><em>Performance figures represent projected improvements rather than independently verified operational results.</em></p></section>
+    </div><aside className="project-story-facts"><h2>Project overview</h2><dl>{facts.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></aside></div>
+    <div className="software-story-return"><RouteAction to="automation-case-studies" className="project-story-back">All automation projects</RouteAction></div>
+  </div></article>;
+}
+
 function ProjectStoryPage({ pageKey }) {
+  if (pageKey === "project-vengmo") return <VengmoStoryPage />;
   if (pageKey === "project-y5-hut") return <Y5StoryPage />;
   const project = automationProjects.find(({ id }) => id === pageKey);
   const related = automationProjects.filter(({ id }) => id !== pageKey);
