@@ -66,7 +66,15 @@ function Y5StoryPage() {
           <section><h2>About the business</h2><p>Y5 Hut is a growing mobile phone and electronics retailer with more than six branches across Sri Lanka and the UAE. With an expanding customer base and increasing operational demands, the business needed a smarter way to manage customer communication, employee attendance, and everyday operations.</p><p>Orsen Labs designed an intelligent automation ecosystem to support these requirements while creating a strong foundation for future growth.</p></section>
           <section className="y5-impact"><h2>Projected impact at a glance</h2><dl className="y5-impact-grid">{metrics.map(([name, value]) => <div className="y5-impact-stat" key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p className="y5-impact-note"><em>Performance figures represent estimated automation capacity and projected business outcomes rather than verified historical results.</em></p></section>
           <section><h2>The challenge</h2><p>As Y5 Hut expanded across multiple locations, managing thousands of customer enquiries, incoming calls, employee attendance records, and daily administrative tasks became increasingly demanding.</p><p>The business needed a solution that could handle growing operational requirements while maintaining consistent customer service and allowing employees to focus on meaningful business activities.</p></section>
-          <section className="y5-solutions"><h2>Our solution</h2><div className="y5-solutions-list">
+          <section className="y5-solutions"><style>{`
+.y5-solutions .y5-solutions-list { border-top: 1px solid rgba(255,255,255,.22); }
+.y5-solutions .y5-solution { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 16px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+.y5-solutions .y5-solution-number { color: #9caeb5; font-size: 13px; line-height: 1.5; letter-spacing: .06em; padding-top: 5px; }
+.project-story-body .y5-solutions h2 { margin-bottom: 28px; }
+.project-story-body .y5-solutions .y5-solution h3 { color: #f4f5f3; font-size: clamp(19px,2vw,22px); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; margin: 0 0 10px; }
+.project-story-body .y5-solutions .y5-solution p { color: #bfc6c3; font-size: 16px; line-height: 1.6; margin: 0; max-width: 54ch; }
+@media (max-width: 600px) { .y5-solutions .y5-solution { grid-template-columns: 30px minmax(0,1fr); gap: 12px; padding: 23px 0; } }
+`}</style><h2>Our solution</h2><div className="y5-solutions-list">
             <div className="y5-solution"><span className="y5-solution-number">01</span><div><h3>Intelligent Customer Communication</h3><p>AI powered messaging systems designed to handle customer enquiries, provide product information, answer frequently asked questions, and deliver timely, personalized responses.</p></div></div>
             <div className="y5-solution"><span className="y5-solution-number">02</span><div><h3>Conversational AI Voice Agents</h3><p>Voice agents designed to manage incoming calls, assist with product enquiries, and connect customers with the appropriate team when necessary.</p></div></div>
             <div className="y5-solution"><span className="y5-solution-number">03</span><div><h3>Automated Workforce Management</h3><p>Attendance tracking, record management, and daily reporting across retail branches.</p></div></div>
