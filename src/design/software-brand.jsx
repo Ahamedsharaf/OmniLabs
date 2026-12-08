@@ -5,7 +5,7 @@ export function SoftwareBrand({ brand }) {
     <span>GedGO</span>
   </div>;
   if (brand === "aftermagic") return <div className="software-brand-mark software-brand-mark--aftermagic" aria-hidden="true">
-    <svg viewBox="0 0 32 32" fill="currentColor" focusable="false"><circle cx="16" cy="9" r="6"/><circle cx="22.1" cy="12.5" r="6"/><circle cx="22.1" cy="19.5" r="6"/><circle cx="16" cy="23" r="6"/><circle cx="9.9" cy="19.5" r="6"/><circle cx="9.9" cy="12.5" r="6"/></svg>
+    <img src="/images/aftermagic-project-mark.webp" alt="" width="1024" height="1024" />
     <span>Aftermagic</span>
   </div>;
   return <div className="software-brand-mark software-brand-mark--bluenet" aria-hidden="true">
