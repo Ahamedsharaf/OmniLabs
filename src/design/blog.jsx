@@ -212,6 +212,25 @@ function GedGOStoryPage() {
   </div></article>;
 }
 
+function AftermagicStoryPage() {
+  const facts = [["Client","Aftermagic AI"],["Industry","Artificial Intelligence & Technology"],["Market","Global"],["Services","Applications & Business Software"],["Project Type","Unified AI Platform"],["Focus","AI Accessibility, User Experience and Innovation"]];
+  const metrics = [["Reduction in switching between AI platforms","90%"],["Improvement in workflow efficiency","80%"],["Reduction in content creation time","75%"],["Reduction in loading time","60%"],["Improvement in AI accessibility","85%"]];
+  const capabilities = [["Large Language Models","Access multiple AI models"],["Generative AI","Image, video and content generation"],["Voice AI","Natural voice interactions"],["AI Agents","Intelligent task assistance"],["Unified Workspace","Multiple AI tools in one environment"],["Model Selection","Flexible access to different AI capabilities"]];
+  const screens = ["New chat","Sign in","Account setup","Navigation","Apps and skills","Skill builder","Study session","Research report","Image generation","Document chat","Voice conversation","Saved library"];
+  return <article className="project-story aftermagic-story"><SiteNavigation darkScroll /><div className="project-story-inner">
+    <header className="project-story-heading"><p className="software-story-name">Aftermagic AI</p><h1 tabIndex={-1}>Aftermagic AI: One Platform for Every AI Experience</h1><p>Bringing advanced language models, generative AI, and voice intelligence together in one seamless digital experience.</p><a className="project-story-back" href="https://aftermagicai.com/">Visit aftermagicai.com ↗</a></header>
+    <div className="project-story-layout"><div className="project-story-body">
+      <section><h2>About the platform</h2><p>Aftermagic AI is a unified artificial intelligence platform designed to bring multiple AI technologies into a single, accessible workspace.</p><p>From advanced language models and intelligent conversations to image generation, video creation, and voice interactions, the platform simplifies how individuals, creators, and businesses access artificial intelligence.</p></section>
+      <section><h2>Core capabilities</h2><dl className="aftermagic-capabilities">{capabilities.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></section>
+      <section className="y5-impact"><h2>Projected impact</h2><dl className="y5-impact-grid">{metrics.map(([name,value])=><div className="y5-impact-stat" key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p className="y5-impact-note"><em>Performance figures represent projected improvements rather than measured results.</em></p></section>
+      <section><h2>Our approach</h2><p>Orsen Labs designed a unified software experience that brings diverse AI capabilities together through a minimal, intuitive, and responsive interface.</p><p>The platform focuses on simplifying complex AI technologies, allowing users to switch between models, generate creative content, interact through voice, and access intelligent tools without navigating multiple applications.</p></section>
+      <section><h2>Inside the experience</h2><div className="aftermagic-gallery">{screens.map((name,i)=><figure key={name}><img src={`/images/aftermagic-case-${String(i+1).padStart(2,"0")}.webp`} alt={`Aftermagic mobile interface: ${name}`} loading="lazy" decoding="async" /><figcaption>{name}</figcaption></figure>)}</div></section>
+      <section><h2>Making artificial intelligence more accessible</h2><p>Aftermagic AI is built around a simple idea: powerful artificial intelligence should be easy to access, effortless to use, and available within one connected experience.</p><p>Through modern software engineering and thoughtful UI/UX design, Orsen Labs helps create a scalable foundation for the next generation of AI experiences.</p><p><em>Performance figures represent projected improvements rather than measured results.</em></p></section>
+    </div><aside className="project-story-facts"><h2>Project overview</h2><dl>{facts.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}<div><dt>Website</dt><dd><a href="https://aftermagicai.com/">aftermagicai.com ↗</a></dd></div></dl></aside></div>
+    <div className="software-story-return"><RouteAction to="software-case-studies" className="project-story-back">All software projects</RouteAction></div>
+  </div></article>;
+}
+
 function SoftwareStoryPage() {
   return (
     <article className="project-story project-story--software">
@@ -263,4 +282,4 @@ function SoftwareStoryPage() {
   );
 }
 
-export { BlogPage, ProjectStoryPage, SoftwareStoryPage, GedGOStoryPage };
+export { BlogPage, ProjectStoryPage, SoftwareStoryPage, GedGOStoryPage, AftermagicStoryPage };

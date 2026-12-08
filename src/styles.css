@@ -1140,3 +1140,14 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .project-story-body .y5-solution h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.25; }
 .project-story-body .y5-solution p { margin: 0; line-height: 1.6; }
 @media (max-width: 480px) { .y5-solution { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 20px 0; } }
+
+/* Aftermagic case-study gallery */
+.aftermagic-capabilities { margin: 0; border-top: 1px solid rgba(255,255,255,.18); }
+.aftermagic-capabilities div { display: grid; grid-template-columns: minmax(130px, .8fr) minmax(0, 1.2fr); gap: 18px; padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+.aftermagic-capabilities dt { color: #f3f4f2; font-weight: 500; }
+.aftermagic-capabilities dd { color: #bec5c2; margin: 0; line-height: 1.5; }
+.aftermagic-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 16px; }
+.aftermagic-gallery figure { margin: 0; min-width: 0; }
+.aftermagic-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; background: #17191b; }
+.aftermagic-gallery figcaption { color: #bfc8c4; font-size: 13px; margin-top: 10px; }
+@media (max-width: 600px) { .aftermagic-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; } .aftermagic-capabilities div { grid-template-columns: 1fr; gap: 4px; } }

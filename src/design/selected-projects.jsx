@@ -36,7 +36,7 @@ const creativeWork = [
 const softwareWork = [
   { title: "GedGO", detail: "E-commerce platform", to: "project-gedgo" },
   { title: "imaad Pharma", detail: "POS system", to: "software-case-studies" },
-  { title: "Aftermagic", detail: "AI application", to: "software-case-studies" },
+  { title: "Aftermagic", detail: "AI application", to: "project-aftermagic" },
 ];
 
 const homeAutomationWork = [

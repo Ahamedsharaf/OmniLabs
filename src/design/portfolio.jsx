@@ -138,6 +138,12 @@ function PortfolioPage({ pageKey }) {
                 <p>A customer-focused e-commerce experience for phones, electronics, and accessories.</p>
                 <span>Read the case study</span>
               </RouteAction>
+              <RouteAction className="portfolio-case-link" to="project-aftermagic">
+                <img className="portfolio-case-image" src="/images/aftermagic-case-01.webp" alt="" loading="lazy" decoding="async" />
+                <h2>Aftermagic AI</h2>
+                <p>A unified workspace for AI models, creative tools and voice.</p>
+                <span>Read the case study</span>
+              </RouteAction>
               <RouteAction className="portfolio-case-link" to={bluenetProject.id}>
                 <img className="portfolio-case-image" {...bluenetProject.image} alt="" decoding="async" />
                 <h2>{bluenetProject.name}</h2>
