@@ -1121,3 +1121,13 @@ main:focus,h1:focus,h2:focus { outline:none; }
 .software-case-preview { margin: 14px 0 18px; }
 .software-case-preview img { display: block; height: auto; width: 100%; border-radius: 8px; border: 1px solid #848e8540; }
 .software-case-preview figcaption { margin-top: 7px; color: #c5ccc6; font-size: 14px; }
+
+/* Y5 Hut projected impact */
+.project-story-body .y5-impact { padding: clamp(24px, 4vw, 48px); background: #111b24; color: #fff; border-radius: 20px; }
+.project-story-body .y5-impact h2 { color: #fff; margin: 0 0 30px; }
+.y5-impact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.18); }
+.y5-impact-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 12px; padding: clamp(20px, 3vw, 32px); min-width: 0; background: #111b24; }
+.y5-impact-stat dt { color: #c9d4dc; font-size: 14px; line-height: 1.45; }
+.y5-impact-stat dd { margin: 0; color: #a8d9ff; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+.project-story-body .y5-impact-note { color: #c9d4dc; font-size: 13px; line-height: 1.5; margin: 24px 0 0; }
+@media (max-width: 480px) { .y5-impact-stat { padding: 18px 14px; } .y5-impact-stat dd { font-size: 2rem; } }
