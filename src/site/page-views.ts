@@ -15,6 +15,7 @@ const standalonePages: Partial<Record<string, [file: string, component: string]>
   portfolio: ['portfolio', 'PortfolioPage'],
   ...Object.fromEntries(portfolioCollections.map(({ id }) => [id, ['portfolio', 'PortfolioPage']])),
   blog: ['blog', 'BlogPage'],
+  'project-gedgo': ['blog', 'GedGOStoryPage'],
   'project-vengmo': ['blog', 'ProjectStoryPage'],
   [bluenetProject.id]: ['blog', 'SoftwareStoryPage'],
   ...Object.fromEntries(automationProjects.map(({ id }) => [id, ['blog', 'ProjectStoryPage']])),
