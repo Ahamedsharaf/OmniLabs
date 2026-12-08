@@ -11,6 +11,7 @@ export const routes = [
   ...automationProjects.map(({ id, slug, partner, summary }) => ({
     id, path: '/portfolio/automation/' + slug, title: 'Orsen Labs × ' + partner + ' | Automation Projects', description: summary,
   })),
+  { id:'project-vengmo', path:'/portfolio/automation/vengmo', title:'Vengmo Case Study — Orsen Labs', description:'Creative digital experiences and intelligent retail automation for Vengmo.' },
   { id:'portfolio', path:'/portfolio', title:'Projects — Orsen Labs', description:'Explore creative, automation, and business software projects by Orsen Labs.' },
   { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'View Orsen Labs studio concepts for campaigns, vertical social video, and motion design.' },
   { id:'automation-case-studies', path:'/portfolio/automation', title:'AI Agents & Automation Projects — Orsen Labs', description:'Explore Orsen Labs’ automation projects for IndiCard, imaadPharma, Y5 Hut, and SmartX.' },
