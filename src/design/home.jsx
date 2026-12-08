@@ -203,7 +203,7 @@ function Homepage() {
       </div>
     </div>
   </section>
-  <SelectedProjects title="Work in focus" showOtherServices />
+  <SelectedProjects title="Projects" showOtherServices />
   <HomeIndustrySection />
   <section className="home-delivery" aria-labelledby="home-delivery-heading">
     <div className="home-delivery-panel">
