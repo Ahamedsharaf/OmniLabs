@@ -112,3 +112,7 @@
   outline: 2px solid #fff;
   outline-offset: -4px;
 }
+
+.portfolio-video-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.creative-project-poster video.portfolio-video-waiting { visibility: hidden; }
+.creative-project-poster video.portfolio-video-started { position: relative; object-fit: contain; }

@@ -15,7 +15,7 @@ export const routes = [
   { id:'project-gedgo', path:'/portfolio/software/gedgo', title:'GedGO Case Study — Orsen Labs', description:'A customer-focused e-commerce experience for GedGO.' },
   { id:'project-aftermagic', path:'/portfolio/software/aftermagic', title:'Aftermagic AI Case Study — Orsen Labs', description:'A unified AI platform bringing models, creative tools, and voice into one workspace.' },
   { id:'portfolio', path:'/portfolio', title:'Projects — Orsen Labs', description:'Explore creative, automation, and business software projects by Orsen Labs.' },
-  { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'View Orsen Labs studio concepts for campaigns, vertical social video, and motion design.' },
+  { id:'creative-videos', path:'/portfolio/creative-marketing', title:'AI Creative & Marketing Projects — Orsen Labs', description:'Explore commercials, creator-style videos, motion design and short films.' },
   { id:'automation-case-studies', path:'/portfolio/automation', title:'AI Agents & Automation Projects — Orsen Labs', description:'Explore Orsen Labs’ automation projects for IndiCard, imaadPharma, Y5 Hut, and SmartX.' },
   { id:'software-case-studies', path:'/portfolio/software', title:'Business Software Projects — Orsen Labs', description:'Explore applications and business software from Orsen Labs.' },
   { id: bluenetProject.id, path: bluenetProject.path, title: 'Bluenet Case Study — Orsen Labs', description: bluenetProject.summary },
