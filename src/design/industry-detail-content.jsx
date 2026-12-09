@@ -4,10 +4,13 @@ import "./industry-detail-content.css";
 export function IndustryDetailContent({ industry, details }) {
   return <>
     <section className="industry-story" aria-labelledby="industry-story-title">
-      <div className="industry-wrap industry-story-grid">
-        <div className="industry-section-label"><span aria-hidden="true" />A clearer way forward</div>
-        <div className="industry-story-main">
-          <h2 id="industry-story-title">{industry.title}</h2>
+      <div className="industry-wrap">
+        <div className="industry-story-header">
+          <div className="industry-section-label"><span aria-hidden="true" />A clearer way forward</div>
+          <span className="industry-story-category">{industry.name}</span>
+        </div>
+        <div className="industry-story-grid">
+          <h2 className="industry-story-title" id="industry-story-title">{industry.title}</h2>
           <div className="industry-story-copy">{details.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
         </div>
       </div>
