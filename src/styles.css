@@ -1191,6 +1191,3 @@ img.journal-feature-image { display: block; width: 100%; height: 100%; object-fi
   .automation-project-grid { grid-template-columns: 1fr; }
 }
 
-/* Homepage typography trial */
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-variable.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
-.homepage, .homepage :is(h1,h2,h3,h4,p,a,button,span,li,input,textarea,select,label) { font-family: "Fraunces", Georgia, serif !important; }
