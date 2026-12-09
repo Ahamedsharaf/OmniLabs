@@ -16,16 +16,24 @@
 .industry-story-copy { max-width: 66ch; margin-top: clamp(24px, 3vw, 36px); }
 .industry-story-copy p { margin: 0; color: var(--detail-muted); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.7; text-wrap: pretty; }
 .industry-story-copy p + p { margin-top: 18px; }
-.industry-capabilities { padding: clamp(70px, 8vw, 112px) 0 clamp(80px, 9vw, 130px); background: #fff; color: var(--detail-ink); }
-.industry-capabilities-heading, .industry-journey-heading { align-items: start; margin-bottom: clamp(38px, 5vw, 66px); }
-.industry-capabilities-heading h2 { max-width: 17ch; }
-.industry-capabilities-heading > div > p, .industry-journey-heading > div > p { max-width: 52ch; margin: 16px 0 0; color: var(--detail-muted); font-size: 17px; line-height: 1.6; }
-.industry-capability-list { border-top: 1px solid var(--detail-line); }
-.industry-capability { display: grid; grid-template-columns: 64px minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(16px, 3vw, 44px); padding: clamp(27px, 3.2vw, 42px) 0; border-bottom: 1px solid var(--detail-line); }
-.industry-capability-number { padding-top: 4px; color: #728477; font-size: 13px; font-variant-numeric: tabular-nums; }
-.industry-capability h3 { max-width: 23ch; margin: 0; font-size: clamp(21px, 2vw, 29px); font-weight: 450; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
-.industry-capability-description p { max-width: 58ch; margin: 0; color: var(--detail-muted); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
-.industry-capability-description .industry-capability-applications { margin-top: 16px; color: var(--detail-accent); font-size: 13px; font-weight: 500; line-height: 1.5; }
+.industry-capabilities { position: relative; isolation: isolate; overflow: hidden; padding: clamp(78px, 9vw, 128px) 0 clamp(88px, 10vw, 144px); background: #17241d; color: #f4f7f2; }
+.industry-capabilities::before { position: absolute; inset: 0; z-index: -1; content: ""; pointer-events: none; background: radial-gradient(ellipse at 90% 0%, #345d4055, transparent 42%); }
+.industry-capabilities-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px clamp(35px, 7vw, 100px); margin-bottom: clamp(38px, 5vw, 68px); }
+.industry-capabilities-heading .industry-section-label { color: #b8cdbb; }
+.industry-capabilities-heading h2 { max-width: 16ch; margin-top: 20px; }
+.industry-capabilities-heading > p { max-width: 32ch; margin: 0 0 4px; color: #c0cec2; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; }
+.industry-capability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); }
+.industry-capability { display: flex; flex-direction: column; min-width: 0; padding: clamp(25px, 3.4vw, 46px); border: 1px solid #c9e4cd26; border-radius: 14px; background: linear-gradient(150deg, #2a4031, #203329 82%); }
+.industry-capability:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.industry-capability-top { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(34px, 4vw, 52px); }
+.industry-capability-number { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #b7d5bc59; border-radius: 50%; color: #c4ddc8; font-size: 13px; font-variant-numeric: tabular-nums; }
+.industry-capability-rule { width: 38px; height: 1px; background: #b7d5bc59; }
+.industry-capability h3 { max-width: 24ch; margin: 0; color: #f5f8f3; font-size: clamp(23px, 2.2vw, 31px); font-weight: 450; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
+.industry-capability-description { flex: 1; }
+.industry-capability-description p { max-width: 58ch; margin: 15px 0 0; color: #d1ded2; font-size: 16px; line-height: 1.7; text-wrap: pretty; }
+.industry-capability .industry-capability-applications { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #d6e8d72b; color: #bfdac3; font-size: 13px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 760px) { .industry-capabilities-heading { align-items: start; flex-direction: column; } }
+@media (max-width: 600px) { .industry-capability-list { grid-template-columns: 1fr; } .industry-capability:last-child:nth-child(odd) { grid-column: auto; } .industry-capability { padding: 26px; } .industry-capability-top { margin-bottom: 32px; } }
 .industry-journey { padding: clamp(76px, 9vw, 128px) 0; background: #e9eee8; color: var(--detail-ink); }
 .industry-journey-heading h2 { max-width: 17ch; }
 .industry-journey-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 60px); margin: 0; padding: 0; list-style: none; counter-reset: none; }
@@ -52,15 +60,11 @@
 .industry-invitation-link:hover span { transform: translate(3px, -3px); }
 @media (max-width: 760px) {
   .industry-story-grid, .industry-capabilities-heading, .industry-journey-heading, .industry-outcomes-grid, .industry-invitation-grid { grid-template-columns: 1fr; gap: 22px; }
-  .industry-capability { grid-template-columns: 38px minmax(0, 1fr); gap: 8px 16px; }
-  .industry-capability-number { grid-row: span 2; }
-  .industry-capability-description { grid-column: 2; }
   .industry-outcomes-grid { gap: 38px; }
 }
 @media (max-width: 560px) {
   .industry-journey-steps { grid-template-columns: 1fr; gap: 24px; }
   .industry-journey-steps h3 { margin-top: 14px; }
-  .industry-capability { padding: 26px 0; }
   .industry-invitation-grid { gap: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .industry-invitation-link, .industry-invitation-link span { transition: none; } }

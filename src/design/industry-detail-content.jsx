@@ -16,15 +16,16 @@ export function IndustryDetailContent({ industry, details }) {
     <section className="industry-capabilities" aria-labelledby="industry-capabilities-title">
       <div className="industry-wrap">
         <div className="industry-capabilities-heading">
-          <div className="industry-section-label"><span aria-hidden="true" />What we do</div>
-          <div><h2 id="industry-capabilities-title">How we empower your business</h2><p>Connected capabilities, shaped around the way your business works.</p></div>
+          <div><div className="industry-section-label"><span aria-hidden="true" />Our expertise</div><h2 id="industry-capabilities-title">How we empower your business</h2></div>
+          <p>Creative thinking, intelligent systems, and software designed around your business.</p>
         </div>
         <div className="industry-capability-list">
           {details.services.map(([title, description, applications], index) => (
             <article className="industry-capability" key={title}>
-              <span className="industry-capability-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div className="industry-capability-top"><span className="industry-capability-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span className="industry-capability-rule" aria-hidden="true" /></div>
               <h3>{title}</h3>
-              <div className="industry-capability-description"><p>{description}</p><p className="industry-capability-applications">{applications}</p></div>
+              <div className="industry-capability-description"><p>{description}</p></div>
+              <p className="industry-capability-applications">{applications}</p>
             </article>
           ))}
         </div>
