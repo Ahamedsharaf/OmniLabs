@@ -35,6 +35,8 @@
 @media (max-width: 760px) { .industry-capabilities-heading { align-items: start; flex-direction: column; } }
 @media (max-width: 600px) { .industry-capability-list { grid-template-columns: 1fr; } .industry-capability:last-child:nth-child(odd) { grid-column: auto; } .industry-capability { padding: 26px; } .industry-capability-top { margin-bottom: 32px; } }
 .industry-journey { padding: clamp(76px, 9vw, 128px) 0; background: #e9eee8; color: var(--detail-ink); }
+.industry-journey-heading { align-items: start; margin-bottom: clamp(38px, 5vw, 66px); }
+.industry-journey-heading > div > p { max-width: 52ch; margin: 16px 0 0; color: var(--detail-muted); font-size: 17px; line-height: 1.6; }
 .industry-journey-heading h2 { max-width: 17ch; }
 .industry-journey-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 60px); margin: 0; padding: 0; list-style: none; counter-reset: none; }
 .industry-journey-steps li { padding-top: 20px; border-top: 1px solid #aebdb0; }
