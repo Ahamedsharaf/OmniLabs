@@ -139,7 +139,25 @@ function IndiCardStoryPage() {
   </div></article>;
 }
 
+function ImaadStoryPage() {
+  const facts=[["Client","Imaad Pharma"],["Industry","Healthcare & Pharmaceutical Retail"],["Services","Applications & Business Software"],["Project Type","Pharmacy POS System"],["Focus","Operational Efficiency, UI/UX and Customer Experience"]];
+  const metrics=[["Faster billing and checkout","85%"],["Reduction in manual paperwork","90%"],["Reduction in administrative workload","75%"],["Improvement in inventory accuracy","95%"],["Reduction in customer waiting time","70%"]];
+  const features=["Fast billing and invoice generation","Medicine inventory and stock management","Expiry date and batch tracking","Barcode scanning and product search","Customer and supplier management","Sales, expenses and profit reporting","Real time business dashboard"];
+  return <article className="project-story"><SiteNavigation darkScroll /><div className="project-story-inner">
+    <header className="project-story-heading"><div className="software-brand-hero imaad-brand-hero"><img src="/images/partner-logos/imaad-wordmark.png" alt="Imaad Pharma" /></div><h1 tabIndex={-1}>Imaad Pharma: A Smarter Pharmacy POS System</h1><p>Simplifying pharmacy operations through intuitive software, efficient inventory management, and seamless customer experiences.</p></header>
+    <div className="project-story-layout"><div className="project-story-body">
+      <section><h2>About the project</h2><p>Orsen Labs designed a comprehensive pharmacy POS system to simplify daily sales, medicine inventory, billing, and financial management within a single connected application.</p><p>The system focuses on making pharmacy operations faster, more accurate, and easier to manage.</p></section>
+      <section><h2>Core features</h2><ul>{features.map(feature=><li key={feature}>{feature}</li>)}</ul></section>
+      <section className="y5-impact"><h2>Projected business impact</h2><dl className="y5-impact-grid">{metrics.map(([name,value])=><div className="y5-impact-stat" key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><p className="y5-impact-note"><em>Performance figures represent projected outcomes. Feature availability is subject to implementation verification.</em></p></section>
+      <section><h2>Our approach</h2><p>Orsen Labs combined modern software engineering with intuitive UI/UX design to create a reliable and accessible POS experience.</p><p>From processing transactions to managing medicine stock, every interaction is designed to reduce complexity and help pharmacy staff deliver faster, more efficient customer service.</p></section>
+      <section><h2>Supporting business growth</h2><p>The system provides greater visibility into daily sales, inventory levels, and financial performance, helping Imaad Pharma make informed business decisions and establish a strong foundation for future growth.</p></section>
+    </div><aside className="project-story-facts"><h2>Project overview</h2><dl>{facts.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></aside></div>
+    <div className="software-story-return"><RouteAction to="software-case-studies" className="project-story-back">All software projects</RouteAction></div>
+  </div></article>;
+}
+
 function ProjectStoryPage({ pageKey }) {
+  if (pageKey === "project-imaadpharma") return <ImaadStoryPage />;
   if (pageKey === "project-indicard") return <IndiCardStoryPage />;
   if (pageKey === "project-vengmo") return <VengmoStoryPage />;
   if (pageKey === "project-y5-hut") return <Y5StoryPage />;

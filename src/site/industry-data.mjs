@@ -1,82 +1,265 @@
 export const industryPages = {
   retail: {
-    name: 'Retail & e-commerce',
-    menuDescription: 'Connect product content, customer support, and retail operations.',
-    image: 'industry-retail',
-    title: 'Better support for busy stores.',
-    intro: 'Help shoppers choose a product, track a delivery, or start a return. Give your team one place to handle the exceptions.',
-    workflow: [
-      ['Product launches', 'Create product photography, short videos, and storefront pages for a new range.'],
-      ['Orders and returns', 'Answer delivery questions with live order data and send refunds that need approval to your team.'],
-      ['Inventory and fulfilment', 'Flag stock discrepancies and delayed orders before they turn into support tickets.'],
+  "name": "Retail & e-commerce",
+  "menuDescription": "Empowering ambitious retail businesses to accelerate growth, elevate customer experiences, and redefine commerce through intelligent technology.",
+  "image": "industry-retail",
+  "title": "Building the next generation of commerce",
+  "intro": "Empowering ambitious retail businesses to accelerate growth, elevate customer experiences, and redefine commerce through intelligent technology.",
+  "services": [
+    [
+      "Intelligent Customer Experiences",
+      "Conversational AI, personalized recommendations, intelligent messaging, and voice agents help customers around the clock."
     ],
-  },
+    [
+      "Next Generation E-commerce",
+      "High performance platforms bring intuitive browsing, purchasing, and scalable architecture together."
+    ],
+    [
+      "Intelligent Retail Automation",
+      "Connect order management, workforce operations, and customer communications."
+    ],
+    [
+      "Advanced Business Software",
+      "Custom POS, CRM, inventory systems, and business dashboards give teams more control."
+    ],
+    [
+      "Creative Intelligence & Marketing",
+      "Brand experiences, product storytelling, and creative campaigns build market presence."
+    ],
+    [
+      "Data Driven Business Intelligence",
+      "Turn customer and operational data into insights for informed decisions."
+    ]
+  ],
+  "benefits": [
+    "Exceptional customer engagement",
+    "Greater sales conversion potential",
+    "Reduced manual work",
+    "High performance commerce experiences",
+    "Stronger brand positioning",
+    "Scalability across markets",
+    "Continuous improvement"
+  ],
+  "closing": "Redefine what’s possible in retail"
+},
   hospitality: {
-    name: 'Hospitality & travel',
-    menuDescription: 'Connect discovery, bookings, and service across the guest journey.',
-    image: 'industry-hospitality',
-    title: 'Good service before check-in.',
-    intro: 'Help guests choose a stay, find their booking details, and get the right arrival instructions.',
-    workflow: [
-      ['Property marketing', 'Show rooms and experiences with property films, photography, and direct-booking pages.'],
-      ['Guest enquiries', 'Answer questions about parking, check-in, and amenities using each property’s own information.'],
-      ['Front desk handovers', 'Send late arrivals and special requests to staff with the booking details attached.'],
+  "name": "Hospitality & travel",
+  "menuDescription": "Transforming hospitality and travel businesses through intelligent technology, exceptional guest experiences, and seamless digital operations.",
+  "image": "industry-hospitality",
+  "title": "Redefining the future of hospitality",
+  "intro": "Transforming hospitality and travel businesses through intelligent technology, exceptional guest experiences, and seamless digital operations.",
+  "services": [
+    [
+      "Intelligent Guest Experiences",
+      "Conversational AI, multilingual messaging, and voice agents help guests throughout their journey."
     ],
-  },
+    [
+      "Seamless Booking Experiences",
+      "Reservation platforms and travel applications bring availability and payments into a clear booking experience."
+    ],
+    [
+      "Intelligent Operational Automation",
+      "Connect reservations, guest communication, workforce management, and service coordination."
+    ],
+    [
+      "Advanced Hospitality Software",
+      "Property management systems, CRM, and reservation dashboards give teams greater visibility."
+    ],
+    [
+      "Creative Marketing & Destination Storytelling",
+      "Cinematic visuals, digital experiences, and creative campaigns inspire travellers."
+    ],
+    [
+      "Data Driven Revenue Intelligence",
+      "Use booking patterns, guest preferences, and seasonal demand to inform decisions."
+    ]
+  ],
+  "benefits": [
+    "Guest satisfaction and loyalty",
+    "More direct booking opportunities",
+    "Reduced administrative complexity",
+    "Personalized service at scale",
+    "Customer assistance around the clock",
+    "Stronger international visibility",
+    "Flexible, scalable operations"
+  ],
+  "closing": "Shape the next era of hospitality"
+},
   realestate: {
-    name: 'Real estate',
-    menuDescription: 'Give prospects clearer information and teams a connected sales workflow.',
-    image: 'industry-realestate',
-    title: 'From listing to viewing.',
-    intro: 'Give buyers and tenants the information they need and help agents follow up while the property is still available.',
-    workflow: [
-      ['Property listings', 'Build listing pages around the details people look for, including floor plans, price, and availability.'],
-      ['Lead qualification', 'Capture budget, location, and move-in dates before assigning an enquiry to an agent.'],
-      ['Viewing requests', 'Offer available times and record confirmed appointments against the right property.'],
+  "name": "Real estate",
+  "menuDescription": "Empowering real estate businesses to accelerate sales, elevate property experiences, and unlock new opportunities through intelligent technology.",
+  "image": "industry-realestate",
+  "title": "Transforming the future of real estate",
+  "intro": "Empowering real estate businesses to accelerate sales, elevate property experiences, and unlock new opportunities through intelligent technology.",
+  "services": [
+    [
+      "Intelligent Lead Generation & Conversion",
+      "AI agents, personalized communication, and automated follow ups help teams respond to property enquiries."
     ],
-  },
+    [
+      "Immersive Property Experiences",
+      "Cinematic visuals, interactive showcases, and digital platforms bring properties to life."
+    ],
+    [
+      "Intelligent Business Automation",
+      "Connect enquiries, appointments, client communication, and sales workflows."
+    ],
+    [
+      "Advanced Real Estate Software",
+      "Build property management applications, CRM systems, listings, and sales dashboards."
+    ],
+    [
+      "Creative Marketing & Brand Positioning",
+      "Property visuals, creative campaigns, and storytelling help reach buyers and investors."
+    ],
+    [
+      "Data Driven Property Intelligence",
+      "Understand demand, customer behaviour, and sales performance with actionable insights."
+    ]
+  ],
+  "benefits": [
+    "Higher quality leads",
+    "Faster customer responses",
+    "Reduced administrative work",
+    "Engaging property experiences",
+    "Stronger market visibility",
+    "Greater sales productivity",
+    "Scalability across markets"
+  ],
+  "closing": "Redefine the possibilities of real estate"
+},
   professional: {
-    name: 'Professional services',
-    menuDescription: 'Bring client communication, internal knowledge, and delivery together.',
-    image: 'industry-professional',
-    title: 'Get a client brief ready to review.',
-    intro: 'Collect the requirements and documents your team needs in one place, then send the brief to the right person.',
-    workflow: [
-      ['Client intake', 'Collect deadlines, documents, and project requirements through forms tailored to the service.'],
-      ['Document review', 'Summarise submitted files with links back to the source, ready for a specialist to review.'],
-      ['Client portals', 'Let clients check progress, approve deliverables, and share files in one place.'],
+  "name": "Professional services",
+  "menuDescription": "Empowering professional service businesses to deliver exceptional client experiences, maximize productivity, and accelerate growth through intelligent technology.",
+  "image": "industry-professional",
+  "title": "Elevating the standard of professional services",
+  "intro": "Empowering professional service businesses to deliver exceptional client experiences, maximize productivity, and accelerate growth through intelligent technology.",
+  "services": [
+    [
+      "Intelligent Client Engagement",
+      "AI assistants, enquiry management, and voice agents support personalized client communication."
     ],
-  },
+    [
+      "Advanced Workflow Automation",
+      "Simplify scheduling, document processing, onboarding, reporting, and internal communications."
+    ],
+    [
+      "Custom Business Software",
+      "Build tailored CRM platforms, client portals, document systems, and dashboards."
+    ],
+    [
+      "Intelligent Knowledge Management",
+      "Connected search and document retrieval help teams find relevant information."
+    ],
+    [
+      "Creative Brand Development",
+      "Digital experiences, storytelling, and visual communication help establish authority."
+    ],
+    [
+      "Enterprise Intelligence & Security",
+      "Thoughtful access controls, information management, and analytics support resilient operations."
+    ]
+  ],
+  "benefits": [
+    "Stronger client relationships",
+    "Greater workforce productivity",
+    "Reduced administrative complexity",
+    "Faster access to information",
+    "Stronger market credibility",
+    "Capacity to serve more clients",
+    "Sustainable growth"
+  ],
+  "closing": "Unlock the next level of professional excellence"
+},
   growing: {
-    name: 'Growing businesses',
-    menuDescription: 'Connect more of your business as your team grows.',
-    image: 'industry-growing',
-    title: 'Handle more enquiries with the team you have.',
-    intro: 'Connect the campaigns that bring in leads with the tools your team uses to answer and follow up.',
-    workflow: [
-      ['Campaigns and landing pages', 'Build a page and the creative for a new offer, then track where enquiries come from.'],
-      ['Enquiry routing', 'Record the source and request in your CRM and assign it to someone who can reply.'],
-      ['Sales follow-up', 'Remind owners about unanswered enquiries and show what still needs attention.'],
+  "name": "Growing businesses",
+  "menuDescription": "Empowering ambitious businesses to overcome operational limitations, accelerate growth, and transform their potential into lasting success through intelligent technology.",
+  "image": "industry-growing",
+  "title": "Turning ambition into sustainable growth",
+  "intro": "Empowering ambitious businesses to overcome operational limitations, accelerate growth, and transform their potential into lasting success through intelligent technology.",
+  "services": [
+    [
+      "Intelligent Business Automation",
+      "Connect essential processes and reduce repetitive daily work."
     ],
-  },
+    [
+      "AI Agents & Customer Intelligence",
+      "AI assistants, voice agents, and automated communication help businesses stay connected to customers."
+    ],
+    [
+      "Custom Software & Digital Infrastructure",
+      "Build tailored applications, CRM platforms, management systems, and dashboards."
+    ],
+    [
+      "Creative Marketing & Brand Acceleration",
+      "Visual experiences, storytelling, and creative campaigns strengthen brand recognition."
+    ],
+    [
+      "Operational Intelligence & Business Insights",
+      "Understand performance, find inefficiencies, and identify opportunities."
+    ],
+    [
+      "Scalable Technology & Market Expansion",
+      "Create a flexible foundation for growing teams, branches, and markets."
+    ]
+  ],
+  "benefits": [
+    "Greater operational capacity",
+    "Stronger customer loyalty",
+    "Higher workforce productivity",
+    "Stronger market positioning",
+    "Less manual work",
+    "Expansion into new markets",
+    "Sustainable growth"
+  ],
+  "closing": "Your ambition deserves greater possibilities"
+},
   enterprise: {
-    name: 'Enterprise teams',
-    menuDescription: 'Plan AI adoption around business objectives and existing systems.',
-    image: 'industry-enterprise',
-    title: 'AI that fits the systems you run.',
-    intro: 'Connect approved data and existing tools. Set what the assistant can do, who can approve an exception, and what gets recorded.',
-    workflow: [
-      ['Employee support', 'Answer policy questions from current internal documents and link each answer to its source.'],
-      ['Document intake', 'Extract fields from invoices and forms, check them against existing records, and flag discrepancies for review.'],
-      ['Service operations', 'Identify repeat requests, route exceptions to the responsible team, and keep the decision in the service record.'],
+  "name": "Enterprise teams",
+  "menuDescription": "Empowering ambitious organizations to transform complex operations, amplify workforce capabilities, and accelerate enterprise innovation through intelligent technology.",
+  "image": "industry-enterprise",
+  "title": "Engineering the intelligent enterprise",
+  "intro": "Empowering ambitious organizations to transform complex operations, amplify workforce capabilities, and accelerate enterprise innovation through intelligent technology.",
+  "services": [
+    [
+      "Enterprise AI Integration",
+      "Connect AI agents, language models, and enterprise knowledge with existing systems."
     ],
-    example: {
-      title: 'An employee asks for software access',
-      steps: [
-        ['Check the policy', 'Look up the approved software catalogue and the rules for the employee’s role.'],
-        ['Prepare the request', 'Create a service desk ticket with the software name, business reason, and link to the relevant policy.'],
-        ['Leave access with IT', 'Route the ticket to the designated approver. IT decides whether to grant access and records the decision.'],
-      ],
-    },
-  },
+    [
+      "Intelligent Workflow Orchestration",
+      "Connect processes across departments and applications to reduce repetitive work."
+    ],
+    [
+      "Custom Enterprise Software",
+      "Build management platforms, internal tools, and infrastructure around organizational requirements."
+    ],
+    [
+      "Workforce Intelligence & Productivity",
+      "Assistants and knowledge retrieval help teams find contextual information."
+    ],
+    [
+      "Advanced Data & Business Intelligence",
+      "Bring fragmented data together for operational visibility and informed decisions."
+    ],
+    [
+      "Enterprise Security & Governance",
+      "Design access controls, integrations, governance, and data management around organizational needs."
+    ],
+    [
+      "Creative Innovation & Brand Intelligence",
+      "Support enterprise communication through creative production and scalable digital experiences."
+    ]
+  ],
+  "benefits": [
+    "Greater organizational productivity",
+    "Connected business environments",
+    "Reduced administrative complexity",
+    "Faster decisions",
+    "Enhanced workforce capabilities",
+    "Infrastructure for global operations",
+    "Organizational resilience",
+    "Sustainable innovation"
+  ],
+  "closing": "Lead the next era of enterprise intelligence"
+},
 };

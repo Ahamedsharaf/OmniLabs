@@ -38,38 +38,14 @@ function IndustryPage({ pageKey }) {
         </div>
       </header>
 
-      <section className="industry-workflow" aria-labelledby="industry-workflow-title">
-        <div className="industry-wrap industry-workflow-layout">
-          <h2 id="industry-workflow-title">{industry.title}</h2>
-          <ul className="industry-workflow-rows" role="list">
-            {industry.workflow.map(([title, description]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
+      <section className="industry-editorial">
+        <div className="industry-wrap industry-editorial-intro"><p>Orsen Labs / Industries</p><div><h2>{industry.title}</h2><p>We bring artificial intelligence, creative innovation, and software engineering together to help businesses improve experiences, simplify operations, and grow with confidence.</p></div></div>
+        <div className="industry-wrap"><div className="industry-services-heading"><p>What we do</p><h2>How we empower your business</h2></div>
+          <div className="industry-services-grid">{industry.services.map(([title,description],i)=><article key={title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
         </div>
       </section>
-
-      {industry.example && (
-        <section className="industry-example" aria-labelledby="industry-example-title">
-          <div className="industry-wrap industry-example-layout">
-            <div>
-              <p className="industry-example-label">Example</p>
-              <h2 id="industry-example-title">{industry.example.title}</h2>
-            </div>
-            <ol className="industry-example-steps">
-              {industry.example.steps.map(([label, detail]) => (
-                <li key={label}>
-                  <h3>{label}</h3>
-                  <p>{detail}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+      <section className="industry-impact"><div className="industry-wrap industry-impact-grid"><div><p>Designed for growth</p><h2>Engineering meaningful business impact</h2></div><ul>{industry.benefits.map(item=><li key={item}>{item}</li>)}</ul></div></section>
+      <section className="industry-closing"><div className="industry-wrap industry-closing-grid"><h2>{industry.closing}</h2><div><p>Bring your ambition to life with intelligent systems, thoughtful design, and software built around your business.</p><RouteAction to="contact-page">Start a conversation ↗</RouteAction></div></div></section>
     </article>
   );
 }

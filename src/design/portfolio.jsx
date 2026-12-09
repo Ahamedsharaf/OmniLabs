@@ -163,6 +163,7 @@ function PortfolioPage({ pageKey }) {
               <RouteAction className="software-project-card software-project-card--aftermagic" to="project-aftermagic" aria-label="View the Aftermagic AI case study">
                 <SoftwareBrand brand="aftermagic" />
               </RouteAction>
+              <RouteAction className="software-project-card imaad-brand-hero" to="project-imaadpharma" aria-label="View the Imaad Pharma case study"><img className="imaad-card-logo" src="/images/partner-logos/imaad-wordmark.png" alt="" /></RouteAction>
               <RouteAction className="software-project-card software-project-card--bluenet" to={bluenetProject.id} aria-label="View the Bluenet case study">
                 <SoftwareBrand brand="bluenet" />
               </RouteAction>
