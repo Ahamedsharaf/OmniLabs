@@ -1,0 +1,66 @@
+/* Industry detail: quiet editorial hierarchy shared across all six pages. */
+.industry-detail {
+  --detail-paper: #f6f7f3;
+  --detail-ink: #17231d;
+  --detail-muted: #526056;
+  --detail-line: #d4dbd2;
+  --detail-accent: #37644d;
+}
+.industry-detail .industry-hero-intro { max-width: 48ch; }
+.industry-section-label { display: flex; align-items: center; gap: 10px; color: #596f61; font-size: 13px; font-weight: 500; letter-spacing: .015em; line-height: 1.4; }
+.industry-section-label > span { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #77a484; }
+.industry-story { padding: clamp(72px, 9vw, 132px) 0 clamp(76px, 10vw, 144px); background: var(--detail-paper); color: var(--detail-ink); }
+.industry-story-grid, .industry-capabilities-heading, .industry-journey-heading { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 8vw, 120px); }
+.industry-story-main h2, .industry-capabilities-heading h2, .industry-journey-heading h2, .industry-outcomes h2, .industry-invitation h2 { margin: 0; font-size: clamp(36px, 4.6vw, 66px); font-weight: 350; line-height: 1.08; letter-spacing: -.052em; text-wrap: balance; }
+.industry-story-main h2 { max-width: 18ch; }
+.industry-story-copy { max-width: 66ch; margin-top: clamp(24px, 3vw, 36px); }
+.industry-story-copy p { margin: 0; color: var(--detail-muted); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.7; text-wrap: pretty; }
+.industry-story-copy p + p { margin-top: 18px; }
+.industry-capabilities { padding: clamp(70px, 8vw, 112px) 0 clamp(80px, 9vw, 130px); background: #fff; color: var(--detail-ink); }
+.industry-capabilities-heading, .industry-journey-heading { align-items: start; margin-bottom: clamp(38px, 5vw, 66px); }
+.industry-capabilities-heading h2 { max-width: 17ch; }
+.industry-capabilities-heading > div > p, .industry-journey-heading > div > p { max-width: 52ch; margin: 16px 0 0; color: var(--detail-muted); font-size: 17px; line-height: 1.6; }
+.industry-capability-list { border-top: 1px solid var(--detail-line); }
+.industry-capability { display: grid; grid-template-columns: 64px minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(16px, 3vw, 44px); padding: clamp(27px, 3.2vw, 42px) 0; border-bottom: 1px solid var(--detail-line); }
+.industry-capability-number { padding-top: 4px; color: #728477; font-size: 13px; font-variant-numeric: tabular-nums; }
+.industry-capability h3 { max-width: 23ch; margin: 0; font-size: clamp(21px, 2vw, 29px); font-weight: 450; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+.industry-capability-description p { max-width: 58ch; margin: 0; color: var(--detail-muted); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
+.industry-capability-description .industry-capability-applications { margin-top: 16px; color: var(--detail-accent); font-size: 13px; font-weight: 500; line-height: 1.5; }
+.industry-journey { padding: clamp(76px, 9vw, 128px) 0; background: #e9eee8; color: var(--detail-ink); }
+.industry-journey-heading h2 { max-width: 17ch; }
+.industry-journey-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 60px); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.industry-journey-steps li { padding-top: 20px; border-top: 1px solid #aebdb0; }
+.industry-journey-number { display: inline-block; color: #54745f; font-size: 13px; font-variant-numeric: tabular-nums; }
+.industry-journey-steps h3 { margin: 28px 0 10px; font-size: clamp(22px, 2vw, 28px); font-weight: 450; letter-spacing: -.035em; }
+.industry-journey-steps p { max-width: 40ch; margin: 0; color: var(--detail-muted); font-size: 16px; line-height: 1.65; }
+.industry-outcomes { padding: clamp(76px, 9vw, 132px) 0; background: #18251e; color: #f4f7f2; }
+.industry-outcomes-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 9vw, 130px); align-items: start; }
+.industry-outcomes .industry-section-label { color: #bad0be; }
+.industry-outcomes h2 { max-width: 14ch; margin-top: 22px; }
+.industry-outcomes-grid > div > p { max-width: 44ch; margin: 22px 0 0; color: #c0ccc1; font-size: 17px; line-height: 1.65; }
+.industry-outcomes ul { margin: 0; padding: 0; border-top: 1px solid #ffffff35; list-style: none; }
+.industry-outcomes li { display: flex; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid #ffffff35; color: #eef2eb; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.4; }
+.industry-outcomes li span { color: #a8cdb0; font-size: 15px; }
+.industry-invitation { padding: clamp(76px, 9vw, 132px) 0; background: #f3f5f0; color: var(--detail-ink); }
+.industry-invitation-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); gap: clamp(36px, 8vw, 120px); align-items: end; }
+.industry-invitation h2 { max-width: 15ch; margin-top: 24px; }
+.industry-invitation-grid > div > p { max-width: 42ch; margin: 0 0 25px; color: var(--detail-muted); font-size: 18px; line-height: 1.65; }
+.industry-invitation-link { display: inline-flex; min-height: 48px; align-items: center; gap: 26px; padding: 0 20px; border-radius: 999px; background: #183a29; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s ease; }
+.industry-invitation-link:hover { background: #2a6042; }
+.industry-invitation-link:focus-visible { outline: 2px solid #183a29; outline-offset: 4px; }
+.industry-invitation-link span { transition: transform .2s ease; }
+.industry-invitation-link:hover span { transform: translate(3px, -3px); }
+@media (max-width: 760px) {
+  .industry-story-grid, .industry-capabilities-heading, .industry-journey-heading, .industry-outcomes-grid, .industry-invitation-grid { grid-template-columns: 1fr; gap: 22px; }
+  .industry-capability { grid-template-columns: 38px minmax(0, 1fr); gap: 8px 16px; }
+  .industry-capability-number { grid-row: span 2; }
+  .industry-capability-description { grid-column: 2; }
+  .industry-outcomes-grid { gap: 38px; }
+}
+@media (max-width: 560px) {
+  .industry-journey-steps { grid-template-columns: 1fr; gap: 24px; }
+  .industry-journey-steps h3 { margin-top: 14px; }
+  .industry-capability { padding: 26px 0; }
+  .industry-invitation-grid { gap: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .industry-invitation-link, .industry-invitation-link span { transition: none; } }
