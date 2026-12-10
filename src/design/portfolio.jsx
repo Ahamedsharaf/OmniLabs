@@ -14,7 +14,6 @@ function PortfolioVideoCard({ item, ratio }) {
   return (
     <figure className="creative-project">
       <PortfolioVideo portrait={ratio === "9:16"} item={item} />
-      <figcaption>{item.title}</figcaption>
     </figure>
   );
 }
@@ -25,6 +24,7 @@ function PortfolioCategoryItem({ item }) {
 
 function CreativePortfolio() {
   return <>
+    <link rel="preconnect" href="https://sharaf.bond" crossOrigin="anonymous" />
     <nav className="portfolio-text-nav" aria-label="Creative categories">
       {portfolioVideoData.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
     </nav>

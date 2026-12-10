@@ -11,5 +11,4 @@ export const portfolioVideoData = [
     media('Sun Cush','1240a336-464e-4213-98a1-b674bb8065ee'), media('Ritz','5511483a-82ca-4e46-8283-c7e30c648fa8'), media('Watch','fedcc853-926a-4d32-994f-b0d2d5db3be6'), media('Glass','b9832575-6045-4225-8304-59c6fa1d3732'), media('Shoe','cfa30c87-64cf-4502-9779-e94ae277d68d'), media('bata','9e83ac11-50c6-4d4e-8f32-c55f9d43f57d')
   ]},
   { id: 'motion', title: 'Motion Design', ratio: '16:9', items: [media('Video 01','3f1293dd-dde8-4bbc-88ef-0b4cbdc92938'), media('Video 02','985f18d9-7aca-4718-acb5-c37a779ede88')]},
-  { id: 'short-film', title: 'Short Film', ratio: '16:9', items: [media('de Soul','895ace95-4796-4649-9b65-2b25d6ca0b7b')]},
 ];

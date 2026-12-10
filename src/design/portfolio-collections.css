@@ -116,3 +116,4 @@
 .portfolio-video-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .creative-project-poster video.portfolio-video-waiting { visibility: hidden; }
 .creative-project-poster video.portfolio-video-started { position: relative; object-fit: contain; }
+.portfolio-video-loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 12px; background: #000c; border-radius: 4px; font-size: 13px; white-space: nowrap; pointer-events: none; }
