@@ -10,6 +10,7 @@ import { authStatus, isAdmin, signIn, signOut } from './auth';
 import { HttpError, json, privateResponse, requireOrigin, type Env } from './http';
 import { listInquiries, submitInquiry } from './inquiries';
 import { listMedia, serveMedia, uploadMedia } from './media';
+import { serveVideo, uploadVideo } from './video';
 import { publicContent, publish, publishedRevision, restore, revisions, saveDraft, state } from './store';
 
 declare const __ORSEN_BUILD_VERSION__: string;
@@ -37,6 +38,7 @@ async function adminApi(request: Request, url: URL, env: Env) {
     if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100000) throw new HttpError(400, 'That media page is unavailable.');
     return json(await listMedia(env, offset));
   }
+  if (action === 'video' && request.method === 'POST') return json(await uploadVideo(request, env), 201);
   if (action === 'media' && request.method === 'POST') return json(await uploadMedia(request, env), 201);
   throw new HttpError(404, 'That admin endpoint is unavailable.');
 }
@@ -172,7 +174,7 @@ export default {
       if (normalized.startsWith('/admin/') || normalized === staticTemplate || normalized === '/_cms-shell') {
         return new Response('Page not found', { status: 404 });
       }
-      if (url.pathname.startsWith('/media/')) return await serveMedia(request, url.pathname, env, context);
+      if (url.pathname.startsWith('/media/')) return url.pathname.endsWith('/video.mp4') ? await serveVideo(request, url.pathname, env) : await serveMedia(request, url.pathname, env, context);
       if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
       const newProjectPath = legacyAutomationRoutes.get(normalized);
       if (newProjectPath) {

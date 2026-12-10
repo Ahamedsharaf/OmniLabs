@@ -1,5 +1,8 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
-import { VideoPreview } from "../components/VideoPreview";
+import { useContext } from "react";
+import { SiteContent } from "../cms/context";
+import { PortfolioVideo } from "../components/PortfolioVideo";
+import { portfolioVideoData } from "../site/portfolio-videos.mjs";
 import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
 import { SiteNavigation } from "./navigation";
@@ -9,51 +12,10 @@ import { bluenetProject } from "../site/software-projects.mjs";
 import { SoftwareBrand } from "./software-brand";
 
 const [creativeCollection, automationCollection] = portfolioCollections;
-const portfolioVideoData = [
-  {
-    id: "commercial",
-    title: "Commercial Ads",
-    description: "Brand stories, product launches, and campaign films.",
-    ratio: "16:9",
-    items: [
-      { title: "Brand film", image: "orange-motion" },
-      { title: "Product launch", image: "monochrome-motion" },
-      { title: "Campaign spot", image: "creative-workspace" },
-      { title: "Brand story", image: "orange-motion" },
-    ],
-  },
-  {
-    id: "ugc",
-    title: "UGC Ads",
-    description: "Creator-style stories for social feeds.",
-    ratio: "9:16",
-    items: [
-      { title: "Creator story", image: "forest-portrait" },
-      { title: "Product demo", image: "forest-portrait" },
-      { title: "Testimonial", image: "creative-workspace" },
-      { title: "Social ad", image: "monochrome-motion" },
-    ],
-  },
-  {
-    id: "motion",
-    title: "Motion Design",
-    description: "Brand motion, explainers, and product stories.",
-    ratio: "16:9",
-    items: [
-      { title: "Brand motion", image: "monochrome-motion" },
-      { title: "Product explainer", image: "orange-motion" },
-      { title: "Logo animation", image: "orange-motion" },
-      { title: "Motion system", image: "monochrome-motion" },
-    ],
-  },
-];
-
-function PortfolioVideoCard({ item }) {
-  const portrait = item.ratio === "9:16";
+function PortfolioVideoCard({ item, ratio }) {
   return (
     <figure className="creative-project">
-      <VideoPreview data-portrait={portrait} className="creative-project-poster" item={item} />
-      <figcaption>{item.title} <span>· Demo</span></figcaption>
+      <PortfolioVideo portrait={ratio === "9:16"} item={item} />
     </figure>
   );
 }
@@ -63,15 +25,20 @@ function PortfolioCategoryItem({ item }) {
 }
 
 function CreativePortfolio() {
+  const { site } = useContext(SiteContent);
+  const groups = site.portfolioVideos === undefined ? portfolioVideoData : portfolioVideoData.map(group => ({
+    ...group, items: site.portfolioVideos.filter(item => item.category === group.id),
+  }));
   return <>
+    <link rel="preconnect" href="https://sharaf.bond" crossOrigin="anonymous" />
     <nav className="portfolio-text-nav" aria-label="Creative categories">
-      {portfolioVideoData.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
+      {groups.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
     </nav>
-    {portfolioVideoData.map(({ id, title, ratio, items }) => (
+    {groups.map(({ id, title, ratio, items }) => (
       <section id={id} key={id} className="creative-category" aria-labelledby={id + "-heading"}>
         <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>
         <div className="creative-project-grid" data-portrait={ratio === "9:16"}>
-          {items.map(item => <PortfolioVideoCard key={item.title} item={{ ...item, ratio }} />)}
+          {items.map(item => <PortfolioVideoCard key={item.id} item={item} ratio={ratio} />)}
         </div>
       </section>
     ))}

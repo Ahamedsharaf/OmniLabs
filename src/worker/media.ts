@@ -6,7 +6,7 @@ const maxUpload = 25 * 1024 * 1024;
 
 export async function listMedia(env: Env, offset: number) {
   const page = await env.CMS_DB.prepare(
-    'SELECT record FROM cms_media ORDER BY created_at DESC, id DESC LIMIT 49 OFFSET ?',
+    "SELECT record FROM cms_media WHERE json_extract(record, '$.src') NOT LIKE '%/video.mp4' ORDER BY created_at DESC, id DESC LIMIT 49 OFFSET ?",
   ).bind(offset).all<{ record: string }>();
   return {
     items: page.results.slice(0, 48).map(row => JSON.parse(row.record) as MediaRecord),

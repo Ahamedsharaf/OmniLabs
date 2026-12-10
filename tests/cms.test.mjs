@@ -203,3 +203,45 @@ test('Worker delivers a private editor, publishes versions, and serves uploaded 
   assert.ok(nextCookie && nextCookie !== cookie);
   assert.equal((await fetch('/api/admin/draft', { headers: headers({ Cookie: nextCookie }) })).status, 200);
 });
+
+test('portfolio video uploads stay private until published and support mobile seeking', async t => {
+  const worker = new Miniflare(convertV4MiniflareOptions({ workers: [{ name: 'orsenlabs', compatibilityDate: '2026-11-23', modules: [{ type: 'ESModule', path: '.cloudflare/bundle/worker.mjs' }], bindings: { CMS_OWNER_SETUP_KEY: setupKey }, d1Databases: ['CMS_DB'], r2Buckets: ['CMS_MEDIA'], assets: { directory: 'dist', binding: 'ASSETS', run_worker_first: ['/*', '!/assets/*', '!/images/*', '!/fonts/*', '!/videos/*', '!/downloads/*'], routerConfig: { has_user_worker: true }, assetConfig: { html_handling: 'drop-trailing-slash', not_found_handling: '404-page' } } }] }));
+  t.after(() => worker.dispose());
+  const db = await worker.getD1Database('CMS_DB');
+  for (const name of ['0001_cms.sql', '0002_private_media.sql', '0003_inquiries.sql']) {
+    const sql = await readFile('migrations/' + name, 'utf8');
+    await db.batch(sql.split(';').map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
+  }
+  const fetch = (path, options) => worker.dispatchFetch(new URL(path, origin), options);
+  const setup = await fetch('/api/admin/setup', { method: 'POST', headers: headers(), body: JSON.stringify({ email, password, key: setupKey }) });
+  const cookie = setup.headers.get('set-cookie').split(';')[0];
+  const video = await readFile('public/videos/demo-orange-motion-landscape.mp4');
+  const form = new FormData(); form.append('video', new Blob([video], { type: 'video/mp4' }), 'sample.mp4');
+  const req = new Request(origin + '/api/admin/video', { method: 'POST', body: form });
+  const bytes = await req.arrayBuffer();
+  const videoHeaders = { Origin: origin, Cookie: cookie, 'Content-Type': req.headers.get('Content-Type') };
+  assert.equal((await fetch('/api/admin/video', { method: 'POST', headers: { ...videoHeaders, Cookie: '' }, body: bytes })).status, 401);
+  const uploaded = await fetch('/api/admin/video', { method: 'POST', headers: videoHeaders, body: bytes });
+  assert.equal(uploaded.status, 201, await uploaded.clone().text());
+  const asset = await uploaded.json();
+  assert.equal((await fetch(asset.src)).status, 404, 'Unpublished upload must remain private');
+  assert.equal((await fetch(asset.src, { headers: { Cookie: cookie } })).status, 200);
+  const state = await (await fetch('/api/admin/draft', { headers: headers({ Cookie: cookie }) })).json();
+  state.draft.portfolioVideos = [{ id: asset.id, title: 'Test video', category: 'ugc', src: asset.src }];
+  const saved = await fetch('/api/admin/draft', { method: 'PUT', headers: headers({ Cookie: cookie }), body: JSON.stringify({ revision: state.revision, site: state.draft }) });
+  assert.equal(saved.status, 200, await saved.clone().text());
+  const savedState = await saved.json();
+  assert.equal((await fetch(asset.src)).status, 404);
+  const published = await fetch('/api/admin/publish', { method: 'POST', headers: headers({ Cookie: cookie }), body: JSON.stringify({ revision: savedState.revision }) });
+  assert.equal(published.status, 200, await published.clone().text());
+  const publicVideo = await fetch(asset.src, { headers: { Range: 'bytes=0-15' } });
+  assert.equal(publicVideo.status, 206);
+  assert.equal(publicVideo.headers.get('content-range'), `bytes 0-15/${video.length}`);
+  assert.deepEqual(Buffer.from(await publicVideo.arrayBuffer()), video.subarray(0, 16));
+  assert.equal((await fetch(asset.src, { headers: { Range: 'bytes=999999999-' } })).status, 416);
+  const page = await fetch('/portfolio/creative-marketing');
+  const html = await page.text();
+  assert.equal(page.status, 200);
+  assert.ok(html.includes('aria-label="Play Test video"'), 'Published page includes video');
+  assert.ok(!html.includes('aria-label="Play Airtel"'), 'Portfolio edits replace defaults');
+});

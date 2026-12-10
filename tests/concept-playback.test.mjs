@@ -17,21 +17,23 @@ test('starting a concept clip pauses other playing clips, not the chosen or alre
   assert.deepEqual([red.calls, forest.calls, desk.calls], [1, 1, 0]);
 });
 
-test('public creative pages point to bundled videos and provide named play buttons', async () => {
+test('the creative service keeps its bundled concept previews', async () => {
   const files = new Set(await readdir('dist/videos'));
-  for (const [path, expected] of [['/portfolio/creative-marketing', 12], ['/solutions/creative-marketing', 2]]) {
-    const html = await readFile(`dist${path}/index.html`, 'utf8');
-    const videos = [...html.matchAll(/<video\b[^>]*\bdata-concept-preview="true"[^>]*\bsrc="\/videos\/([^"]+)"/g)];
-    assert.equal(videos.length, expected);
-    for (const [, file] of videos) assert.ok(files.has(file), `Missing ${file}`);
-    assert.equal([...html.matchAll(/aria-label="Play [^"]+ concept clip"/g)].length, expected);
-  }
+  const html = await readFile('dist/solutions/creative-marketing/index.html', 'utf8');
+  const videos = [...html.matchAll(/<video\b[^>]*\bdata-concept-preview="true"[^>]*\bsrc="\/videos\/([^"]+)"/g)];
+  assert.equal(videos.length, 2);
+  for (const [, file] of videos) assert.ok(files.has(file), `Missing ${file}`);
 });
 
-test('the creative portfolio keeps its original three gallery sections and demo labels', async () => {
+test('the creative portfolio includes 29 public videos in four categories', async () => {
+  const { portfolioVideoData } = await import('../src/site/portfolio-videos.mjs');
+  assert.deepEqual(portfolioVideoData.map(group => group.items.length), [6, 15, 6, 2]);
+  const ids = portfolioVideoData.flatMap(group => group.items.map(item => item.id));
+  assert.equal(new Set(ids).size, 29);
   const html = await readFile('dist/portfolio/creative-marketing/index.html', 'utf8');
-  for (const name of ['Commercial Ads', 'UGC Ads', 'Motion Design']) {
-    assert.match(html, new RegExp('aria-labelledby="[^"]+"[^>]*><h2[^>]*>' + name + '</h2>'));
+  for (const group of portfolioVideoData) {
+    assert.match(html, new RegExp(`id="${group.id}-heading"`));
+    for (const item of group.items) assert.ok(html.includes(`/media/${item.id}?poster=web-v1`));
   }
-  assert.equal((html.match(/· Demo/g) || []).length, 12);
+  assert.equal((html.match(/data-portfolio-video="true"/g) || []).length, 29);
 });
