@@ -1,7 +1,7 @@
 import { routes } from '../site/routes.mjs';
 import {
   blockKinds, entryKinds, entryPath, nodeIdPattern, safeLink, slugPattern, validStyle,
-  type Block, type Entry, type Media, type NavigationLink, type NodeEdit, type PageEdit, type SiteDocument, type Styles,
+  type Block, type Entry, type Media, type NavigationLink, type NodeEdit, type PageEdit, type SiteDocument, type Styles, type PortfolioVideo,
 } from './model';
 
 export class ValidationError extends Error {}
@@ -152,5 +152,17 @@ export function validateSite(value: unknown): SiteDocument {
     linkIds.add(id);
     return { id, label, placement, href: link(item.href, 'Navigation destination') };
   });
-  return { version: 1, entries, pages, links };
+  const videoIds = new Set<string>();
+  const portfolioVideos = raw.portfolioVideos === undefined ? undefined : list(raw.portfolioVideos, 'Portfolio videos', 200).map((value): PortfolioVideo => {
+    const video = record(value, 'Portfolio video');
+    const id = identifier(video.id);
+    const category = video.category;
+    expect(category === 'commercial' || category === 'ugc' || category === 'hyper-motion' || category === 'motion', 'Choose a valid video category.');
+    expect(!videoIds.has(id), 'Portfolio video IDs must be unique.');
+    videoIds.add(id);
+    const title = text(video.title, 'Video label', 160);
+    expect(title.trim(), 'Give every video a label.');
+    return { id, category, title, src: link(video.src, 'Video URL', true), poster: video.poster ? link(video.poster, 'Poster URL', true) : undefined };
+  });
+  return { version: 1, entries, pages, links, portfolioVideos };
 }

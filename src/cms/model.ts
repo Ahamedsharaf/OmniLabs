@@ -61,7 +61,8 @@ export type PageEdit = {
   socialImage?: Media;
 };
 export type NavigationLink = { id: string; label: string; href: string; placement: 'header' | 'footer' };
-export type SiteDocument = { version: 1; pages: Record<string, PageEdit>; entries: Entry[]; links?: NavigationLink[] };
+export type PortfolioVideo = { id: string; title: string; category: 'commercial' | 'ugc' | 'hyper-motion' | 'motion'; src: string; poster?: string };
+export type SiteDocument = { version: 1; pages: Record<string, PageEdit>; entries: Entry[]; links?: NavigationLink[]; portfolioVideos?: PortfolioVideo[] };
 export type Revision = { id: number; createdAt: string; label: string };
 export type CmsState = {
   draft: SiteDocument;
@@ -160,5 +161,5 @@ export function mediaAssetId(path: string, origin: string) {
   if (!safeLink(path, true)) return undefined;
   const url = new URL(path, origin);
   if (url.origin !== origin) return undefined;
-  return /^\/media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/[1-9][0-9]{0,3}\.webp$/.exec(url.pathname)?.[1];
+  return /^\/media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/(?:[1-9][0-9]{0,3}\.webp|video\.mp4)$/.exec(url.pathname)?.[1];
 }

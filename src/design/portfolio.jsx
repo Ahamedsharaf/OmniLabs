@@ -1,4 +1,6 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
+import { useContext } from "react";
+import { SiteContent } from "../cms/context";
 import { PortfolioVideo } from "../components/PortfolioVideo";
 import { portfolioVideoData } from "../site/portfolio-videos.mjs";
 import { Artwork } from "../components/Artwork";
@@ -23,12 +25,16 @@ function PortfolioCategoryItem({ item }) {
 }
 
 function CreativePortfolio() {
+  const { site } = useContext(SiteContent);
+  const groups = site.portfolioVideos === undefined ? portfolioVideoData : portfolioVideoData.map(group => ({
+    ...group, items: site.portfolioVideos.filter(item => item.category === group.id),
+  }));
   return <>
     <link rel="preconnect" href="https://sharaf.bond" crossOrigin="anonymous" />
     <nav className="portfolio-text-nav" aria-label="Creative categories">
-      {portfolioVideoData.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
+      {groups.map(item => <PortfolioCategoryItem key={item.id} item={item} />)}
     </nav>
-    {portfolioVideoData.map(({ id, title, ratio, items }) => (
+    {groups.map(({ id, title, ratio, items }) => (
       <section id={id} key={id} className="creative-category" aria-labelledby={id + "-heading"}>
         <h2 id={id + "-heading"} tabIndex={-1}>{title}</h2>
         <div className="creative-project-grid" data-portrait={ratio === "9:16"}>

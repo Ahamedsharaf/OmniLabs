@@ -6,6 +6,7 @@ import { collections, emptyPage, entryKinds, entryPath, type CmsState, type Entr
 import { api, ApiError, errorMessage } from './api';
 import { BlockEditor, moveItem } from './blocks';
 import { Dialog, ImageControl, MediaLibrary, type PickImage } from './media';
+import { VideoManager } from './videos';
 import { VisualEditor, type PageOption } from './visual';
 import { InquiryInbox } from './inquiries';
 import { NavigationEditor } from './navigation';
@@ -13,7 +14,7 @@ import { historyShortcut } from '../cms/shortcuts.mjs';
 import './studio.css';
 
 type Session = { authenticated: boolean; configured: boolean; setupReady: boolean };
-type Navigation = 'editor' | 'content' | 'navigation' | 'media' | 'history' | 'inquiries';
+type Navigation = 'editor' | 'content' | 'navigation' | 'media' | 'history' | 'inquiries' | 'videos';
 type Notice = { text: string; error?: boolean; conflict?: boolean };
 
 function Logo() {
@@ -332,7 +333,7 @@ function Studio({ exit }: { exit: () => void }) {
     <header className="studio-header">
       <div className="studio-brand"><Logo /><span>Website Studio</span></div>
       <nav className="tabs studio-tabs" aria-label="Studio tools">
-        {([['editor', 'Visual editor'], ['content', 'Content'], ['navigation', 'Navigation'], ['media', 'Media'], ['inquiries', 'Inquiries'], ['history', 'History']] as const).map(([value, label]) =>
+        {([['editor', 'Visual editor'], ['content', 'Content'], ['navigation', 'Navigation'], ['videos', 'Videos'], ['media', 'Media'], ['inquiries', 'Inquiries'], ['history', 'History']] as const).map(([value, label]) =>
           <button type="button" key={value} aria-pressed={nav === value} onClick={() => setNav(value)}>{label}</button>)}
       </nav>
       <div className="studio-right">
@@ -365,6 +366,7 @@ function Studio({ exit }: { exit: () => void }) {
         reorder={(from, to) => changeSite(site => ({ ...site, entries: moveItem(site.entries, from, to) }))} />}
       {nav === 'navigation' && <NavigationEditor pages={pages} links={content.links ?? []}
         onChange={links => changeSite(site => ({ ...site, links }))} />}
+      {nav === 'videos' && <VideoManager site={content} change={changeSite} />}
       {nav === 'media' && <section className="wide-panel"><div className="section-header"><div><h1>Media library</h1>
         <p className="subtle">Upload an image or select one to copy its link.</p></div></div><MediaLibrary /></section>}
       {nav === 'inquiries' && <InquiryInbox />}

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { pauseOtherConceptPreviews } from '../site/concept-playback.mjs';
 
-type Props = { item: { id: string; title: string }; portrait: boolean };
+type Props = { item: { id: string; title: string; src?: string; poster?: string }; portrait: boolean };
 
 export function PortfolioVideo({ item, portrait }: Props) {
   const video = useRef<HTMLVideoElement>(null);
@@ -9,6 +9,8 @@ export function PortfolioVideo({ item, portrait }: Props) {
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
   const base = `https://sharaf.bond/media/${item.id}`;
+  const src = item.src || `${base}?v=web-v1`;
+  const poster = item.poster || (item.src ? undefined : `${base}?poster=web-v1`);
 
   function play() {
     const player = video.current;
@@ -16,7 +18,7 @@ export function PortfolioVideo({ item, portrait }: Props) {
     const retrying = failed;
     setFailed(false);
     setLoading(true);
-    if (!player.getAttribute('src')) player.src = `${base}?v=web-v1`;
+    if (!player.getAttribute('src')) player.src = src;
     else if (retrying) player.load();
     setStarted(true);
     void player.play().catch(error => {
@@ -25,7 +27,7 @@ export function PortfolioVideo({ item, portrait }: Props) {
   }
 
   return <div className="creative-project-poster" data-portrait={portrait} aria-busy={loading}>
-    <img className="portfolio-video-poster" src={`${base}?poster=web-v1`} alt="" loading="lazy" decoding="async" />
+    {poster && <img className="portfolio-video-poster" src={poster} alt="" loading="lazy" decoding="async" />}
     <video ref={video} data-portfolio-video controls={started} playsInline preload="none"
       className={started ? 'portfolio-video-started' : 'portfolio-video-waiting'} aria-label={item.title}
       onPlay={event => pauseOtherConceptPreviews(event.currentTarget, document.querySelectorAll<HTMLVideoElement>('video[data-portfolio-video]'))}
