@@ -42,7 +42,6 @@ const softwareWork = [
 const homeAutomationWork = [
   { title: "Y5 Hut", detail: "Automated customer calls", to: "project-y5-hut" },
   { title: "Vengmo", detail: "Connecting machines in one CRM", to: "project-vengmo" },
-  { title: "IndiCard", detail: "Automated marketing", to: "project-indicard" },
 ];
 
 function WorkCard({ item, project }) {
