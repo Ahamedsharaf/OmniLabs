@@ -43,4 +43,4 @@ export const automationProjects = [
     oversight: 'If an update cannot be completed, the workflow can flag it with the details a team member needs to resolve it.',
     measure: 'Compare duplicate entry, failed updates, and the time staff spend reconciling records across tools.',
   },
-];
+].filter(project => project.id !== 'project-indicard'); // IndiCard is temporarily kept as a draft.

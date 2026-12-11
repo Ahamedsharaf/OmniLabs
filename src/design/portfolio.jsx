@@ -54,7 +54,6 @@ const collectionDescriptions = {
 const automationPortfolioProjects = [
   { name: "Y5 Hut", brand: "y5", logo: "/images/partner-logos/y5-wordmark.png", to: "project-y5-hut" },
   { name: "Vengmo", brand: "vengmo", to: "project-vengmo" },
-  { name: "IndiCard", brand: "indicard", logo: "/images/partner-logos/indicard-wordmark.png", to: "project-indicard" },
 ];
 
 function AutomationBrandGrid() {
