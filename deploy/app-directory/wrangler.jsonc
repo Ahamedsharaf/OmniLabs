@@ -1,0 +1,17 @@
+{
+  "name": "orsenlabs-app-directory",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "https://orsenlabs.com/apps",
+      "zone_name": "orsenlabs.com"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.01
+  }
+}
