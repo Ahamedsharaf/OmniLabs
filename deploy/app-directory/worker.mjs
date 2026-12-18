@@ -1,3 +1,6 @@
+import banner from './banner.webp';
+import bannerSmall from './banner-small.webp';
+
 const apps = [
   [
     "Berry",
@@ -60,22 +63,20 @@ header{display:flex;align-items:center;justify-content:space-between;min-height:
 .header-label,.eyebrow,.section-label,.category,.art-note{font:650 .7rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .header-label{color:#535866;display:flex;align-items:center;gap:8px}
 .header-label:before,.eyebrow:before{content:"";background:#7460f2;border-radius:50%;width:7px;height:7px;display:block}
-.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,32%);align-items:center;min-height:304px;overflow:hidden;border-radius:26px;background:#17172a;color:#faf9ff;padding:clamp(30px,5.8vw,70px)}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 90% 0%,#443370 0%,transparent 67%)}
-.eyebrow{color:#d9ccff;display:flex;align-items:center;gap:9px}
-.eyebrow:before{background:#b8a6ff}
-h1{font-size:clamp(3.45rem,8.2vw,7.1rem);font-weight:680;line-height:.97;letter-spacing:-.09em;margin:17px 0 18px}
-.hero p{color:#ded9ea;max-width:400px;margin:0;font-size:clamp(.94rem,2vw,1.1rem)}
-.hero-art{position:absolute;inset:0 0 0 auto;width:37%;overflow:hidden;pointer-events:none;background-image:radial-gradient(#e1d3ff27 1px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent,#000 22%)}
-.orbit{position:absolute;width:var(--size);height:var(--size);right:calc(25% - var(--size)/2);top:calc(47% - var(--size)/2);border:1px solid var(--ring);border-radius:50%}
-.orbit:after{content:"";position:absolute;width:9px;height:9px;top:16%;left:10%;background:#bcaaff;box-shadow:0 0 16px #ae9bff;border-radius:50%}
-.orbit:nth-child(2):after{top:78%;left:84%;width:6px;height:6px}.orbit:nth-child(3):after{top:48%;left:0}
-.art-note{position:absolute;bottom:24px;right:26px;color:#e5d7ff;letter-spacing:.12em}
-.collection{margin:36px 0 44px}
+ .hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(320px,32vw,370px);overflow:hidden;border-radius:26px;background:#0b0a10;color:#fff;padding:clamp(28px,5.6vw,65px);border:1px solid #201b2e;box-shadow:0 18px 42px -28px #29214480}
+.hero-image,.hero-image img,.hero::after{position:absolute;inset:0;width:100%;height:100%}
+.hero-image{z-index:-2}.hero-image img{display:block;object-fit:cover;object-position:center}
+.hero::after{content:"";z-index:-1;background:linear-gradient(90deg,#08070ae8 0%,#08070abb 29%,#08070a45 62%,transparent 100%)}
+.hero-copy{max-width:510px}
+.eyebrow{color:#e8dbff;display:flex;align-items:center;gap:9px}
+.eyebrow:before{background:#bd9dff;box-shadow:0 0 12px #a871ff91}
+h1{font-size:clamp(3.45rem,8.2vw,7.1rem);font-weight:680;line-height:.97;letter-spacing:-.09em;margin:17px 0 18px;color:#fff}
+.hero p{color:#e8e2ef;max-width:340px;margin:0;font-size:clamp(.94rem,2vw,1.1rem)}
+.collection{margin:42px 0 44px}
 .collection-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;padding:0 2px}
 .section-label{margin:0;color:#505567}.count{font-size:.76rem;color:#535866;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{--tint:#eeeafe;--accent:#5144a4;--tile:var(--tint);display:flex;flex-direction:column;min-width:0;min-height:238px;position:relative;padding:22px 23px 19px;background:#fff;color:inherit;text-decoration:none;border:1px solid #e0e1e8;border-radius:18px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{--tint:#eeeafe;--accent:#5144a4;--tile:var(--tint);display:flex;flex-direction:column;min-width:0;min-height:238px;position:relative;padding:22px 23px 19px;background:#fff;box-shadow:0 1px 2px #1b213105;color:inherit;text-decoration:none;border:1px solid #e0e1e8;border-radius:18px;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card.magic{--tint:#f0ebfc;--tile:#211a32;--accent:#603b9a}.card.loop{--tint:#e5f5ed;--accent:#24634d}.card.utsushi{--tint:#f4efe9;--tile:#f5eadd;--accent:#705338}.card.blue{--tint:#e8f2ff;--tile:#fff;--accent:#285b91}.card.ged{--tint:#fff0e7;--accent:#99401c}
 .icon{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--tile);border:1px solid color-mix(in srgb,var(--accent),transparent 81%);margin-bottom:15px}
 .icon img{width:37px;height:37px;display:block;object-fit:contain}
@@ -84,12 +85,12 @@ h1{font-size:clamp(3.45rem,8.2vw,7.1rem);font-weight:680;line-height:.97;letter-
 h3{font-size:1.53rem;line-height:1.12;letter-spacing:-.045em;margin:5px 0 7px}
 .card p{color:#53596a;font-size:.89rem;line-height:1.5;margin:0 0 15px}
 .open{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid #edeef2;color:#363346;font-size:.79rem;font-weight:690;gap:8px}
-.arrow{width:26px;height:26px;display:grid;place-items:center;border-radius:100%;background:var(--tint);color:var(--accent);font-size:16px;line-height:1}
+.open-label{display:grid;gap:2px}.app-host{font-size:.69rem;font-weight:450;color:#53596a;overflow-wrap:anywhere}.arrow{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:100%;background:var(--tint);color:var(--accent);font-size:16px;line-height:1}
 @media(hover:hover){.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent),white 60%);box-shadow:0 11px 24px #1b213112}}
 .card:focus-visible,.brand:focus-visible{outline:3px solid #6250d5;outline-offset:4px}
 footer{padding:16px 0 28px;border-top:1px solid #dfe0e4;color:#535866;font-size:.78rem}
-@media(max-width:810px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{opacity:.8}.hero{grid-template-columns:1fr}}
-@media(max-width:525px){.wrap{width:calc(100% - 36px)}header{min-height:66px}.brand img{width:106px}.header-label{font-size:.61rem}.hero{min-height:244px;padding:27px 23px;border-radius:19px}.hero-art{width:44%;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 74%)}.art-note{display:none}.collection{margin:26px 0 30px}.grid{grid-template-columns:1fr;gap:10px}.card{min-height:205px;padding:18px 19px 15px}.icon{margin-bottom:11px}.card p{margin-bottom:11px}}
+@media(max-width:810px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-image img{object-position:61% center}}
+@media(max-width:525px){.wrap{width:calc(100% - 36px)}header{min-height:66px}.brand img{width:106px}.header-label{font-size:.61rem}.hero{min-height:244px;padding:27px 23px;border-radius:19px}.hero-image img{object-position:64% center}.hero::after{background:linear-gradient(90deg,#08070ae0 0%,#08070ab3 48%,#08070a44 100%)}.collection{margin:26px 0 30px}.grid{grid-template-columns:1fr;gap:10px}.card{min-height:205px;padding:18px 19px 15px}.icon{margin-bottom:11px}.card p{margin-bottom:11px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 `;
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -99,12 +100,11 @@ function renderApps(){
     <a class="card ${esc(style)}" href="${esc(url)}" target="_blank" rel="${safeRel}" aria-label="${esc(name)} (opens in a new tab)">
       <span class="icon" aria-hidden="true"><img src="${esc(icon)}" alt="" width="48" height="48"></span>
       <span class="category">${esc(category)}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
-      <span class="open">Open app <span class="arrow" aria-hidden="true">↗</span></span>
+      <span class="open"><span class="open-label">Open app <span class="app-host">${esc(new URL(url).hostname)}</span></span><span class="arrow" aria-hidden="true">↗</span></span>
     </a>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Apps | Orsen Labs</title><style>${css}</style></head><body><div class="wrap">
   <header><a class="brand" href="/" aria-label="Orsen Labs home"><img src="${logo}" alt="Orsen Labs" width="125" height="22"></a><span class="header-label">Product directory</span></header>
-  <main><section class="hero" aria-labelledby="hero-title"><div><span class="eyebrow">Orsen Labs</span><h1 id="hero-title">Our apps.</h1><p>Explore tools for work, learning, and everyday life. Each app opens in a new tab.</p></div>
-  <div class="hero-art" aria-hidden="true"><i class="orbit" style="--size:130px;--ring:#c8b4ff52"></i><i class="orbit" style="--size:216px;--ring:#c8b4ff38"></i><i class="orbit" style="--size:306px;--ring:#c8b4ff24"></i><span class="art-note">Orsen Labs / Apps</span></div></section>
+  <main><section class="hero" aria-labelledby="hero-title"><picture class="hero-image" aria-hidden="true"><source media="(max-width: 600px)" srcset="/apps/banner-v3/small.webp"><img src="/apps/banner-v3/large.webp" alt="" width="3000" height="1000" fetchpriority="high"></picture><div class="hero-copy"><span class="eyebrow">Orsen Labs</span><h1 id="hero-title">Our apps.</h1><p>Explore tools for work, learning, and everyday life. Each app opens in a new tab.</p></div></section>
   <section class="collection" aria-labelledby="directory-heading"><div class="collection-heading"><h2 class="section-label" id="directory-heading">Explore the directory</h2><span class="count">${apps.length} apps</span></div><div class="grid">${cards}</div></section>
   </main><footer>Orsen Labs · Creative. Automation. Software.</footer></div></body></html>`;
 }
@@ -118,5 +118,12 @@ export function serveApps(request){
 export default {fetch(request){
   const url = new URL(request.url);
   if(url.hostname !== 'orsenlabs.com' || url.protocol !== 'https:') return new Response('Not found',{status:404});
+  if(url.pathname === '/apps/banner-v3/large.webp' || url.pathname === '/apps/banner-v3/small.webp'){
+    if(request.method !== 'GET' && request.method !== 'HEAD') return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+    const bytes = url.pathname.endsWith('/small.webp') ? bannerSmall : banner;
+    return new Response(request.method === 'HEAD' ? null : bytes,{headers:{
+      'Content-Type':'image/webp','Content-Length':String(bytes.byteLength),'Cache-Control':'public, max-age=31536000, immutable','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff',
+    }});
+  }
   return serveApps(request) ?? fetch(request);
 }};
