@@ -1,6 +1,8 @@
-# Orsen Labs website
+# Orsen Labs
 
-Portfolio and marketing site for Orsen Labs, with service pages, case studies, and an app directory.
+**Creative. Automation. Software.**
+
+The studio builds AI creative, automates repetitive work, and develops websites and software for businesses. This repo is the entry point for the studio website, case studies, and app directory.
 
 [Live site](https://orsenlabs.com/) · [App directory](https://orsenlabs.com/apps) · [Source code](https://github.com/Ahamedsharaf/OmniLabs/tree/feature/orsen-app-directory)
 
