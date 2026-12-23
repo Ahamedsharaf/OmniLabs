@@ -42,7 +42,7 @@ export function PageAdditions() {
   const { page } = useCmsPage();
   const cards = site.entries.filter(entry => {
     const { listing } = collections[entry.kind];
-    return listing && (listing === path || (path === '/portfolio' && listing.startsWith('/portfolio/')));
+    return path !== '/portfolio/software' && listing && (listing === path || (path === '/portfolio' && listing.startsWith('/portfolio/')));
   });
   return <>
     {cards.length > 0 && <section className="cms-entry-collection" aria-label={path === '/blog' ? 'Published articles' : 'Published projects'}>
