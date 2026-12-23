@@ -1,4 +1,7 @@
 // Adapted from the user's approved Wonder export. Layout and copy retained.
+import { useContext } from "react";
+import { SiteContent } from "../cms/context";
+import { entryPath } from "../cms/model";
 import { VideoPreview } from "../components/VideoPreview";
 import { Artwork } from "../components/Artwork";
 import { RouteAction } from "../components/RouteAction";
@@ -143,6 +146,28 @@ function ProjectCollections() {
   );
 }
 
+
+const softwareCardPalettes = {"berry":["#9274c6","#3f244e","#251a33"],"utsushi":["#6382ba","#344369","#192534"],"loopnet":["#53b68a","#225c4b","#132c2b"],"vengmo":["#cbb58b","#554d3e","#23251f"],"braincell":["#7986e7","#3b4177","#22223b"]};
+const softwareCardIcons = {"berry":["M6 3h11a2 2 0 0 1 2 2v13H8a2 2 0 0 0-2 2V3Z","M6 20a2 2 0 0 0 2 2h11","M10 7h5","M10 11h5"],"utsushi":["M3 17l6-7 5 4 7-10","M3 17h.01M9 10h.01M14 14h.01M21 4h.01"],"loopnet":["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z","M2 12h20","M12 2c3 3 4 6 4 10s-1 7-4 10","M12 2c-3 3-4 6-4 10s1 7 4 10"],"vengmo":["M4 4l8 16 8-16","M8 4h8"],"braincell":["M12 12 5 5M12 12l7-7M12 12l7 7M12 12l-7 7","M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z","M5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM19 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"]};
+
+// CMS software entries share the native project grid, not a second collection.
+function SoftwareGridExtras() {
+  const { site } = useContext(SiteContent);
+  return site.entries.filter(entry => entry.kind === 'software').map(entry => {
+    const [glow, mid, dark] = softwareCardPalettes[entry.slug] || ['#969dba', '#424956', '#262b33'];
+    return <a key={entry.id} href={entryPath(entry)} className="software-project-card software-project-card--cms"
+      aria-label={`View the ${entry.title} case study`}
+      style={{ background: `radial-gradient(ellipse at 72% 18%,${glow}90,transparent 57%),linear-gradient(145deg,${mid},${dark} 80%)` }}>
+      <div className="software-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+          {(softwareCardIcons[entry.slug] || ['M4 4h16v16H4Z']).map((d, index) => <path key={index} d={d} />)}
+        </svg>
+        <span>{entry.title}</span>
+      </div>
+    </a>;
+  });
+}
+
 function PortfolioPage({ pageKey }) {
   if (pageKey === "portfolio") return <ProjectCollections />;
   const collection = portfolioCollections.find(({ id }) => id === pageKey) ?? creativeCollection;
@@ -167,6 +192,7 @@ function PortfolioPage({ pageKey }) {
               <RouteAction className="software-project-card software-project-card--bluenet" to={bluenetProject.id} aria-label="View the Bluenet case study">
                 <SoftwareBrand brand="bluenet" />
               </RouteAction>
+              <SoftwareGridExtras />
             </div>}
             <nav className="portfolio-text-nav portfolio-more" aria-label="Other project collections">
               {portfolioCollections.filter(item => item.id !== collection.id).map(({ id, title }) => (
