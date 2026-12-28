@@ -4,8 +4,8 @@
 export const seoData = {
   "metadata": {
     "/": [
-      "AI Automation, Creative & Software Agency | Orsen Labs",
-      "Orsen Labs builds AI agents, voice assistants, workflow automation, AI advertising and custom software for businesses in Sri Lanka and worldwide."
+      "Orsen Labs | AI Automation, Creative & Software",
+      "Orsen Labs builds AI agents, business automation, creative campaigns and custom software for companies in Sri Lanka and worldwide."
     ],
     "/solutions": [
       "AI Automation, Creative & Software Services | Orsen Labs",
@@ -656,8 +656,7 @@ export function applySeoRemediation(site) {
     const id='seo-service-'+s.slug;
     setEntry({id,kind:'page',slug:s.slug,title:s.title,summary:s.summary,blocks:[
       ...s.sections.map(([title,text],i)=>textBlock(id+'-section-'+i,title,text)),
-      button(id+'-case',s.case[0],s.case[1]),button(id+'-parent','Explore related solutions',s.parent),
-      button(id+'-contact','Discuss your project','/contact#inquiry')
+      button(id+'-case',s.case[0],s.case[1])
     ]});
     const page=getPage('/'+s.slug); page.title=s.seo; page.description=s.summary;
   }
@@ -665,15 +664,17 @@ export function applySeoRemediation(site) {
     const id='seo-article-'+a.slug;
     setEntry({id,kind:'blog',slug:a.slug,title:a.title,summary:a.summary,blocks:[
       ...a.sections.map(([title,text],i)=>textBlock(id+'-section-'+i,title,text)),
-      button(id+'-related','Explore the related service',a.link),button(id+'-contact','Discuss your project','/contact#inquiry')
+      button(id+'-related','Explore the related service',a.link)
     ]});
     const page=getPage('/blog/'+a.slug);page.title=a.title+' | Orsen Labs';page.description=a.summary;
   }
-  for(const [i,[path,title,text,links]] of seoData.hubBlocks.entries()) {
-    const page=getPage(path), id='seo-hub-'+i;
-    const added=[textBlock(id,title,text),...links.map((href,j)=>button(id+'-link-'+j,label(href),href))];
-    const existingIds=new Set(page.blocks.map(b=>b.id));
-    page.blocks.push(...added.filter(b=>!existingIds.has(b.id)));
+  // Preserve native page composition. Do not append generic SEO UI blocks.
+  for (const page of Object.values(result.pages)) {
+    page.blocks = page.blocks.filter(block => !block.id.startsWith('seo-hub-'));
+  }
+  // Remove only redundant buttons created by this migration, not editorial additions.
+  for (const entry of result.entries.filter(e => e.id.startsWith('seo-service-') || e.id.startsWith('seo-article-'))) {
+    entry.blocks = entry.blocks.filter(block => !(block.kind === 'button' && (block.id === entry.id+'-contact' || block.id === entry.id+'-parent')));
   }
   result.links??=[];
   const links=[['seo-nav-voice','AI voice agents','/ai-voice-agents'],['seo-nav-whatsapp','WhatsApp automation','/whatsapp-automation'],['seo-nav-video','AI video production','/ai-video-production'],['seo-nav-web','Web development','/web-development']];
