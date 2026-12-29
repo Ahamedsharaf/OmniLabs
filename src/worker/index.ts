@@ -74,6 +74,13 @@ async function renderContent(request: Request, url: URL, env: Env, site: SiteDoc
   headers.set('Content-Type', 'text/html; charset=utf-8');
   headers.set('Cache-Control', preview ? 'private, no-store' : 'public, max-age=0, must-revalidate');
   if (!route) headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (!preview) {
+    headers.set("content-security-policy", "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; connect-src 'self'");
+    headers.set("referrer-policy", "strict-origin-when-cross-origin");
+    headers.set("x-content-type-options", "nosniff");
+    headers.set("x-frame-options", "SAMEORIGIN");
+    headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  }
   // Inline authored HTML and JSON are rendered from validated data, with React escaping all content.
   const response = new Response(template.body, { headers, status: route || preview ? 200 : 404 });
   const rewriter = new HTMLRewriter()
