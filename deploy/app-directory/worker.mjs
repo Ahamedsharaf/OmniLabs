@@ -129,7 +129,7 @@ function renderApps(){
 export function serveApps(request){
   const url = new URL(request.url);
   if(url.pathname !== '/apps') return null;
-  const headers = {'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Cache-Control':'public, max-age=0, must-revalidate'};
+  const headers = {'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Cache-Control':'public, max-age=0, must-revalidate', 'Content-Security-Policy':"default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'", 'X-Frame-Options':'DENY', 'Referrer-Policy':'strict-origin-when-cross-origin', 'Permissions-Policy':'camera=(), microphone=(), geolocation=()'};
   if(request.method !== 'GET' && request.method !== 'HEAD') return new Response(null,{status:405,headers:{...headers,Allow:'GET, HEAD'}});
   return new Response(request.method === 'HEAD' ? null : renderApps(),{headers});
 }
