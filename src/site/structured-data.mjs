@@ -27,7 +27,7 @@ function organizationEntity(origin) {
     name: 'Orsen Labs',
     url: new URL('/', origin).href,
     description: 'Orsen Labs is a Sri Lankan AI automation and software studio serving businesses in Sri Lanka and worldwide. Services include AI voice agents, WhatsApp Business automation, business process automation, enterprise AI integration, creative production and custom software.',
-    logo: new URL('/images/orsen-logo-black-640-v1.webp', origin).href,
+    logo: new URL('/images/orsen-logo-black.webp', origin).href,
     founder: {
       '@type': 'Person',
       name: 'Ahamed Sharaf',
@@ -36,6 +36,7 @@ function organizationEntity(origin) {
       'https://www.linkedin.com/company/orsenlabs',
       'https://www.instagram.com/orsenlab',
     ],
+    location: { '@type': 'Country', name: 'Sri Lanka' },
     areaServed: [
       { '@type': 'Country', name: 'Sri Lanka' },
       'Worldwide',
@@ -47,7 +48,6 @@ function organizationEntity(origin) {
       'WhatsApp Business automation',
       'Business process automation',
       'Enterprise AI integration',
-      'CRM workflow automation',
       'Custom software development',
       'AI creative production',
     ],
