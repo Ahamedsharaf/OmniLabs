@@ -18,12 +18,47 @@ const labels = {
   software:'Business Software',blog:'Insights',
 };
 const safeText = value => String(value ?? '').replace(/\s+[|—]\s+Orsen Labs.*$/i,'').trim();
+
+function organizationEntity(origin) {
+  const organizationId = new URL('/#organization', origin).href;
+  return {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: 'Orsen Labs',
+    url: new URL('/', origin).href,
+    description: 'Orsen Labs is a Sri Lankan AI automation and software studio serving businesses in Sri Lanka and worldwide. Services include AI voice agents, WhatsApp Business automation, business process automation, enterprise AI integration, creative production and custom software.',
+    logo: new URL('/images/orsen-logo-black-640-v1.webp', origin).href,
+    founder: {
+      '@type': 'Person',
+      name: 'Ahamed Sharaf',
+    },
+    sameAs: [
+      'https://www.linkedin.com/company/orsenlabs',
+      'https://www.instagram.com/orsenlab',
+    ],
+    areaServed: [
+      { '@type': 'Country', name: 'Sri Lanka' },
+      'Worldwide',
+    ],
+    knowsAbout: [
+      'Artificial intelligence',
+      'AI automation',
+      'AI voice agents',
+      'WhatsApp Business automation',
+      'Business process automation',
+      'Enterprise AI integration',
+      'CRM workflow automation',
+      'Custom software development',
+      'AI creative production',
+    ],
+  };
+}
+
 export function structuredDataJson(route, origin) {
   if (!route) return '';
   const url = new URL(route.path, origin).href;
   const organizationId = new URL('/#organization', origin).href;
-  const organization = { '@type':'Organization','@id':organizationId,name:'Orsen Labs',url:new URL('/',origin).href,
-    logo:new URL('/images/orsen-logo-black-640-v1.webp',origin).href };
+  const organization = organizationEntity(origin);
   const graph = [organization];
   if (route.id === 'home') {
     graph.push({'@type':'WebSite','@id':url+'#website',name:'Orsen Labs',url,publisher:{'@id':organizationId}});
