@@ -153,5 +153,11 @@ export function enrichSeoEntries(site){
       if(block.title==='Explore the related service'){block.title=title;block.href=href;}
     }
   }
+  // Target the primary local-intent landing page without changing existing headings or layout.
+  const local=result.pages['/solutions/agents-automation'];
+  if(local?.title==='AI Agents & Business Automation Services | Orsen Labs')local.title='AI Automation Agency in Sri Lanka | Orsen Labs';
+  if(local?.description==='Connect customer support, WhatsApp, AI voice agents and business workflows with practical automation and human oversight.')local.description='Orsen Labs designs AI agents, WhatsApp automation, voice assistants and connected workflows for businesses in Sri Lanka and worldwide.';
+  const voice=result.pages['/ai-voice-agents'];
+  if(voice?.description==='Design AI phone assistants that answer routine questions, capture inquiries and route complex requests to your team.')voice.description='AI voice agents for Sri Lankan businesses: automate routine calls, capture inquiries, route booking requests and hand off complex questions to your team.';
   return result;
 }
